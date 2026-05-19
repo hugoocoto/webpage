@@ -76,6 +76,10 @@
 
   main {
     position: absolute;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
     top: 1em;
     left: 1em;
     background: var(--bg);
@@ -94,13 +98,12 @@
 
   @media (min-width: 480px) {
     :root {
-      font-family: "Iosevka NFM";
       font-size: 24px;
-      text-align: justify;
     }
 
     main {
       position: absolute;
+    display: block;
       top: 1em;
       left: 4em;
       width: calc(100vw - 5em);
@@ -131,7 +134,7 @@
   <aside id="numbar"> </aside>
   <main>
 
-    <h1>Hugo Coto <i>dot</i> com</h1>
+    <h1>Hugo<i>'s</i> webpage</h1>
 
     <img src="https://avatars.githubusercontent.com/u/88594185" alt="Picture">
 
