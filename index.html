@@ -8,26 +8,18 @@
 </head>
 
 <style>
-  body {
-    margin: 0;
-    padding: 2rem;
-    background: #161616;
-    color: #c4c4c4;
+  :root {
+    --bg: #161616;
+    --fg: #c4c4c4;
+    --fg2: #a4a4a4;
     font-family: "Iosevka NFM";
-    font-size: 24px;
+    font-size: 16px;
     text-align: justify;
   }
 
-@media screen and (max-width: 600px) {
-  body {
-    padding: 1rem;
-    font-size: 16px;
-  }
-}
-
   a:hover {
-    background: #161616;
-    color: #a4a4c4 !important;
+    background: var(--bg);
+    color: var(--fg2) !important;
   }
 
   img:hover {
@@ -38,8 +30,9 @@
   }
 
   a {
-    background: #161616;
+    background: var(--bg);
     color: #a4c4c4 !important;
+    text-decoration: none;
   }
 
   img {
@@ -47,34 +40,123 @@
     height: auto;
     width: 200px;
   }
+
+  body {
+    background: var(--bg);
+  }
+
+  header, footer {
+    position: fixed;
+    width: 100vw;
+    height: 1em;
+    background: var(--bg);
+    color: var(--fg2);
+    z-index: 100;
+    left: 0px;
+    padding: 0;
+    margin: 0;
+  }
+
+  header {
+    top: 0px;
+    display: flex;
+    flex-wrap: nowrap;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+  }
+
+  footer {
+    padding: 3px;
+    bottom: 0px;
+  }
+
+  main {
+    position: absolute;
+    top: 1em;
+    left: 4em;
+    background: var(--bg);
+    color: var(--fg);
+    width: calc(100vw - 5em);
+  }
+
+  #numbar {
+    position: absolute;
+    background: var(--bg);
+    color: var(--fg2);
+    top: 1em;
+    left: 0px;
+    margin: 0;
+    padding: 0;
+    padding-left: 1em;
+    padding-right: 1em;
+  }
+
+  #numbar p {
+    margin: 0;
+    padding: 0;
+  }
+
 </style>
 
 <body>
-  <h1>Hugo Coto</h1>
 
-  <img src="https://avatars.githubusercontent.com/u/88594185" alt="Picture">
+  <header>
+    <a href="https://hugocoto.com">Home</a>
+    <a href="https://wiki.hugocoto.com">Wiki</a>
+    <a href="https://git.hugocoto.com">Projects</a>
+  </header>
+  <aside id="numbar"> </aside>
+  <main>
 
-  <ul>
-    <li>Email: <a href="mailto:hugo@hugocoto.com">hugo@hugocoto.com</a></li>
-    <li>Github: <a href="https://git.hugocoto.com">git.hugocoto.com</a></li>
-    <!-- <li>Linkdin: <a href="https://www.linkedin.com/in/hugoocoto/">Proprietary garbage here</a></li> -->
-    <li>Matrix: <a href="https://matrix.to/#/@hugocoto:matrix.org">hugocoto:matrix.org</a></li>
-    <li>Wiki: <a href="https://wiki.hugocoto.com">wiki.hugocoto.com</a></li>
-  </ul>
+    <h1>Hugo Coto <i>dot</i> com</h1>
 
-  <p>About me:<br>
-    Almost graduated CS student at USC, Spain. Programmer, curious and
-    athlete. I like to write code that no one ever uses (me neither). I do it
-    because I enjoy hitting a wall while trying to figure out why quantum
-    mechanics applies to my code (it works if and only if I'm not watching). I
-    have two fields of interest, on one hand I love compilers, operating systems
-    and writing C programs that already exist from scratch just because. But
-    sometimes I miss the scientific or theoretical part of just thinking to
-    measure how to solve a problem. I'm against the meta of modern Software
-    development, I prefer early foss era when programmers write programs for
-    programmers, not for earning money.
-  </p>
+    <img src="https://avatars.githubusercontent.com/u/88594185" alt="Picture">
+
+    <ul>
+      <li>Email: <a href="mailto:hugo@hugocoto.com">hugo@hugocoto.com</a></li>
+      <li>Github: <a href="https://git.hugocoto.com">git.hugocoto.com</a></li>
+      <!-- <li>Linkdin: <a href="https://www.linkedin.com/in/hugoocoto/">Proprietary garbage here</a></li> -->
+      <li>Matrix: <a href="https://matrix.to/#/@hugocoto:matrix.org">hugocoto:matrix.org</a></li>
+      <li>Wiki: <a href="https://wiki.hugocoto.com">wiki.hugocoto.com</a></li>
+    </ul>
+
+    <p>About me:<br>
+      Almost graduated CS student at USC, Spain. Programmer, curious and
+      athlete. I like to write code that no one ever uses (me neither). I do it
+      because I enjoy hitting a wall while trying to figure out why quantum
+      mechanics applies to my code (it works if and only if I'm not watching). I
+      have two fields of interest, on one hand I love compilers, operating systems
+      and writing C programs that already exist from scratch just because. But
+      sometimes I miss the scientific or theoretical part of just thinking to
+      measure how to solve a problem. I'm against the meta of modern Software
+      development, I prefer early foss era when programmers write programs for
+      programmers, not for earning money.
+    </p>
+
+  </main>
+  <footer>https://hugocoto.com/</footer>
 
 </body>
 
+<script>
+  const numbar = document.querySelector("#numbar");
+  const main = document.querySelector("main");
+
+  const numlines = 100;
+  for (i = 1; i <= numlines; i++) {
+    numbar.innerHTML += "<p>" + i + "</p>";
+  }
+  main.style.height = (numlines + 2) + "em";
+  numbar.style.height = (numlines + 2) + "em";
+
+</script>
+
 </html>
+
+
+
+
+
+<style>
+</style>
