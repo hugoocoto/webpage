@@ -15,7 +15,6 @@
     --fg2: #a4a4a4;
     font-family: "Iosevka", monospace;
     font-size: 16px;
-    line-height: 1.5;
     text-align: justify;
   }
 
@@ -40,15 +39,12 @@
 
   img {
     border-radius: 50%;
-    width: 8lh;
-    height: 8lh;
-    object-fit: cover;
-    display: block;
+    height: auto;
+    width: 200px;
   }
 
   body {
     background: var(--bg);
-    margin: 0;
   }
 
   header,
@@ -74,7 +70,7 @@
   }
 
   footer {
-    padding: 0;
+    padding: 3px;
     bottom: 0px;
   }
 
@@ -89,33 +85,6 @@
     background: var(--bg);
     color: var(--fg);
     width: calc(100vw - 2em);
-  }
-
-  .profile-links {
-    display: flex;
-    flex-direction: row;
-    align-items: flex-end;
-    justify-content: flex-start;
-    gap: 2rem;
-    margin-bottom: 1lh;
-  }
-
-  .profile-links ul {
-    display: flex;
-    flex-direction: column;
-    margin: 0;
-    padding: 0 0 0 1.5em;
-    gap: 1lh;
-    justify-content: flex-end;
-  }
-
-  h1 {
-    margin: 1lh 0;
-    line-height: 1.5;
-  }
-
-  p {
-    margin: 1lh 0;
   }
 
   #numbar {
@@ -153,7 +122,6 @@
       padding-right: 1em;
     }
   }
-
 </style>
 
 <body>
@@ -168,17 +136,15 @@
 
     <h1>Hugo<i>'s</i> webpage</h1>
 
-    <div class="profile-links">
-      <img src="https://avatars.githubusercontent.com/u/88594185" alt="Picture">
+    <img src="https://avatars.githubusercontent.com/u/88594185" alt="Picture">
 
-      <ul>
-        <li>Email: <a href="mailto:hugo@hugocoto.com">hugo@hugocoto.com</a></li>
-        <li>Github: <a href="https://git.hugocoto.com">git.hugocoto.com</a></li>
-        <!-- <li>LinkedIn: <a href="https://www.linkedin.com/in/hugoocoto/">Proprietary garbage here</a></li> -->
-        <li>Matrix: <a href="https://matrix.to/#/@hugocoto:matrix.org">hugocoto:matrix.org</a></li>
-        <li>Wiki: <a href="https://wiki.hugocoto.com">wiki.hugocoto.com</a></li>
-      </ul>
-    </div>
+    <ul>
+      <li>Email: <a href="mailto:hugo@hugocoto.com">hugo@hugocoto.com</a></li>
+      <li>Github: <a href="https://git.hugocoto.com">git.hugocoto.com</a></li>
+      <!-- <li>Linkdin: <a href="https://www.linkedin.com/in/hugoocoto/">Proprietary garbage here</a></li> -->
+      <li>Matrix: <a href="https://matrix.to/#/@hugocoto:matrix.org">hugocoto:matrix.org</a></li>
+      <li>Wiki: <a href="https://wiki.hugocoto.com">wiki.hugocoto.com</a></li>
+    </ul>
 
     <p>About me:<br>
       Almost graduated CS student at USC, Spain. Programmer, curious and
