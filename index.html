@@ -15,7 +15,6 @@
     --fg2: #a4a4a4;
     font-family: "Iosevka", monospace;
     font-size: 16px;
-    line-height: 1.5;
     text-align: justify;
   }
 
@@ -29,7 +28,7 @@
   }
 
   img {
-    transition: 3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    transition: transform 3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
   }
 
   a {
@@ -40,15 +39,12 @@
 
   img {
     border-radius: 50%;
-    width: 8lh;
-    height: 8lh;
-    object-fit: cover;
-    display: block;
+    height: auto;
+    width: 200px;
   }
 
   body {
     background: var(--bg);
-    margin: 0;
   }
 
   header,
@@ -74,7 +70,7 @@
   }
 
   footer {
-    padding: 0;
+    padding: 3px;
     bottom: 0px;
   }
 
@@ -97,25 +93,12 @@
     align-items: flex-end;
     justify-content: flex-start;
     gap: 2rem;
-    margin-bottom: 1lh;
   }
 
   .profile-links ul {
     display: flex;
     flex-direction: column;
-    margin: 0;
-    padding: 0 0 0 1.5em;
-    gap: 1lh;
-    justify-content: flex-end;
-  }
-
-  h1 {
-    margin: 1lh 0;
-    line-height: 1.5;
-  }
-
-  p {
-    margin: 1lh 0;
+    margin-top: 0;
   }
 
   #numbar {
