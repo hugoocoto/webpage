@@ -15,6 +15,7 @@
     --fg2: #a4a4a4;
     font-family: "Iosevka", monospace;
     font-size: 16px;
+    line-height: 1.5;
     text-align: justify;
   }
 
@@ -39,12 +40,15 @@
 
   img {
     border-radius: 50%;
-    height: auto;
-    width: 200px;
+    width: 8lh;
+    height: 8lh;
+    object-fit: cover;
+    display: block;
   }
 
   body {
     background: var(--bg);
+    margin: 0;
   }
 
   header,
@@ -70,7 +74,7 @@
   }
 
   footer {
-    padding: 3px;
+    padding: 0;
     bottom: 0px;
   }
 
@@ -90,15 +94,28 @@
   .profile-links {
     display: flex;
     flex-direction: row;
-    align-items: flex-start;
+    align-items: flex-end;
     justify-content: flex-start;
     gap: 2rem;
+    margin-bottom: 1lh;
   }
 
   .profile-links ul {
     display: flex;
     flex-direction: column;
-    margin-top: 0;
+    margin: 0;
+    padding: 0 0 0 1.5em;
+    gap: 1lh;
+    justify-content: flex-end;
+  }
+
+  h1 {
+    margin: 1lh 0;
+    line-height: 1.5;
+  }
+
+  p {
+    margin: 1lh 0;
   }
 
   #numbar {
