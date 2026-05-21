@@ -23,14 +23,6 @@
     color: var(--fg2) !important;
   }
 
-  img:hover {
-    transform: rotate(180deg);
-  }
-
-  img {
-    transition: 3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
-  }
-
   a {
     background: var(--bg);
     color: #a4c4c4 !important;
@@ -39,8 +31,8 @@
 
   img {
     border-radius: 50%;
-    height: auto;
-    width: 200px;
+    height: 7lh;
+    width: auto;
   }
 
   body {
@@ -103,7 +95,7 @@
 
     main {
       position: absolute;
-    display: block;
+      display: block;
       top: 1lh;
       left: 4em;
       width: calc(100vw - 5em);
@@ -121,6 +113,13 @@
       padding-left: 1em;
       padding-right: 1em;
     }
+
+    .col {
+      display: flex;
+      gap: 3em;
+      align-items: center;
+    }
+
   }
 </style>
 
@@ -137,15 +136,18 @@
 
     <h1>Hugo<i>'s</i> webpage</h1>
 
-    <img src="https://avatars.githubusercontent.com/u/88594185" alt="Picture">
+    <div class="col">
+      <img src="https://avatars.githubusercontent.com/u/88594185" alt="Picture">
 
-    <ul>
-      <li>Email: <a href="mailto:hugo@hugocoto.com">hugo@hugocoto.com</a></li>
-      <li>Github: <a href="https://git.hugocoto.com">git.hugocoto.com</a></li>
-      <!-- <li>Linkdin: <a href="https://www.linkedin.com/in/hugoocoto/">Proprietary garbage here</a></li> -->
-      <li>Matrix: <a href="https://matrix.to/#/@hugocoto:matrix.org">hugocoto:matrix.org</a></li>
-      <li>Wiki: <a href="https://wiki.hugocoto.com">wiki.hugocoto.com</a></li>
-    </ul>
+      <ul>
+        <li>Email: <a href="mailto:hugo@hugocoto.com">hugo@hugocoto.com</a></li>
+        <li>Github: <a href="https://git.hugocoto.com">git.hugocoto.com</a></li>
+        <!-- <li>Linkdin: <a href="https://www.linkedin.com/in/hugoocoto/">Proprietary garbage here</a></li> -->
+        <li>Matrix: <a href="https://matrix.to/#/@hugocoto:matrix.org">hugocoto:matrix.org</a></li>
+        <li>Wiki: <a href="https://wiki.hugocoto.com">wiki.hugocoto.com</a></li>
+      </ul>
+
+    </div>
 
     <p>About me:<br>
       Almost graduated CS student at USC, Spain. Programmer, curious and
