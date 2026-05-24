@@ -5,8 +5,8 @@
   <title></title>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/iosevka@5.0.1/index.min.css">
 </head>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/iosevka@5.0.1/index.min.css">
 
 <style>
   :root {
@@ -37,6 +37,8 @@
 
   body {
     background: var(--bg);
+    margin: 0;
+    padding: 0;
   }
 
   header,
@@ -66,17 +68,26 @@
     bottom: 0px;
   }
 
-  main {
+  #page {
     position: absolute;
+    top: 1lh;
+    left: 0;
+    right: 0;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  main {
+    position: relative;
     display: flex;
     flex-direction: column;
     justify-content: flex-start;
     align-items: center;
-    top: 1lh;
+    top: 0;
     left: 1em;
     background: var(--bg);
     color: var(--fg);
-    width: calc(100vw - 2em);
+    width: calc(100% - 2em);
   }
 
   #numbar {
@@ -88,17 +99,22 @@
     padding: 0;
   }
 
+  .col {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    flex-direction: column;
+  }
+
   @media (min-width: 480px) {
     :root {
       font-size: 24px;
     }
 
     main {
-      position: absolute;
       display: block;
-      top: 1lh;
       left: 4em;
-      width: calc(100vw - 5em);
+      width: calc(100% - 5em);
     }
 
     #numbar {
@@ -106,8 +122,8 @@
       position: absolute;
       background: var(--bg);
       color: var(--fg2);
-      top: 1lh;
-      left: 0px;
+      top: 0;
+      left: 0;
       margin: 0;
       padding: 0;
       padding-left: 1em;
@@ -118,8 +134,9 @@
       display: flex;
       gap: 3em;
       align-items: center;
+      justify-content: flex-start;
+      flex-direction: row;
     }
-
   }
 </style>
 
@@ -131,38 +148,39 @@
     <a href="wikipedia.html">Wikipedia</a>
     <a href="https://git.hugocoto.com">Projects</a>
   </header>
-  <aside id="numbar"> </aside>
-  <main>
 
-    <h1>Hugo<i>'s</i> webpage</h1>
+  <aside id="numbar"></aside>
+  <div id="page">
+    <main>
 
-    <div class="col">
-      <img src="https://avatars.githubusercontent.com/u/88594185" alt="Picture">
+      <h1>Hugo<i>'s</i> webpage</h1>
 
-      <ul>
-        <li>Email: <a href="mailto:hugo@hugocoto.com">hugo@hugocoto.com</a></li>
-        <li>Github: <a href="https://git.hugocoto.com">git.hugocoto.com</a></li>
-        <!-- <li>Linkdin: <a href="https://www.linkedin.com/in/hugoocoto/">Proprietary garbage here</a></li> -->
-        <li>Matrix: <a href="https://matrix.to/#/@hugocoto:matrix.org">hugocoto:matrix.org</a></li>
-        <li>Wiki: <a href="https://wiki.hugocoto.com">wiki.hugocoto.com</a></li>
-      </ul>
+      <div class="col">
+        <img src="https://avatars.githubusercontent.com/u/88594185" alt="Picture">
 
-    </div>
+        <ul>
+          <li>Email: <a href="mailto:hugo@hugocoto.com">hugo@hugocoto.com</a></li>
+          <li>Github: <a href="https://git.hugocoto.com">git.hugocoto.com</a></li>
+          <!-- <li>Linkdin: <a href="https://www.linkedin.com/in/hugoocoto/">Proprietary garbage here</a></li> -->
+          <li>Matrix: <a href="https://matrix.to/#/@hugocoto:matrix.org">hugocoto:matrix.org</a></li>
+          <li>Wiki: <a href="https://wiki.hugocoto.com">wiki.hugocoto.com</a></li>
+        </ul>
+      </div>
 
-    <p>About me:<br>
-      Almost graduated CS student at USC, Spain. Programmer, curious and
-      athlete. I like to write code that no one ever uses (me neither). I do it
-      because I enjoy hitting a wall while trying to figure out why quantum
-      mechanics applies to my code (it works if and only if I'm not watching). I
-      have two fields of interest, on one hand I love compilers, operating systems
-      and writing C programs that already exist from scratch just because. But
-      sometimes I miss the scientific or theoretical part of just thinking to
-      measure how to solve a problem. I'm against the meta of modern Software
-      development, I prefer early foss era when programmers write programs for
-      programmers, not for earning money.
-    </p>
+      <p>About me:<br>
+        Almost graduated CS student at USC, Spain. Programmer, curious and
+        athlete. I like to write code that no one ever uses (me neither). I do it
+        because I enjoy hitting a wall while trying to figure out why quantum
+        mechanics applies to my code (it works if and only if I'm not watching). I
+        have two fields of interest, on one hand I love compilers, operating systems
+        and writing C programs that already exist from scratch just because. But
+        sometimes I miss the scientific or theoretical part of just thinking to
+        measure how to solve a problem. 
+      </p>
 
-  </main>
+    </main>
+  </div>
+
   <footer>https://hugocoto.com/</footer>
 
 </body>
@@ -172,12 +190,18 @@
   const main = document.querySelector("main");
 
   const numlines = 100;
-  for (i = 1; i <= numlines; i++) {
+  for (let i = 1; i <= numlines; i++) {
     numbar.innerHTML += "<p>" + i + "</p>";
   }
   main.style.height = (numlines + 2) + "lh";
   numbar.style.height = (numlines + 2) + "lh";
 
+  const lh = document.querySelector("#numbar p").getBoundingClientRect().height;
+
+  window.addEventListener('scrollend', () => {
+    const snapped = Math.round(window.scrollY / lh) * lh;
+    window.scrollTo({top: snapped, behavior: 'instant'});
+  });
 </script>
 
 </html>
