@@ -23,6 +23,12 @@
     color: var(--fg2) !important;
   }
 
+  a:focus-visible,
+  a:active {
+    background: var(--bg);
+    color: var(--fg2) !important;
+  }
+
   a {
     background: var(--bg);
     color: #a4c4c4 !important;
@@ -57,6 +63,7 @@
   #scroll-container::-webkit-scrollbar {
     width: 0;
     height: 0;
+    display: none;
   }
 
   #scrollbar {
@@ -65,7 +72,7 @@
     bottom: 1em;
     right: 0;
     width: 1em;
-    background: var(--bg);
+    background: transparent;
     z-index: 90;
   }
 
@@ -134,10 +141,40 @@
   }
 
   #numbar {
-    display: none;
+    position: absolute;
+    top: 0;
+    left: 0;
+    background: var(--bg);
+    color: var(--fg2);
+    margin: 0;
+    padding: 0;
+    padding-left: 1em;
+    padding-right: 1em;
+    visibility: hidden;
+    pointer-events: none;
   }
 
   #numbar p {
+    margin: 0;
+    padding: 0;
+  }
+
+  h1 {
+    margin: 1lh 0 1lh 0;
+    padding: 0;
+  }
+
+  p,
+  ul {
+    margin: 0 0 1lh 0;
+    padding: 0;
+  }
+
+  ul {
+    padding-left: 1em;
+  }
+
+  li {
     margin: 0;
     padding: 0;
   }
@@ -147,6 +184,8 @@
     align-items: center;
     justify-content: flex-start;
     flex-direction: column;
+    gap: 1lh;
+    margin-bottom: 1lh;
   }
 
   @media (min-width: 480px) {
@@ -161,16 +200,8 @@
     }
 
     #numbar {
-      display: block;
-      position: absolute;
-      background: var(--bg);
-      color: var(--fg2);
-      top: 0;
-      left: 0;
-      margin: 0;
-      padding: 0;
-      padding-left: 1em;
-      padding-right: 1em;
+      visibility: visible;
+      pointer-events: auto;
     }
 
     .col {
@@ -211,16 +242,9 @@
         </ul>
       </div>
 
-      <p>About me:<br>
-        Almost graduated CS student at USC, Spain. Programmer, curious and
-        athlete. I like to write code that no one ever uses (me neither). I do it
-        because I enjoy hitting a wall while trying to figure out why quantum
-        mechanics applies to my code (it works if and only if I'm not watching). I
-        have two fields of interest, on one hand I love compilers, operating systems
-        and writing C programs that already exist from scratch just because. But
-        sometimes I miss the scientific or theoretical part of just thinking to
-        measure how to solve a problem. 
-      </p>
+      <div id="main-content"></div>
+
+      <noscript>Enable JavaScript to load the main content.</noscript>
 
       </main>
     </div>
@@ -240,6 +264,7 @@
   const scrollbarThumb = document.querySelector("#scrollbar-thumb");
   const numbar = document.querySelector("#numbar");
   const main = document.querySelector("main");
+  const mainContent = document.querySelector("#main-content");
 
   const numlines = 100;
   for (let i = 1; i <= numlines; i++) {
@@ -247,17 +272,32 @@
   }
   main.style.height = (numlines + 2) + "lh";
   numbar.style.height = (numlines + 2) + "lh";
+  if (mainContent) {
+    fetch("main-content.html").then((response) => {
+      if (!response.ok) {
+        throw new Error(`Failed to load main-content.html (${response.status})`);
+      }
+      return response.text();
+    }).then((html) => {
+      mainContent.innerHTML = html;
+    }).catch((error) => {
+      console.error(error);
+      mainContent.textContent = "Failed to load main content.";
+    });
+  }
 
-  const lh = document.querySelector("#numbar p").getBoundingClientRect().height;
+  let lh = document.querySelector("#numbar p").getBoundingClientRect().height;
   const updateScrollbar = () => {
     const trackHeight = scrollbar.clientHeight;
     const scrollHeight = scrollContainer.scrollHeight;
     const clientHeight = scrollContainer.clientHeight;
     const thumbHeight = scrollbarThumb.getBoundingClientRect().height;
-    const maxScrollTop = scrollHeight - clientHeight;
+    const maxScrollTop = Math.max(0, scrollHeight - clientHeight - lh);
+    const maxSnapTop = Math.floor(maxScrollTop / lh) * lh;
     const maxThumbTop = trackHeight - thumbHeight;
-    const scrollTop = scrollContainer.scrollTop;
-    const thumbTop = maxScrollTop > 0 ? (scrollTop / maxScrollTop) * maxThumbTop : 0;
+    const scrollTop = Math.min(scrollContainer.scrollTop, maxSnapTop);
+    if (scrollContainer.scrollTop !== scrollTop) scrollContainer.scrollTop = scrollTop;
+    const thumbTop = maxSnapTop > 0 ? (scrollTop / maxSnapTop) * maxThumbTop : 0;
 
     scrollbarThumb.style.transform = `translateY(${thumbTop}px)`;
   };
@@ -279,11 +319,12 @@
     const trackHeight = scrollbar.clientHeight;
     const thumbHeight = scrollbarThumb.getBoundingClientRect().height;
     const maxThumbTop = trackHeight - thumbHeight;
-    const maxScrollTop = scrollContainer.scrollHeight - scrollContainer.clientHeight;
-    if (maxThumbTop <= 0 || maxScrollTop <= 0) return;
+    const maxScrollTop = Math.max(0, scrollContainer.scrollHeight - scrollContainer.clientHeight - lh);
+    const maxSnapTop = Math.floor(maxScrollTop / lh) * lh;
+    if (maxThumbTop <= 0 || maxSnapTop <= 0) return;
     const deltaY = event.clientY - dragStartY;
-    const scrollDelta = (deltaY / maxThumbTop) * maxScrollTop;
-    scrollContainer.scrollTop = startScrollTop + scrollDelta;
+    const scrollDelta = (deltaY / maxThumbTop) * maxSnapTop;
+    scrollContainer.scrollTop = Math.min(startScrollTop + scrollDelta, maxSnapTop);
   });
 
   document.addEventListener("mouseup", () => {
@@ -292,15 +333,35 @@
     document.body.classList.remove("scrollbar-dragging");
   });
 
-  scrollContainer.addEventListener("scroll", updateScrollbar);
-  window.addEventListener("resize", updateScrollbar);
+  let snapTimer;
+  const scheduleSnap = () => {
+    clearTimeout(snapTimer);
+    snapTimer = setTimeout(() => {
+      const maxScrollTop = Math.max(0, scrollContainer.scrollHeight - scrollContainer.clientHeight - lh);
+      const maxSnapTop = Math.floor(maxScrollTop / lh) * lh;
+      const snapped = Math.round(scrollContainer.scrollTop / lh) * lh;
+      const clamped = Math.min(snapped, maxSnapTop);
+      scrollContainer.scrollTo({top: clamped, behavior: 'instant'});
+    }, 80);
+  };
 
-  scrollContainer.addEventListener('scrollend', () => {
-    const snapped = Math.round(scrollContainer.scrollTop / lh) * lh;
-    scrollContainer.scrollTo({top: snapped, behavior: 'instant'});
+  scrollContainer.addEventListener("scroll", () => {
+    updateScrollbar();
+    scheduleSnap();
+  });
+  window.addEventListener("resize", () => {
+    lh = document.querySelector("#numbar p").getBoundingClientRect().height;
+    updateScrollbar();
   });
 
   updateScrollbar();
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(() => {
+      lh = document.querySelector("#numbar p").getBoundingClientRect().height;
+      updateScrollbar();
+      scheduleSnap();
+    });
+  }
 </script>
 
 </html>
