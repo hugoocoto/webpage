@@ -266,12 +266,22 @@
   const main = document.querySelector("main");
   const mainContent = document.querySelector("#main-content");
 
-  const numlines = 100;
-  for (let i = 1; i <= numlines; i++) {
-    numbar.innerHTML += "<p>" + i + "</p>";
-  }
-  main.style.height = (numlines + 2) + "lh";
-  numbar.style.height = (numlines + 2) + "lh";
+  const marginLines = 10;
+  let numlines = 1;
+  numbar.innerHTML = "<p>1</p>";
+  let lh = numbar.querySelector("p").getBoundingClientRect().height;
+  const setNumlines = () => {
+    main.style.height = "auto";
+    numbar.style.height = "auto";
+    numlines = Math.ceil(main.scrollHeight / lh) + marginLines;
+    numbar.innerHTML = "";
+    for (let i = 1; i <= numlines; i++) {
+      numbar.innerHTML += "<p>" + i + "</p>";
+    }
+    main.style.height = numlines + "lh";
+    numbar.style.height = numlines + "lh";
+  };
+  setNumlines();
   if (mainContent) {
     fetch("main-content.html").then((response) => {
       if (!response.ok) {
@@ -280,13 +290,13 @@
       return response.text();
     }).then((html) => {
       mainContent.innerHTML = html;
+      setNumlines();
     }).catch((error) => {
       console.error(error);
       mainContent.textContent = "Failed to load main content.";
     });
   }
 
-  let lh = document.querySelector("#numbar p").getBoundingClientRect().height;
   const updateScrollbar = () => {
     const trackHeight = scrollbar.clientHeight;
     const scrollHeight = scrollContainer.scrollHeight;
@@ -296,7 +306,6 @@
     const maxSnapTop = Math.floor(maxScrollTop / lh) * lh;
     const maxThumbTop = trackHeight - thumbHeight;
     const scrollTop = Math.min(scrollContainer.scrollTop, maxSnapTop);
-    if (scrollContainer.scrollTop !== scrollTop) scrollContainer.scrollTop = scrollTop;
     const thumbTop = maxSnapTop > 0 ? (scrollTop / maxSnapTop) * maxThumbTop : 0;
 
     scrollbarThumb.style.transform = `translateY(${thumbTop}px)`;
@@ -346,18 +355,27 @@
   };
 
   scrollContainer.addEventListener("scroll", () => {
+    const maxScrollTop = Math.max(0, scrollContainer.scrollHeight - scrollContainer.clientHeight - lh);
+    const maxSnapTop = Math.floor(maxScrollTop / lh) * lh;
+    if (scrollContainer.scrollTop > maxSnapTop) {
+      scrollContainer.scrollTo({top: maxSnapTop, behavior: 'instant'});
+      updateScrollbar();
+      return;
+    }
     updateScrollbar();
     scheduleSnap();
   });
   window.addEventListener("resize", () => {
-    lh = document.querySelector("#numbar p").getBoundingClientRect().height;
+    lh = numbar.querySelector("p").getBoundingClientRect().height;
     updateScrollbar();
   });
 
+  setNumlines();
   updateScrollbar();
   if (document.fonts && document.fonts.ready) {
     document.fonts.ready.then(() => {
-      lh = document.querySelector("#numbar p").getBoundingClientRect().height;
+      lh = numbar.querySelector("p").getBoundingClientRect().height;
+      setNumlines();
       updateScrollbar();
       scheduleSnap();
     });
