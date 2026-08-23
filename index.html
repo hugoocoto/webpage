@@ -144,6 +144,7 @@
     position: absolute;
     top: 0;
     left: 0;
+    width: 3ch;
     background: var(--bg);
     color: var(--fg2);
     margin: 0;
@@ -218,10 +219,11 @@
 <body>
 
   <header>
-    <a href="https://hugocoto.com">Home</a>
+    <a href="index.html" data-content="main-content.html">Home</a>
     <a href="https://wiki.hugocoto.com">Wiki</a>
     <a href="wikipedia.html">Wikipedia</a>
     <a href="https://git.hugocoto.com">Projects</a>
+    <a href="merch.html" data-content="merch-content.html">Merch</a>
   </header>
 
   <div id="scroll-container">
@@ -268,11 +270,15 @@
   const numbar = document.querySelector("#numbar");
   const main = document.querySelector("main");
   const mainContent = document.querySelector("#main-content");
+  const footer = document.querySelector("footer");
 
-  const marginLines = 10;
+  let marginLines = 10;
   let numlines = 1;
   numbar.innerHTML = "<p>1</p>";
   let lh = numbar.querySelector("p").getBoundingClientRect().height;
+  const alignFooter = () => {
+    footer.style.bottom = (window.innerHeight % lh) + "px";
+  };
   const setNumlines = () => {
     main.style.height = "auto";
     numbar.style.height = "auto";
@@ -285,20 +291,65 @@
     numbar.style.height = numlines + "lh";
   };
   setNumlines();
-  if (mainContent) {
-    fetch("main-content.html").then((response) => {
+
+  const runScriptsInOrder = (container, scripts, index) => {
+    if (index >= scripts.length) return Promise.resolve();
+    const oldScript = scripts[index];
+    const newScript = document.createElement("script");
+    for (const attr of oldScript.attributes) {
+      newScript.setAttribute(attr.name, attr.value);
+    }
+    newScript.textContent = oldScript.textContent;
+    if (newScript.src) {
+      return new Promise((resolve) => {
+        newScript.onload = resolve;
+        newScript.onerror = resolve;
+        container.appendChild(newScript);
+      }).then(() => runScriptsInOrder(container, scripts, index + 1));
+    }
+    container.appendChild(newScript);
+    return runScriptsInOrder(container, scripts, index + 1);
+  };
+
+  const contentMarginLines = {
+    "main-content.html": 10,
+    "merch-content.html": 50,
+  };
+
+  const loadContent = (url) => {
+    return fetch(url).then((response) => {
       if (!response.ok) {
-        throw new Error(`Failed to load main-content.html (${response.status})`);
+        throw new Error(`Failed to load ${url} (${response.status})`);
       }
       return response.text();
     }).then((html) => {
-      mainContent.innerHTML = html;
+      mainContent.innerHTML = "";
+      const template = document.createElement("template");
+      template.innerHTML = html;
+      const scripts = Array.from(template.content.querySelectorAll("script"));
+      scripts.forEach((script) => script.remove());
+      mainContent.appendChild(template.content);
+      marginLines = contentMarginLines[url] ?? 10;
+      return runScriptsInOrder(mainContent, scripts, 0);
+    }).then(() => {
       setNumlines();
     }).catch((error) => {
       console.error(error);
-      mainContent.textContent = "Failed to load main content.";
+      mainContent.textContent = `Failed to load content from ${url}.`;
     });
+  };
+
+  if (mainContent) {
+    loadContent("main-content.html");
   }
+
+  document.querySelectorAll("header a[data-content]").forEach((link) => {
+    link.addEventListener("click", (event) => {
+      if (!mainContent) return;
+      event.preventDefault();
+      loadContent(link.getAttribute("data-content"));
+    });
+  });
 
   const updateScrollbar = () => {
     const trackHeight = scrollbar.clientHeight;
@@ -371,16 +422,19 @@
   window.addEventListener("resize", () => {
     lh = numbar.querySelector("p").getBoundingClientRect().height;
     updateScrollbar();
+    alignFooter();
   });
 
   setNumlines();
   updateScrollbar();
+  alignFooter();
   if (document.fonts && document.fonts.ready) {
     document.fonts.ready.then(() => {
       lh = numbar.querySelector("p").getBoundingClientRect().height;
       setNumlines();
       updateScrollbar();
       scheduleSnap();
+      alignFooter();
     });
   }
 </script>
