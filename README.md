@@ -10,6 +10,7 @@ The wiki is written in markdown and compiled to ArchWiki-styled html:
 - Links to `foo.md` are rewritten to `foo.html`.
 - `> [!NOTE]`, `> [!TIP]`, `> [!WARNING]` (and `CAUTION`, `IMPORTANT`) blockquotes become ArchWiki boxes.
 - The *View source* tab links to the page's `.md`, served as plain text (`content/_headers`).
+- `make` also writes `content/wiki/search.json` (titles and descriptions) for the search box.
 - Front matter supports `title`, `related` (list of links) and `categories`.
 
 Generated html is git-ignored. Build with `make` (parallel, needs `pandoc`)

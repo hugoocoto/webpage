@@ -6,7 +6,7 @@
 --  * code blocks as bare <pre> (no highlighting, like the wiki)
 --  * tables get the "wikitable" class
 --  * "> [!NOTE]", "> [!TIP]", "> [!WARNING]"... -> archwiki-template-box
---  * relative links to foo.md become foo.html
+--  * relative links to foo.md become foo.html; external links get class "external"
 --  * title / breadcrumb / view-source link derived from the file path
 
 local stringify = pandoc.utils.stringify
@@ -42,6 +42,11 @@ function Link(el)
   local t = el.target
   if not t:match("^%a[%w+.-]*:") and not t:match("^#") then
     el.target = t:gsub("%.md$", ".html"):gsub("%.md#", ".html#")
+  elseif t:match("^https?://") and not t:match("^https?://hugocoto%.com") then
+    -- external links get MediaWiki's classes, and with them the arrow icon
+    el.classes:insert("external")
+    el.classes:insert(stringify(el.content) == t and "free" or "text")
+    el.attributes.rel = "nofollow"
   end
   return el
 end
@@ -145,13 +150,21 @@ function Pandoc(doc)
   local depth = 0
   for i, e in ipairs(toc) do
     while depth > e.level - 1 do out[#out + 1] = "</ul></li>"; depth = depth - 1 end
-    out[#out + 1] = string.format(
-      '<li id="toc-%s" class="vector-toc-list-item vector-toc-level-%d vector-toc-list-item-expanded">' ..
-      '<a class="vector-toc-link" href="#%s"><div class="vector-toc-text">' ..
-      '<span class="vector-toc-numb">%s</span><span>%s</span></div></a>' ..
-      '<ul id="toc-%s-sublist" class="vector-toc-list">',
-      e.id, e.level, e.id, e.numb, esc(e.text), e.id)
     local next = toc[i + 1]
+    local toggle = ""
+    if e.level == 1 and next and next.level > 1 then
+      -- the arrow that expands/collapses the section (toc.js)
+      toggle = string.format(
+        '<button aria-controls="toc-%s-sublist" class="cdx-button cdx-button--weight-quiet ' ..
+        'cdx-button--icon-only vector-toc-toggle"><span class="vector-icon mw-ui-icon-wikimedia-expand">' ..
+        '</span><span>Toggle %s subsection</span></button>', e.id, esc(e.text))
+    end
+    out[#out + 1] = string.format(
+      '<li id="toc-%s" class="vector-toc-list-item vector-toc-level-%d">' ..
+      '<a class="vector-toc-link" href="#%s"><div class="vector-toc-text">' ..
+      '<span class="vector-toc-numb">%s</span><span>%s</span></div></a>%s' ..
+      '<ul id="toc-%s-sublist" class="vector-toc-list">',
+      e.id, e.level, e.id, e.numb, esc(e.text), toggle, e.id)
     if not next or next.level <= e.level then
       out[#out + 1] = "</ul></li>"
     else
