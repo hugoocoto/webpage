@@ -4,7 +4,17 @@
 <meta charset="UTF-8">
 <title>$title$ - Hugo's wiki</title>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes, minimum-scale=0.25, maximum-scale=5.0">
-<script>(function(){var c=document.documentElement,p=null;try{p=localStorage.getItem("toc-pinned")}catch(e){}c.className=c.className.replace("client-nojs","client-js");if(p==="0")c.className=c.className.replace("vector-feature-toc-pinned-clientpref-1","vector-feature-toc-pinned-clientpref-0")})();</script>
+<script>
+/* Like MediaWiki's startup: client-js, plus the saved TOC and appearance
+   settings (toc.js, appearance.js), applied before the first paint. */
+(function () {
+	var c = document.documentElement, cls = c.className.replace("client-nojs", "client-js"), p = {}, toc = null;
+	try { toc = localStorage.getItem("toc-pinned"); p = JSON.parse(localStorage.getItem("appearance")) || {}; } catch (e) {}
+	if (toc === "0") p["vector-feature-toc-pinned"] = "0";
+	for (var f in p) cls = cls.replace(new RegExp("\\b" + f + "-clientpref-\\w+"), f + "-clientpref-" + p[f]);
+	c.className = cls;
+})();
+</script>
 <link rel="stylesheet" href="/css/archwiki.css">
 <link rel="icon" href="/favicon.ico">
 <style>
@@ -63,6 +73,22 @@ html > body #archnavbarlogo { background: url(/favicon.png) no-repeat !important
 		</div>
 	</div>
 </div>
+			<nav class="vector-user-links vector-user-links-wide" aria-label="Personal tools">
+	<div class="vector-user-links-main">
+	<nav class="vector-appearance-landmark" aria-label="Appearance">
+<div id="vector-appearance-dropdown" class="vector-dropdown" title="Change the appearance of the page's font size, width, and color">
+	<input type="checkbox" id="vector-appearance-dropdown-checkbox" role="button" aria-haspopup="true" class="vector-dropdown-checkbox" aria-label="Appearance">
+	<label id="vector-appearance-dropdown-label" for="vector-appearance-dropdown-checkbox" class="vector-dropdown-label cdx-button cdx-button--fake-button cdx-button--fake-button--enabled cdx-button--weight-quiet cdx-button--icon-only" aria-hidden="true"><span class="vector-icon mw-ui-icon-appearance mw-ui-icon-wikimedia-appearance"></span>
+<span class="vector-dropdown-label-text">Appearance</span>
+	</label>
+	<div class="vector-dropdown-content">
+		<div id="vector-appearance-unpinned-container" class="vector-unpinned-container">
+		</div>
+	</div>
+</div>
+	</nav>
+	</div>
+</nav>
 		</div>
 	</header>
 </div>
@@ -140,6 +166,24 @@ $toc$
 						</div>
 					</div>
 				</div>
+				<div class="vector-column-end no-font-mode-scale">
+					<div class="vector-sticky-pinned-container">
+						<nav class="vector-appearance-landmark" aria-label="Appearance">
+							<div id="vector-appearance-pinned-container" class="vector-pinned-container">
+<div id="vector-appearance" class="vector-appearance vector-pinnable-element">
+<div class="vector-pinnable-header vector-appearance-pinnable-header vector-pinnable-header-pinned">
+<div class="vector-pinnable-header-label">Appearance</div>
+<button class="vector-pinnable-header-toggle-button vector-pinnable-header-pin-button">move to sidebar</button>
+<button class="vector-pinnable-header-toggle-button vector-pinnable-header-unpin-button">hide</button>
+</div>
+<div class="mw-portlet mw-portlet-skin-client-prefs-vector-feature-custom-font-size vector-menu" id="skin-client-prefs-vector-feature-custom-font-size"><div class="vector-menu-heading">Text</div><div class="vector-menu-content"><ul class="vector-menu-content-list"><li class="mw-list-item mw-list-item-js"><div class=""><form><div class="cdx-radio"><input name="skin-client-pref-vector-feature-custom-font-size-group" id="skin-client-pref-vector-feature-custom-font-size-value-0" type="radio" value="0" class="cdx-radio__input"><span class="cdx-radio__icon"></span><label class="cdx-label cdx-radio__label" for="skin-client-pref-vector-feature-custom-font-size-value-0"><span class="cdx-label__label__text">Small</span></label></div><div class="cdx-radio"><input name="skin-client-pref-vector-feature-custom-font-size-group" id="skin-client-pref-vector-feature-custom-font-size-value-1" type="radio" value="1" class="cdx-radio__input"><span class="cdx-radio__icon"></span><label class="cdx-label cdx-radio__label" for="skin-client-pref-vector-feature-custom-font-size-value-1"><span class="cdx-label__label__text">Standard</span></label></div><div class="cdx-radio"><input name="skin-client-pref-vector-feature-custom-font-size-group" id="skin-client-pref-vector-feature-custom-font-size-value-2" type="radio" value="2" class="cdx-radio__input"><span class="cdx-radio__icon"></span><label class="cdx-label cdx-radio__label" for="skin-client-pref-vector-feature-custom-font-size-value-2"><span class="cdx-label__label__text">Large</span></label></div></form></div></li></ul></div></div>
+<div class="mw-portlet mw-portlet-skin-client-prefs-vector-feature-limited-width vector-menu" id="skin-client-prefs-vector-feature-limited-width"><div class="vector-menu-heading">Width</div><div class="vector-menu-content"><ul class="vector-menu-content-list"><li class="mw-list-item mw-list-item-js"><div class=""><form><div class="cdx-radio"><input name="skin-client-pref-vector-feature-limited-width-group" id="skin-client-pref-vector-feature-limited-width-value-1" type="radio" value="1" class="cdx-radio__input"><span class="cdx-radio__icon"></span><label class="cdx-label cdx-radio__label" for="skin-client-pref-vector-feature-limited-width-value-1"><span class="cdx-label__label__text">Standard</span></label></div><div class="cdx-radio"><input name="skin-client-pref-vector-feature-limited-width-group" id="skin-client-pref-vector-feature-limited-width-value-0" type="radio" value="0" class="cdx-radio__input"><span class="cdx-radio__icon"></span><label class="cdx-label cdx-radio__label" for="skin-client-pref-vector-feature-limited-width-value-0"><span class="cdx-label__label__text">Wide</span></label></div></form></div></li></ul></div></div>
+<div class="mw-portlet mw-portlet-skin-client-prefs-skin-theme vector-menu" id="skin-client-prefs-skin-theme"><div class="vector-menu-heading">Color <span><span>(beta)</span></span></div><div class="vector-menu-content"><ul class="vector-menu-content-list"><li class="mw-list-item mw-list-item-js"><div class=""><form><div class="cdx-radio"><input name="skin-client-pref-skin-theme-group" id="skin-client-pref-skin-theme-value-os" type="radio" value="os" class="cdx-radio__input"><span class="cdx-radio__icon"></span><label class="cdx-label cdx-radio__label" for="skin-client-pref-skin-theme-value-os"><span class="cdx-label__label__text">Automatic</span></label></div><div class="cdx-radio"><input name="skin-client-pref-skin-theme-group" id="skin-client-pref-skin-theme-value-day" type="radio" value="day" class="cdx-radio__input"><span class="cdx-radio__icon"></span><label class="cdx-label cdx-radio__label" for="skin-client-pref-skin-theme-value-day"><span class="cdx-label__label__text">Light</span></label></div><div class="cdx-radio"><input name="skin-client-pref-skin-theme-group" id="skin-client-pref-skin-theme-value-night" type="radio" value="night" class="cdx-radio__input"><span class="cdx-radio__icon"></span><label class="cdx-label cdx-radio__label" for="skin-client-pref-skin-theme-value-night"><span class="cdx-label__label__text">Dark</span></label></div></form></div></li></ul></div></div>
+</div>
+							</div>
+						</nav>
+					</div>
+				</div>
 				<div id="bodyContent" class="vector-body" aria-labelledby="firstHeading">
 					<div class="vector-body-before-content">
 						<div id="siteSub" class="noprint">From Hugo's wiki</div>
@@ -179,5 +223,6 @@ $endif$
 </div>
 <script src="/js/toc.js"></script>
 <script src="/js/search.js"></script>
+<script src="/js/appearance.js"></script>
 </body>
 </html>
