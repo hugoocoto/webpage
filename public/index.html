@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <title></title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/iosevka@5.0.1/index.min.css">
+</head>
+
+<style>
+  :root {
+    --bg: #161616;
+    --fg: #c4c4c4;
+    --fg2: #a4a4a4;
+    font-family: "Iosevka", monospace;
+    font-size: 16px;
+    text-align: justify;
+  }
+
+  a:hover {
+    background: var(--bg);
+    color: var(--fg2) !important;
+  }
+
+  a:focus-visible,
+  a:active {
+    background: var(--bg);
+    color: var(--fg2) !important;
+  }
+
+  a {
+    background: var(--bg);
+    color: #a4c4c4 !important;
+    text-decoration: none;
+  }
+
+  img {
+    border-radius: 50%;
+    height: 7lh;
+    width: auto;
+  }
+
+  body {
+    background: var(--bg);
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+  }
+
+  #scroll-container {
+    position: fixed;
+    top: 1lh;
+    bottom: 1lh;
+    left: 0;
+    right: 1em;
+    overflow-y: scroll;
+    overflow-x: hidden;
+    background: var(--bg);
+    scrollbar-width: none;
+  }
+
+  #scroll-container::-webkit-scrollbar {
+    width: 0;
+    height: 0;
+    display: none;
+  }
+
+  #scrollbar {
+    position: fixed;
+    top: 1em;
+    bottom: 1em;
+    right: 0;
+    width: 1em;
+    background: transparent;
+    z-index: 90;
+  }
+
+  #scrollbar-thumb {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3lh;
+    background: var(--fg2);
+    border-radius: 0;
+    cursor: grab;
+  }
+
+  body.scrollbar-dragging {
+    cursor: grabbing;
+    user-select: none;
+  }
+
+  header,
+  footer {
+    position: fixed;
+    width: 100vw;
+    height: 1lh;
+    background: var(--bg);
+    color: var(--fg2);
+    z-index: 100;
+    left: 0px;
+    padding: 0;
+    margin: 0;
+  }
+
+  header {
+    top: 0px;
+    display: flex;
+    flex-wrap: nowrap;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+  }
+
+  footer {
+    padding: 3px;
+    bottom: 0px;
+  }
+
+  #page {
+    position: relative;
+    left: 0;
+    right: 0;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  main {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+    top: 0;
+    left: 1em;
+    background: var(--bg);
+    color: var(--fg);
+    width: calc(100% - 2em);
+  }
+
+  #numbar {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 3ch;
+    background: var(--bg);
+    color: var(--fg2);
+    margin: 0;
+    padding: 0;
+    padding-left: 1em;
+    padding-right: 1em;
+    visibility: hidden;
+    pointer-events: none;
+  }
+
+  #numbar p {
+    margin: 0;
+    padding: 0;
+    text-align: right;
+  }
+
+  h1 {
+    margin: 1lh 0 1lh 0;
+    padding: 0;
+  }
+
+  p,
+  ul {
+    margin: 0 0 1lh 0;
+    padding: 0;
+  }
+
+  ul {
+    padding-left: 1em;
+  }
+
+  li {
+    margin: 0;
+    padding: 0;
+  }
+
+  .col {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    flex-direction: column;
+    gap: 1lh;
+    margin-bottom: 1lh;
+  }
+
+  @media (min-width: 480px) {
+    :root {
+      font-size: 24px;
+    }
+
+    main {
+      display: block;
+      left: 4em;
+      width: calc(100% - 5em);
+    }
+
+    #numbar {
+      visibility: visible;
+      pointer-events: auto;
+    }
+
+    .col {
+      display: flex;
+      gap: 3em;
+      align-items: center;
+      justify-content: flex-start;
+      flex-direction: row;
+    }
+  }
+</style>
+
+<body>
+
+  <header>
+    <a href="index.html" data-content="main-content.html">Home</a>
+    <a href="wiki.html">Wiki</a>
+    <a href="wikipedia.html">Wikipedia</a>
+    <a href="https://git.hugocoto.com">Projects</a>
+    <a href="merch.html" data-content="merch-content.html">Merch</a>
+  </header>
+
+  <div id="scroll-container">
+    <aside id="numbar"></aside>
+    <div id="page">
+      <main>
+
+        <h1>Hugo<i>'s</i> webpage</h1>
+
+        <div class="col">
+          <img src="https://avatars.githubusercontent.com/u/88594185" alt="Picture">
+
+          <ul>
+            <li>Email: <a href="mailto:hugo@hugocoto.com">hugo@hugocoto.com</a></li>
+            <li>Github: <a href="https://git.hugocoto.com">git.hugocoto.com</a></li>
+            <li>Linkdin: <a
+                href="https://es.linkedin.com/in/hugoocoto">Linkedin
+              profile</a></li>
+            <li>Matrix: <a href="https://matrix.to/#/@hugocoto:matrix.org">hugocoto:matrix.org</a></li>
+            <li>Wiki: <a href="wiki.html">hugocoto.com/wiki.html</a></li>
+          </ul>
+        </div>
+
+        <div id="main-content"></div>
+
+        <noscript>Enable JavaScript to load the main content.</noscript>
+
+      </main>
+    </div>
+  </div>
+
+  <div id="scrollbar" aria-hidden="true">
+    <div id="scrollbar-thumb"></div>
+  </div>
+
+  <footer>https://hugocoto.com/</footer>
+
+</body>
+
+<script>
+  const scrollContainer = document.querySelector("#scroll-container");
+  const scrollbar = document.querySelector("#scrollbar");
+  const scrollbarThumb = document.querySelector("#scrollbar-thumb");
+  const numbar = document.querySelector("#numbar");
+  const main = document.querySelector("main");
+  const mainContent = document.querySelector("#main-content");
+  const footer = document.querySelector("footer");
+
+  let marginLines = 10;
+  let numlines = 1;
+  numbar.innerHTML = "<p>1</p>";
+  let lh = numbar.querySelector("p").getBoundingClientRect().height;
+  const alignFooter = () => {
+    footer.style.bottom = (window.innerHeight % lh) + "px";
+  };
+  const setNumlines = () => {
+    main.style.height = "auto";
+    numbar.style.height = "auto";
+    numlines = Math.ceil(main.scrollHeight / lh) + marginLines;
+    numbar.innerHTML = "";
+    for (let i = 1; i <= numlines; i++) {
+      numbar.innerHTML += "<p>" + i + "</p>";
+    }
+    main.style.height = numlines + "lh";
+    numbar.style.height = numlines + "lh";
+  };
+  setNumlines();
+
+  const runScriptsInOrder = (container, scripts, index) => {
+    if (index >= scripts.length) return Promise.resolve();
+    const oldScript = scripts[index];
+    const newScript = document.createElement("script");
+    for (const attr of oldScript.attributes) {
+      newScript.setAttribute(attr.name, attr.value);
+    }
+    newScript.textContent = oldScript.textContent;
+    if (newScript.src) {
+      return new Promise((resolve) => {
+        newScript.onload = resolve;
+        newScript.onerror = resolve;
+        container.appendChild(newScript);
+      }).then(() => runScriptsInOrder(container, scripts, index + 1));
+    }
+    container.appendChild(newScript);
+    return runScriptsInOrder(container, scripts, index + 1);
+  };
+
+  const contentMarginLines = {
+    "main-content.html": 10,
+    "merch-content.html": 50,
+  };
+
+  const loadContent = (url) => {
+    return fetch(url).then((response) => {
+      if (!response.ok) {
+        throw new Error(`Failed to load ${url} (${response.status})`);
+      }
+      return response.text();
+    }).then((html) => {
+      mainContent.innerHTML = "";
+      const template = document.createElement("template");
+      template.innerHTML = html;
+      const scripts = Array.from(template.content.querySelectorAll("script"));
+      scripts.forEach((script) => script.remove());
+      mainContent.appendChild(template.content);
+      marginLines = contentMarginLines[url] ?? 10;
+      return runScriptsInOrder(mainContent, scripts, 0);
+    }).then(() => {
+      setNumlines();
+    }).catch((error) => {
+      console.error(error);
+      mainContent.textContent = `Failed to load content from ${url}.`;
+    });
+  };
+
+  if (mainContent) {
+    loadContent("main-content.html");
+  }
+
+  document.querySelectorAll("header a[data-content]").forEach((link) => {
+    link.addEventListener("click", (event) => {
+      if (!mainContent) return;
+      event.preventDefault();
+      loadContent(link.getAttribute("data-content"));
+    });
+  });
+
+  const updateScrollbar = () => {
+    const trackHeight = scrollbar.clientHeight;
+    const scrollHeight = scrollContainer.scrollHeight;
+    const clientHeight = scrollContainer.clientHeight;
+    const thumbHeight = scrollbarThumb.getBoundingClientRect().height;
+    const maxScrollTop = Math.max(0, scrollHeight - clientHeight - lh);
+    const maxSnapTop = Math.floor(maxScrollTop / lh) * lh;
+    const maxThumbTop = trackHeight - thumbHeight;
+    const scrollTop = Math.min(scrollContainer.scrollTop, maxSnapTop);
+    const thumbTop = maxSnapTop > 0 ? (scrollTop / maxSnapTop) * maxThumbTop : 0;
+
+    scrollbarThumb.style.transform = `translateY(${thumbTop}px)`;
+  };
+
+  let isDragging = false;
+  let dragStartY = 0;
+  let startScrollTop = 0;
+
+  scrollbarThumb.addEventListener("mousedown", (event) => {
+    isDragging = true;
+    dragStartY = event.clientY;
+    startScrollTop = scrollContainer.scrollTop;
+    document.body.classList.add("scrollbar-dragging");
+    event.preventDefault();
+  });
+
+  document.addEventListener("mousemove", (event) => {
+    if (!isDragging) return;
+    const trackHeight = scrollbar.clientHeight;
+    const thumbHeight = scrollbarThumb.getBoundingClientRect().height;
+    const maxThumbTop = trackHeight - thumbHeight;
+    const maxScrollTop = Math.max(0, scrollContainer.scrollHeight - scrollContainer.clientHeight - lh);
+    const maxSnapTop = Math.floor(maxScrollTop / lh) * lh;
+    if (maxThumbTop <= 0 || maxSnapTop <= 0) return;
+    const deltaY = event.clientY - dragStartY;
+    const scrollDelta = (deltaY / maxThumbTop) * maxSnapTop;
+    scrollContainer.scrollTop = Math.min(startScrollTop + scrollDelta, maxSnapTop);
+  });
+
+  document.addEventListener("mouseup", () => {
+    if (!isDragging) return;
+    isDragging = false;
+    document.body.classList.remove("scrollbar-dragging");
+  });
+
+  let snapTimer;
+  const scheduleSnap = () => {
+    clearTimeout(snapTimer);
+    snapTimer = setTimeout(() => {
+      const maxScrollTop = Math.max(0, scrollContainer.scrollHeight - scrollContainer.clientHeight - lh);
+      const maxSnapTop = Math.floor(maxScrollTop / lh) * lh;
+      const snapped = Math.round(scrollContainer.scrollTop / lh) * lh;
+      const clamped = Math.min(snapped, maxSnapTop);
+      scrollContainer.scrollTo({top: clamped, behavior: 'instant'});
+    }, 80);
+  };
+
+  scrollContainer.addEventListener("scroll", () => {
+    const maxScrollTop = Math.max(0, scrollContainer.scrollHeight - scrollContainer.clientHeight - lh);
+    const maxSnapTop = Math.floor(maxScrollTop / lh) * lh;
+    if (scrollContainer.scrollTop > maxSnapTop) {
+      scrollContainer.scrollTo({top: maxSnapTop, behavior: 'instant'});
+      updateScrollbar();
+      return;
+    }
+    updateScrollbar();
+    scheduleSnap();
+  });
+  window.addEventListener("resize", () => {
+    lh = numbar.querySelector("p").getBoundingClientRect().height;
+    updateScrollbar();
+    alignFooter();
+  });
+
+  setNumlines();
+  updateScrollbar();
+  alignFooter();
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(() => {
+      lh = numbar.querySelector("p").getBoundingClientRect().height;
+      setNumlines();
+      updateScrollbar();
+      scheduleSnap();
+      alignFooter();
+    });
+  }
+</script>
+
+</html>

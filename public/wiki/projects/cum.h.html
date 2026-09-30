@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html class="client-nojs vector-feature-language-in-header-enabled vector-feature-language-in-main-menu-disabled vector-feature-language-in-main-page-header-disabled vector-feature-page-tools-pinned-disabled vector-feature-toc-pinned-clientpref-1 vector-feature-main-menu-pinned-disabled vector-feature-limited-width-clientpref-1 vector-feature-limited-width-content-enabled vector-feature-custom-font-size-clientpref-0 vector-feature-appearance-pinned-clientpref-1 skin-theme-clientpref-os vector-toc-available skin-theme-clientpref-thumb-standard" lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<title>cum.h - Hugo's wiki</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes, minimum-scale=0.25, maximum-scale=5.0">
+<link rel="stylesheet" href="/css/archwiki.css">
+<link rel="icon" href="/favicon.ico">
+<style>
+/* my logo instead of the Arch one (archwiki.css is kept verbatim) */
+html > body #archnavbarlogo { width: 40px !important; background: url(/favicon.png) no-repeat !important; background-size: 40px 40px !important; }
+</style>
+</head>
+<body class="skin--responsive skin-vector skin-vector-search-vue mediawiki ltr sitedir-ltr mw-hide-empty-elt ns-0 ns-subject skin-vector-2022 action-view"><div id="archnavbar" class="noprint mw-no-invert">
+    <div id="archnavbarlogo">
+        <p><a id="logo" href="/index.html"></a></p>
+    </div>
+    <div id="archnavbarmenu">
+        <ul id="archnavbarlist">
+            <li id="anb-home"><a href="/index.html">Home</a></li>
+            <li id="anb-wiki" class="anb-selected"><a href="/wiki.html">Wiki</a></li>
+            <li id="anb-wikipedia"><a href="/wikipedia.html">Wikipedia</a></li>
+            <li id="anb-projects"><a href="https://git.hugocoto.com">Projects</a></li>
+            <li id="anb-merch"><a href="/merch.html">Merch</a></li>
+        </ul>
+    </div>
+</div>
+<a class="mw-jump-link" href="#bodyContent">Jump to content</a>
+<div class="vector-header-container">
+	<header class="vector-header mw-header no-font-mode-scale">
+		<div class="vector-header-start">
+<a href="/wiki.html" class="mw-logo">
+	<span class="mw-logo-container skin-invert">
+		<strong class="mw-logo-wordmark">Hugo's wiki</strong>
+	</span>
+</a>
+		</div>
+		<div class="vector-header-end">
+		</div>
+	</header>
+</div>
+<div class="mw-page-container">
+	<div class="mw-page-container-inner">
+		<div class="vector-sitenotice-container">
+			<div id="siteNotice"></div>
+		</div>
+		<div class="vector-column-start">
+			<div class="vector-main-menu-container">
+		<div id="mw-navigation">
+			<nav id="mw-panel" class="vector-main-menu-landmark" aria-label="Site">
+				<div id="vector-main-menu-pinned-container" class="vector-pinned-container">
+				</div>
+		</nav>
+		</div>
+	</div>
+	<div class="vector-sticky-pinned-container">
+				<nav id="mw-panel-toc" aria-label="Contents" class="mw-table-of-contents-container vector-toc-landmark">
+					<div id="vector-toc-pinned-container" class="vector-pinned-container">
+					<div id="vector-toc" class="vector-toc vector-pinnable-element">
+	<div class="vector-pinnable-header vector-toc-pinnable-header vector-pinnable-header-pinned">
+	<h2 class="vector-pinnable-header-label">Contents</h2>
+</div>
+	<ul class="vector-toc-contents" id="mw-panel-toc-list">
+<li id="toc-mw-content-text" class="vector-toc-list-item vector-toc-level-1">
+<a href="#" class="vector-toc-link"><div class="vector-toc-text">Beginning</div></a></li>
+<li id="toc-Recursive_macros" class="vector-toc-list-item vector-toc-level-1 vector-toc-list-item-expanded"><a class="vector-toc-link" href="#Recursive_macros"><div class="vector-toc-text"><span class="vector-toc-numb">1</span><span>Recursive macros</span></div></a><ul id="toc-Recursive_macros-sublist" class="vector-toc-list">
+<li id="toc-Join" class="vector-toc-list-item vector-toc-level-2 vector-toc-list-item-expanded"><a class="vector-toc-link" href="#Join"><div class="vector-toc-text"><span class="vector-toc-numb">1.1</span><span>Join</span></div></a><ul id="toc-Join-sublist" class="vector-toc-list">
+</ul></li>
+<li id="toc-Unused" class="vector-toc-list-item vector-toc-level-2 vector-toc-list-item-expanded"><a class="vector-toc-link" href="#Unused"><div class="vector-toc-text"><span class="vector-toc-numb">1.2</span><span>Unused</span></div></a><ul id="toc-Unused-sublist" class="vector-toc-list">
+</ul></li>
+<li id="toc-Command_add" class="vector-toc-list-item vector-toc-level-2 vector-toc-list-item-expanded"><a class="vector-toc-link" href="#Command_add"><div class="vector-toc-text"><span class="vector-toc-numb">1.3</span><span>Command_add</span></div></a><ul id="toc-Command_add-sublist" class="vector-toc-list">
+</ul></li>
+</ul></li>
+<li id="toc-Dynamic_array" class="vector-toc-list-item vector-toc-level-1 vector-toc-list-item-expanded"><a class="vector-toc-link" href="#Dynamic_array"><div class="vector-toc-text"><span class="vector-toc-numb">2</span><span>Dynamic array</span></div></a><ul id="toc-Dynamic_array-sublist" class="vector-toc-list">
+</ul></li>
+<li id="toc-Commands" class="vector-toc-list-item vector-toc-level-1 vector-toc-list-item-expanded"><a class="vector-toc-link" href="#Commands"><div class="vector-toc-text"><span class="vector-toc-numb">3</span><span>Commands</span></div></a><ul id="toc-Commands-sublist" class="vector-toc-list">
+</ul></li>
+<li id="toc-Helpers" class="vector-toc-list-item vector-toc-level-1 vector-toc-list-item-expanded"><a class="vector-toc-link" href="#Helpers"><div class="vector-toc-text"><span class="vector-toc-numb">4</span><span>Helpers</span></div></a><ul id="toc-Helpers-sublist" class="vector-toc-list">
+</ul></li>
+<li id="toc-Used_by" class="vector-toc-list-item vector-toc-level-1 vector-toc-list-item-expanded"><a class="vector-toc-link" href="#Used_by"><div class="vector-toc-text"><span class="vector-toc-numb">5</span><span>Used by</span></div></a><ul id="toc-Used_by-sublist" class="vector-toc-list">
+</ul></li>
+<li id="toc-See_also" class="vector-toc-list-item vector-toc-level-1 vector-toc-list-item-expanded"><a class="vector-toc-link" href="#See_also"><div class="vector-toc-text"><span class="vector-toc-numb">6</span><span>See also</span></div></a><ul id="toc-See_also-sublist" class="vector-toc-list">
+</ul></li>
+	</ul>
+</div>
+					</div>
+		</nav>
+			</div>
+		</div>
+		<div class="mw-content-container">
+			<main id="content" class="mw-body">
+				<header class="mw-body-header vector-page-titlebar no-font-mode-scale">
+					<h1 id="firstHeading" class="firstHeading mw-first-heading">cum.h</h1>
+				</header>
+				<div class="vector-page-toolbar vector-feature-custom-font-size-clientpref--excluded">
+					<div class="vector-page-toolbar-container">
+						<div id="left-navigation">
+							<nav aria-label="Namespaces">
+<div id="p-associated-pages" class="vector-menu vector-menu-tabs mw-portlet mw-portlet-associated-pages">
+	<div class="vector-menu-content">
+		<ul class="vector-menu-content-list">
+			<li id="ca-nstab-main" class="selected vector-tab-noicon mw-list-item"><a href="#"><span>Page</span></a></li>
+		</ul>
+	</div>
+</div>
+							</nav>
+						</div>
+						<div id="right-navigation" class="vector-collapsible">
+							<nav aria-label="Views">
+<div id="p-views" class="vector-menu vector-menu-tabs mw-portlet mw-portlet-views">
+	<div class="vector-menu-content">
+		<ul class="vector-menu-content-list">
+			<li id="ca-view" class="selected vector-tab-noicon mw-list-item"><a href="#"><span>Read</span></a></li><li id="ca-viewsource" class="vector-tab-noicon mw-list-item"><a href="/wiki/projects/cum.h.md"><span>View source</span></a></li>
+		</ul>
+	</div>
+</div>
+							</nav>
+						</div>
+					</div>
+				</div>
+				<div id="bodyContent" class="vector-body" aria-labelledby="firstHeading">
+					<div class="vector-body-before-content">
+						<div id="siteSub" class="noprint">From Hugo's wiki</div>
+					</div>
+					<div id="contentSub"><div id="mw-content-subtitle"><div class="subpages">&lt; <bdi dir="ltr"><a href="/wiki/projects.html">Projects</a></bdi></div></div></div>
+					<div id="mw-content-text" class="mw-body-content"><div class="mw-content-ltr mw-parser-output" lang="en" dir="ltr">
+<div class="archwiki-template-meta-related-articles"><p>Related articles</p><ul>
+<li><a href="flag.h.html">flag.h</a></li>
+<li><a href="bt.h.html">bt.h</a></li>
+</ul></div>
+<p><strong>cum.h</strong> is a set of Cursed yet Useful Macros for C and
+C++: recursive variadic macros, a type-agnostic dynamic array, a command
+runner, a stack, and small helpers. It is a single header, public
+domain.</p>
+<div class="archwiki-template-box archwiki-template-box-note"><strong>Note</strong> It needs at least <code>-std=gnu99</code> or <code>-std=gnu++11</code>:
+it relies on GNU extensions such as statement expressions,
+<code>__auto_type</code>, <code>__typeof__</code> and
+<code>__VA_OPT__</code>.</div>
+<div class="mw-heading mw-heading2"><h2 id="Recursive_macros">Recursive macros</h2></div>
+<p>The C preprocessor does not allow recursion: while a macro is being
+expanded, its own name is "painted blue" and any appearance of it is
+left alone. cum.h works around this with the classic deferred-expansion
+trick:</p>
+<pre>#define _EMPTY()
+#define _DEFER(_id_) _id_ _EMPTY()
+#define OBSTRUCT(_id_) _id_ _DEFER(_EMPTY)()
+
+#define EVAL(...) EVAL1(EVAL1(EVAL1(__VA_ARGS__)))
+#define EVAL1(...) EVAL2(EVAL2(EVAL2(__VA_ARGS__)))
+...
+#define EVAL5(...) __VA_ARGS__</pre>
+<ul>
+<li><code>OBSTRUCT(M)()</code> hides the call to <code>M</code> so it is
+not expanded during the current scan, only in a later one. At that point
+the macro is no longer "in use", so it can expand again.</li>
+<li><code>EVAL</code> forces the preprocessor to rescan its argument
+many times: every level triples the previous one, for 3⁵ = 243 scans.
+Each scan unrolls one step of the recursion.</li>
+</ul>
+<p>A recursive macro is then written as an <code>INNER</code> macro that
+handles the first argument and calls itself indirectly through an
+<code>INDIRECT</code> macro, while <code>__VA_OPT__</code> stops the
+recursion when there are no arguments left:</p>
+<pre>#define Join(_op_, ...) __VA_OPT__(EVAL(JOIN_INNER(_op_, __VA_ARGS__)))
+#define JOIN_INNER(_op_, a, ...) a __VA_OPT__(_op_ OBSTRUCT(JOIN_INDIRECT)()(_op_, __VA_ARGS__))
+#define JOIN_INDIRECT() JOIN_INNER</pre>
+<div class="mw-heading mw-heading3"><h3 id="Join">Join</h3></div>
+<p><code>Join(op, a, b, c)</code> expands to
+<code>a op b op c</code>:</p>
+<pre>int sum = Join(+, x, y, z);        // x + y + z
+if (Join(&amp;&amp;, ok1, ok2, ok3)) ...   // ok1 &amp;&amp; ok2 &amp;&amp; ok3</pre>
+<p>If the operator is a comma, use <code>__VA_ARGS__</code>
+directly.</p>
+<div class="mw-heading mw-heading3"><h3 id="Unused">Unused</h3></div>
+<p><code>Unused(a, b, c)</code> expands to
+<code>(void) a; (void) b; (void) c;</code>, silencing unused-variable
+warnings for any number of names.</p>
+<div class="mw-heading mw-heading3"><h3 id="Command_add">Command_add</h3></div>
+<p>Appends any number of arguments to a <code>Command</code>, one
+<code>Da_append</code> each:</p>
+<pre>Command cmd = { 0 };
+Command_add(&amp;cmd, &quot;cc&quot;, &quot;-o&quot;, &quot;main&quot;, &quot;main.c&quot;);</pre>
+<div class="mw-heading mw-heading2"><h2 id="Dynamic_array">Dynamic array</h2></div>
+<p><code>Da(type)</code> declares an anonymous struct with
+<code>capacity</code>, <code>count</code> and <code>items</code>:</p>
+<pre>Da(int) nums = { 0 };
+Da_append(&amp;nums, 42);
+Da_insert(&amp;nums, 7, 0);
+Da_foreach(n, nums) printf(&quot;%d\n&quot;, *n);
+Da_destroy(&amp;nums);</pre>
+<table class="wikitable">
+<thead>
+<tr>
+<th>Macro</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Da_append(da, e)</code></td>
+<td>Add <code>e</code> at the end, doubling the capacity when full</td>
+</tr>
+<tr>
+<td><code>Da_insert(da, e, i)</code></td>
+<td>Insert <code>e</code> at index <code>i</code></td>
+</tr>
+<tr>
+<td><code>Da_remove(da, i)</code>, <code>Da_remove_last(da)</code></td>
+<td>Remove an element</td>
+</tr>
+<tr>
+<td><code>Da_index(elem_ptr, da)</code></td>
+<td>Index of an element given a pointer to it</td>
+</tr>
+<tr>
+<td><code>Da_foreach(i, da)</code></td>
+<td>Iterate with <code>i</code> pointing to each element</td>
+</tr>
+<tr>
+<td><code>Da_dup(da)</code></td>
+<td>Copy of the struct and its buffer</td>
+</tr>
+<tr>
+<td><code>Da_destroy(da)</code></td>
+<td>Free the buffer and reset the array</td>
+</tr>
+</tbody>
+</table>
+<p><code>Ss(type)</code> is the same structure used as a stack, with
+<code>Ss_push</code>, <code>Ss_pop</code> and <code>Ss_top</code>.</p>
+<div class="mw-heading mw-heading2"><h2 id="Commands">Commands</h2></div>
+<p><code>Command</code> is a <code>Da(char *)</code>.
+<code>DECLARE_COMMAND_RUN()</code> defines
+<code>Command_run(cmd)</code>, which forks, <code>execvp</code>s the
+command and waits for it. It returns the exit status, 127 if exec
+failed, or 1 if the fork failed or the child was killed by a signal.</p>
+<pre>DECLARE_COMMAND_RUN()
+
+Command cmd = { 0 };
+Command_add(&amp;cmd, &quot;make&quot;, &quot;-j8&quot;);
+int status = Command_run(cmd);
+Command_destroy(&amp;cmd);</pre>
+<div class="mw-heading mw-heading2"><h2 id="Helpers">Helpers</h2></div>
+<table class="wikitable">
+<thead>
+<tr>
+<th>Macro</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Let</code></td>
+<td><code>__auto_type</code> in C, <code>auto</code> in C++</td>
+</tr>
+<tr>
+<td><code>Typeof(x)</code></td>
+<td><code>__typeof__</code> / <code>typeof</code></td>
+</tr>
+<tr>
+<td><code>Todo(fmt, ...)</code></td>
+<td>Print file, line and message, then <code>abort()</code></td>
+</tr>
+<tr>
+<td><code>Min(a, b)</code>, <code>Max(a, b)</code></td>
+<td>Evaluate each argument once</td>
+</tr>
+<tr>
+<td><code>Memdup(x)</code>, <code>Memzero(x)</code></td>
+<td>Heap copy / zero an object</td>
+</tr>
+<tr>
+<td><code>KB(x)</code>, <code>MB(x)</code>, <code>GB(x)</code>,
+<code>TB(x)</code></td>
+<td>Sizes as <code>size_t</code></td>
+</tr>
+<tr>
+<td><code>Bf_set</code>, <code>Bf_clr</code>, <code>Bf_has</code></td>
+<td>Bit flags</td>
+</tr>
+<tr>
+<td><code>Tostr(x)</code></td>
+<td>Stringify</td>
+</tr>
+</tbody>
+</table>
+<div class="mw-heading mw-heading2"><h2 id="Used_by">Used by</h2></div>
+<ul>
+<li><a href="pm.html">pm</a>.</li>
+</ul>
+<div class="mw-heading mw-heading2"><h2 id="See_also">See also</h2></div>
+<ul>
+<li><a href="https://github.com/hugoocoto/cum.h">Source code</a> (public
+domain)</li>
+</ul>
+</div></div>
+					<div id="catlinks" class="catlinks"><div id="mw-normal-catlinks" class="mw-normal-catlinks">Categories: <ul><li>C
+libraries</li></ul></div></div>
+				</div>
+			</main>
+		</div>
+		<div class="mw-footer-container">
+<footer id="footer" class="mw-footer">
+	<ul id="footer-info">
+	<li id="footer-info-lastmod"> This page was last edited on 30 September
+2026, at 15:36.</li>
+	<li id="footer-info-copyright">Content is available under <a class="external" rel="nofollow" href="https://www.gnu.org/copyleft/fdl.html">GNU Free Documentation License 1.3 or later</a> unless otherwise noted.</li>
+</ul>
+	<ul id="footer-places">
+	<li id="footer-places-home"><a href="/index.html">Home</a></li>
+	<li id="footer-places-wiki"><a href="/wiki.html">Wiki main page</a></li>
+	<li id="footer-places-projects"><a href="/wiki/projects.html">Projects</a></li>
+<li id="footer-places-github"><a href="https://github.com/hugoocoto">GitHub</a></li>
+</ul>
+</footer>
+		</div>
+	</div>
+</div>
+</body>
+</html>

@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html class="client-nojs vector-feature-language-in-header-enabled vector-feature-language-in-main-menu-disabled vector-feature-language-in-main-page-header-disabled vector-feature-page-tools-pinned-disabled vector-feature-toc-pinned-clientpref-1 vector-feature-main-menu-pinned-disabled vector-feature-limited-width-clientpref-1 vector-feature-limited-width-content-enabled vector-feature-custom-font-size-clientpref-0 vector-feature-appearance-pinned-clientpref-1 skin-theme-clientpref-os vector-toc-available skin-theme-clientpref-thumb-standard" lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<title>Projects - Hugo's wiki</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes, minimum-scale=0.25, maximum-scale=5.0">
+<link rel="stylesheet" href="/css/archwiki.css">
+<link rel="icon" href="/favicon.ico">
+<style>
+/* my logo instead of the Arch one (archwiki.css is kept verbatim) */
+html > body #archnavbarlogo { width: 40px !important; background: url(/favicon.png) no-repeat !important; background-size: 40px 40px !important; }
+</style>
+</head>
+<body class="skin--responsive skin-vector skin-vector-search-vue mediawiki ltr sitedir-ltr mw-hide-empty-elt ns-0 ns-subject skin-vector-2022 action-view"><div id="archnavbar" class="noprint mw-no-invert">
+    <div id="archnavbarlogo">
+        <p><a id="logo" href="/index.html"></a></p>
+    </div>
+    <div id="archnavbarmenu">
+        <ul id="archnavbarlist">
+            <li id="anb-home"><a href="/index.html">Home</a></li>
+            <li id="anb-wiki" class="anb-selected"><a href="/wiki.html">Wiki</a></li>
+            <li id="anb-wikipedia"><a href="/wikipedia.html">Wikipedia</a></li>
+            <li id="anb-projects"><a href="https://git.hugocoto.com">Projects</a></li>
+            <li id="anb-merch"><a href="/merch.html">Merch</a></li>
+        </ul>
+    </div>
+</div>
+<a class="mw-jump-link" href="#bodyContent">Jump to content</a>
+<div class="vector-header-container">
+	<header class="vector-header mw-header no-font-mode-scale">
+		<div class="vector-header-start">
+<a href="/wiki.html" class="mw-logo">
+	<span class="mw-logo-container skin-invert">
+		<strong class="mw-logo-wordmark">Hugo's wiki</strong>
+	</span>
+</a>
+		</div>
+		<div class="vector-header-end">
+		</div>
+	</header>
+</div>
+<div class="mw-page-container">
+	<div class="mw-page-container-inner">
+		<div class="vector-sitenotice-container">
+			<div id="siteNotice"></div>
+		</div>
+		<div class="vector-column-start">
+			<div class="vector-main-menu-container">
+		<div id="mw-navigation">
+			<nav id="mw-panel" class="vector-main-menu-landmark" aria-label="Site">
+				<div id="vector-main-menu-pinned-container" class="vector-pinned-container">
+				</div>
+		</nav>
+		</div>
+	</div>
+	<div class="vector-sticky-pinned-container">
+				<nav id="mw-panel-toc" aria-label="Contents" class="mw-table-of-contents-container vector-toc-landmark">
+					<div id="vector-toc-pinned-container" class="vector-pinned-container">
+					<div id="vector-toc" class="vector-toc vector-pinnable-element">
+	<div class="vector-pinnable-header vector-toc-pinnable-header vector-pinnable-header-pinned">
+	<h2 class="vector-pinnable-header-label">Contents</h2>
+</div>
+	<ul class="vector-toc-contents" id="mw-panel-toc-list">
+<li id="toc-mw-content-text" class="vector-toc-list-item vector-toc-level-1">
+<a href="#" class="vector-toc-link"><div class="vector-toc-text">Beginning</div></a></li>
+<li id="toc-Tools_and_applications" class="vector-toc-list-item vector-toc-level-1 vector-toc-list-item-expanded"><a class="vector-toc-link" href="#Tools_and_applications"><div class="vector-toc-text"><span class="vector-toc-numb">1</span><span>Tools and applications</span></div></a><ul id="toc-Tools_and_applications-sublist" class="vector-toc-list">
+</ul></li>
+<li id="toc-C_libraries" class="vector-toc-list-item vector-toc-level-1 vector-toc-list-item-expanded"><a class="vector-toc-link" href="#C_libraries"><div class="vector-toc-text"><span class="vector-toc-numb">2</span><span>C libraries</span></div></a><ul id="toc-C_libraries-sublist" class="vector-toc-list">
+</ul></li>
+<li id="toc-Languages_and_compilers" class="vector-toc-list-item vector-toc-level-1 vector-toc-list-item-expanded"><a class="vector-toc-link" href="#Languages_and_compilers"><div class="vector-toc-text"><span class="vector-toc-numb">3</span><span>Languages and compilers</span></div></a><ul id="toc-Languages_and_compilers-sublist" class="vector-toc-list">
+</ul></li>
+<li id="toc-Games" class="vector-toc-list-item vector-toc-level-1 vector-toc-list-item-expanded"><a class="vector-toc-link" href="#Games"><div class="vector-toc-text"><span class="vector-toc-numb">4</span><span>Games</span></div></a><ul id="toc-Games-sublist" class="vector-toc-list">
+</ul></li>
+<li id="toc-Configuration_and_themes" class="vector-toc-list-item vector-toc-level-1 vector-toc-list-item-expanded"><a class="vector-toc-link" href="#Configuration_and_themes"><div class="vector-toc-text"><span class="vector-toc-numb">5</span><span>Configuration and themes</span></div></a><ul id="toc-Configuration_and_themes-sublist" class="vector-toc-list">
+</ul></li>
+<li id="toc-Documents_and_Typst" class="vector-toc-list-item vector-toc-level-1 vector-toc-list-item-expanded"><a class="vector-toc-link" href="#Documents_and_Typst"><div class="vector-toc-text"><span class="vector-toc-numb">6</span><span>Documents and Typst</span></div></a><ul id="toc-Documents_and_Typst-sublist" class="vector-toc-list">
+</ul></li>
+<li id="toc-Claude_skills" class="vector-toc-list-item vector-toc-level-1 vector-toc-list-item-expanded"><a class="vector-toc-link" href="#Claude_skills"><div class="vector-toc-text"><span class="vector-toc-numb">7</span><span>Claude skills</span></div></a><ul id="toc-Claude_skills-sublist" class="vector-toc-list">
+</ul></li>
+<li id="toc-Web_and_infrastructure" class="vector-toc-list-item vector-toc-level-1 vector-toc-list-item-expanded"><a class="vector-toc-link" href="#Web_and_infrastructure"><div class="vector-toc-text"><span class="vector-toc-numb">8</span><span>Web and infrastructure</span></div></a><ul id="toc-Web_and_infrastructure-sublist" class="vector-toc-list">
+</ul></li>
+<li id="toc-Other" class="vector-toc-list-item vector-toc-level-1 vector-toc-list-item-expanded"><a class="vector-toc-link" href="#Other"><div class="vector-toc-text"><span class="vector-toc-numb">9</span><span>Other</span></div></a><ul id="toc-Other-sublist" class="vector-toc-list">
+</ul></li>
+	</ul>
+</div>
+					</div>
+		</nav>
+			</div>
+		</div>
+		<div class="mw-content-container">
+			<main id="content" class="mw-body">
+				<header class="mw-body-header vector-page-titlebar no-font-mode-scale">
+					<h1 id="firstHeading" class="firstHeading mw-first-heading">Projects</h1>
+				</header>
+				<div class="vector-page-toolbar vector-feature-custom-font-size-clientpref--excluded">
+					<div class="vector-page-toolbar-container">
+						<div id="left-navigation">
+							<nav aria-label="Namespaces">
+<div id="p-associated-pages" class="vector-menu vector-menu-tabs mw-portlet mw-portlet-associated-pages">
+	<div class="vector-menu-content">
+		<ul class="vector-menu-content-list">
+			<li id="ca-nstab-main" class="selected vector-tab-noicon mw-list-item"><a href="#"><span>Page</span></a></li>
+		</ul>
+	</div>
+</div>
+							</nav>
+						</div>
+						<div id="right-navigation" class="vector-collapsible">
+							<nav aria-label="Views">
+<div id="p-views" class="vector-menu vector-menu-tabs mw-portlet mw-portlet-views">
+	<div class="vector-menu-content">
+		<ul class="vector-menu-content-list">
+			<li id="ca-view" class="selected vector-tab-noicon mw-list-item"><a href="#"><span>Read</span></a></li><li id="ca-viewsource" class="vector-tab-noicon mw-list-item"><a href="/wiki/projects.md"><span>View source</span></a></li>
+		</ul>
+	</div>
+</div>
+							</nav>
+						</div>
+					</div>
+				</div>
+				<div id="bodyContent" class="vector-body" aria-labelledby="firstHeading">
+					<div class="vector-body-before-content">
+						<div id="siteSub" class="noprint">From Hugo's wiki</div>
+					</div>
+					<div id="contentSub"><div id="mw-content-subtitle"></div></div>
+					<div id="mw-content-text" class="mw-body-content"><div class="mw-content-ltr mw-parser-output" lang="en" dir="ltr">
+<p>Every public project on <a
+href="https://github.com/hugoocoto">GitHub</a>, grouped by kind. Forks
+are not listed.</p>
+<div class="mw-heading mw-heading2"><h2 id="Tools_and_applications">Tools and applications</h2></div>
+<table class="wikitable">
+<thead>
+<tr>
+<th>Project</th>
+<th>Description</th>
+<th>Language</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="projects/pm.html">pm</a></td>
+<td>Package manager configured in Lua, builds in parallel</td>
+<td>C</td>
+</tr>
+<tr>
+<td><a
+href="projects/pm-user-repository.html">pm-user-repository</a></td>
+<td>Community registry of package definitions for pm</td>
+<td>Lua</td>
+</tr>
+<tr>
+<td><a href="projects/isf.html">isf</a></td>
+<td>Two-way folder sync over ssh</td>
+<td>C</td>
+</tr>
+<tr>
+<td><a href="projects/vicel.html">vicel</a></td>
+<td>Terminal spreadsheet editor with Vim motions</td>
+<td>C</td>
+</tr>
+<tr>
+<td><a href="projects/wl2kodi.html">wl2kodi</a></td>
+<td>Screen mirroring from wlroots Wayland to Kodi</td>
+<td>Shell</td>
+</tr>
+<tr>
+<td><a href="projects/tffpr.html">tffpr</a></td>
+<td>PDF RSVP speed reader</td>
+<td>C</td>
+</tr>
+<tr>
+<td><a href="projects/yaci.html">yaci</a></td>
+<td>Calculator interpreter with a C FFI</td>
+<td>C</td>
+</tr>
+<tr>
+<td><a href="projects/dv.html">dv</a></td>
+<td>Directory view with regex editing</td>
+<td>C</td>
+</tr>
+<tr>
+<td><a href="projects/b.html">b</a></td>
+<td>Minimal Qt browser</td>
+<td>C++</td>
+</tr>
+<tr>
+<td><a href="projects/zrun.html">zrun</a></td>
+<td>Fuzzy application launcher</td>
+<td>Zig</td>
+</tr>
+<tr>
+<td><a href="projects/eqnx.html">eqnx</a></td>
+<td>Plugin-based application environment (archived)</td>
+<td>Rust</td>
+</tr>
+<tr>
+<td><a href="projects/tui-do.html">tui-do</a></td>
+<td>Task list for the terminal, stored in Lua</td>
+<td>C</td>
+</tr>
+<tr>
+<td><a href="projects/todo.html">todo</a></td>
+<td>The original to-do list for the terminal</td>
+<td>C</td>
+</tr>
+<tr>
+<td><a href="projects/fetch.html">fetch</a></td>
+<td>Suckless-style system info fetcher</td>
+<td>C</td>
+</tr>
+<tr>
+<td><a href="projects/pdfjoin.html">pdfjoin</a></td>
+<td>Merge PDFs keeping their outlines</td>
+<td>Python</td>
+</tr>
+<tr>
+<td><a href="projects/wallpapers.html">wallpapers</a></td>
+<td>Wallpaper collection and rotation script</td>
+<td>Shell</td>
+</tr>
+<tr>
+<td><a href="projects/piano.html">piano</a></td>
+<td>A piano for the terminal</td>
+<td>C</td>
+</tr>
+</tbody>
+</table>
+<div class="mw-heading mw-heading2"><h2 id="C_libraries">C libraries</h2></div>
+<table class="wikitable">
+<thead>
+<tr>
+<th>Project</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="projects/flag.h.html">flag.h</a></td>
+<td>Command line flag parser, inspired by argparse</td>
+</tr>
+<tr>
+<td><a href="projects/conf.h.html">conf.h</a></td>
+<td>Lua config file reader for C and C++</td>
+</tr>
+<tr>
+<td><a href="projects/cum.h.html">cum.h</a></td>
+<td>Cursed yet Useful Macros</td>
+</tr>
+<tr>
+<td><a href="projects/bt.h.html">bt.h</a></td>
+<td>Red-black tree with string keys</td>
+</tr>
+<tr>
+<td><a href="projects/timeslice.h.html">timeslice.h</a></td>
+<td>Overhead-corrected wall-clock timer</td>
+</tr>
+<tr>
+<td><a href="projects/cpu-usage.html">cpu-usage</a></td>
+<td>CPU usage and RAPL energy readings on Linux</td>
+</tr>
+<tr>
+<td><a href="projects/enc.html">enc</a></td>
+<td>Base64 and SHA-256</td>
+</tr>
+<tr>
+<td><a href="projects/passimg.html">passimg</a></td>
+<td>Passwords taken from an image</td>
+</tr>
+<tr>
+<td><a href="projects/mmmalloc.html">mmmalloc</a></td>
+<td>Misoptimised memory allocator</td>
+</tr>
+<tr>
+<td><a href="projects/thread_pool.html">thread_pool</a></td>
+<td>Apply a function to an array in parallel</td>
+</tr>
+<tr>
+<td><a href="projects/printf.html">printf</a></td>
+<td>A dumb printf</td>
+</tr>
+</tbody>
+</table>
+<div class="mw-heading mw-heading2"><h2 id="Languages_and_compilers">Languages and compilers</h2></div>
+<table class="wikitable">
+<thead>
+<tr>
+<th>Project</th>
+<th>Description</th>
+<th>Language</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="projects/lang.html">lang</a></td>
+<td>Lu, a programming language</td>
+<td>C</td>
+</tr>
+<tr>
+<td><a href="projects/malpp.html">malpp</a></td>
+<td>Comment directives that make loops malleable</td>
+<td>C</td>
+</tr>
+<tr>
+<td><a href="projects/lineit.html">lineit</a></td>
+<td>A blueprint-like language</td>
+<td>C</td>
+</tr>
+<tr>
+<td><a href="projects/nvim-lu.html">nvim-lu</a></td>
+<td>Lu syntax highlighting for Neovim</td>
+<td>Vim Script</td>
+</tr>
+</tbody>
+</table>
+<div class="mw-heading mw-heading2"><h2 id="Games">Games</h2></div>
+<table class="wikitable">
+<thead>
+<tr>
+<th>Project</th>
+<th>Description</th>
+<th>Language</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="projects/tetris.html">tetris</a></td>
+<td>Tetris for the terminal</td>
+<td>C</td>
+</tr>
+<tr>
+<td><a href="projects/freecell.html">freecell</a></td>
+<td>FreeCell solitaire with raylib</td>
+<td>C++</td>
+</tr>
+<tr>
+<td><a href="projects/pokerish.html">pokerish</a></td>
+<td>Texas Hold'em server for bots</td>
+<td>C++</td>
+</tr>
+<tr>
+<td><a href="projects/freedoom.html">freedoom</a></td>
+<td>Something like a naked game engine</td>
+<td>C</td>
+</tr>
+<tr>
+<td><a href="projects/minesweeper_bot.html">minesweeper_bot</a></td>
+<td>Bot for minesweeper.org</td>
+<td>Python</td>
+</tr>
+<tr>
+<td><a href="projects/maze_generator.html">maze_generator</a></td>
+<td>Draw a maze into an image and solve it</td>
+<td>Python</td>
+</tr>
+</tbody>
+</table>
+<div class="mw-heading mw-heading2"><h2 id="Configuration_and_themes">Configuration and themes</h2></div>
+<table class="wikitable">
+<thead>
+<tr>
+<th>Project</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="projects/dotfiles.html">dotfiles</a></td>
+<td>My configs</td>
+</tr>
+<tr>
+<td><a href="projects/st.html">st</a></td>
+<td>My patched suckless terminal</td>
+</tr>
+<tr>
+<td><a href="projects/gogh-theme.html">gogh-theme</a></td>
+<td>Base16 Gogh scheme for kitty and Neovim</td>
+</tr>
+<tr>
+<td><a href="projects/nvim-gogh.html">nvim-gogh</a></td>
+<td>The Gogh colorscheme for Neovim</td>
+</tr>
+<tr>
+<td><a
+href="projects/vm-unsupported-releases.html">vm-unsupported-releases</a></td>
+<td>Packages built for a 2018 Debian VM</td>
+</tr>
+</tbody>
+</table>
+<div class="mw-heading mw-heading2"><h2 id="Documents_and_Typst">Documents and Typst</h2></div>
+<table class="wikitable">
+<thead>
+<tr>
+<th>Project</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="projects/wired-ieee.html">wired-ieee</a></td>
+<td>Multilanguage IEEE paper template</td>
+</tr>
+<tr>
+<td><a href="projects/resume.html">resume</a></td>
+<td>My resume</td>
+</tr>
+<tr>
+<td><a href="projects/conf.h-paper.html">conf.h-paper</a></td>
+<td>Paper about conf.h</td>
+</tr>
+</tbody>
+</table>
+<div class="mw-heading mw-heading2"><h2 id="Claude_skills">Claude skills</h2></div>
+<table class="wikitable">
+<thead>
+<tr>
+<th>Project</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a
+href="projects/always-typst.skill.html">always-typst.skill</a></td>
+<td>Make Claude build PDFs with Typst</td>
+</tr>
+<tr>
+<td><a href="projects/cesga-ft3-skill.html">cesga-ft3-skill</a></td>
+<td>Guide to CESGA's FinisTerrae III</td>
+</tr>
+</tbody>
+</table>
+<div class="mw-heading mw-heading2"><h2 id="Web_and_infrastructure">Web and infrastructure</h2></div>
+<table class="wikitable">
+<thead>
+<tr>
+<th>Project</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="projects/hugocoto.com.html">hugocoto.com</a></td>
+<td>The previous version of my website</td>
+</tr>
+<tr>
+<td><a href="projects/grafana-template.html">grafana-template</a></td>
+<td>Docker Grafana stack with MySQL and CSV sources</td>
+</tr>
+</tbody>
+</table>
+<div class="mw-heading mw-heading2"><h2 id="Other">Other</h2></div>
+<table class="wikitable">
+<thead>
+<tr>
+<th>Project</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="projects/blank.html">blank</a></td>
+<td>GitHub says that name cannot be blank</td>
+</tr>
+</tbody>
+</table>
+</div></div>
+				</div>
+			</main>
+		</div>
+		<div class="mw-footer-container">
+<footer id="footer" class="mw-footer">
+	<ul id="footer-info">
+	<li id="footer-info-lastmod"> This page was last edited on 30 September
+2026, at 15:36.</li>
+	<li id="footer-info-copyright">Content is available under <a class="external" rel="nofollow" href="https://www.gnu.org/copyleft/fdl.html">GNU Free Documentation License 1.3 or later</a> unless otherwise noted.</li>
+</ul>
+	<ul id="footer-places">
+	<li id="footer-places-home"><a href="/index.html">Home</a></li>
+	<li id="footer-places-wiki"><a href="/wiki.html">Wiki main page</a></li>
+	<li id="footer-places-projects"><a href="/wiki/projects.html">Projects</a></li>
+<li id="footer-places-github"><a href="https://github.com/hugoocoto">GitHub</a></li>
+</ul>
+</footer>
+		</div>
+	</div>
+</div>
+</body>
+</html>
