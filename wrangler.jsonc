@@ -2,13 +2,10 @@
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "landing",
   "compatibility_date": "2026-04-14",
-  "observability": {
-    "enabled": true
-  },
-  "assets": {
-    "directory": "./content"
-  },
   "compatibility_flags": [
     "nodejs_compat"
-  ]
+  ],
+  // Cloudflare Pages serves this directory. It is built and committed by the
+  // GitHub Action (.github/workflows/deploy.yml), never by hand.
+  "pages_build_output_dir": "./public"
 }

@@ -2,6 +2,8 @@
 # ArchWiki-looking html pages next to their sources. Runs in parallel.
 #
 #   make          build everything that changed
+#   make public   build, then copy the whole site to public/ (what Cloudflare
+#                 Pages serves; only the GitHub Action runs this)
 #   make clean    remove generated html
 #   make serve    build and serve content/ on http://127.0.0.1:8000
 
@@ -17,7 +19,7 @@ WIKI_HTML := $(WIKI_MD:.md=.html)
 # "26 September 2026, at 05:27" from the last commit that touched the page
 lastmod = $(shell git log -1 --format=%cd --date='format:%-d %B %Y, at %H:%M' -- $(1) 2>/dev/null)
 
-.PHONY: all clean serve
+.PHONY: all public clean serve
 
 all: $(WIKI_HTML)
 
@@ -27,6 +29,10 @@ content/%.html: content/%.md $(TEMPLATE) $(FILTER)
 		--template=$(TEMPLATE) --lua-filter=$(FILTER) \
 		--metadata=date:"$(or $(call lastmod,$<),$(shell date '+%-d %B %Y, at %H:%M'))" \
 		--output=$@ $<
+
+public: all
+	rm -rf public
+	cp -r content public
 
 clean:
 	rm -f $(WIKI_HTML)

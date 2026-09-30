@@ -68,6 +68,18 @@ local boxes = {
   WARNING = { "warning", "Warning" }, CAUTION = { "warning", "Warning" },
 }
 
+local function box(kind, blocks)
+  -- a leading paragraph goes inline, right after the bold label
+  if blocks[1] and blocks[1].t == "Para" then
+    blocks[1] = pandoc.Plain(blocks[1].content)
+  end
+  local body = pandoc.write(pandoc.Pandoc(blocks), "html")
+  return pandoc.RawBlock("html", string.format(
+    '<div class="archwiki-template-box archwiki-template-box-%s"><strong>%s</strong> %s</div>',
+    boxes[kind][1], boxes[kind][2], body))
+end
+
+-- pandoc < 3.1.10: the alert is still a blockquote starting with "[!NOTE]"
 function BlockQuote(el)
   local first = el.content[1]
   if not first or first.t ~= "Para" then return nil end
@@ -80,13 +92,21 @@ function BlockQuote(el)
     inlines:remove(1)
   end
 
-  local blocks = pandoc.List({ pandoc.Plain(inlines) })
+  local blocks = pandoc.List({ pandoc.Para(inlines) })
   for i = 2, #el.content do blocks:insert(el.content[i]) end
-  local body = pandoc.write(pandoc.Pandoc(blocks), "html")
+  return box(kind, blocks)
+end
 
-  return pandoc.RawBlock("html", string.format(
-    '<div class="archwiki-template-box archwiki-template-box-%s"><strong>%s</strong> %s</div>',
-    boxes[kind][1], boxes[kind][2], body))
+-- newer pandoc (gfm "alerts"): <div class="note"><div class="title">Note</div>...
+function Div(el)
+  local kind = el.classes[1] and el.classes[1]:upper()
+  local title = el.content[1]
+  if not boxes[kind] or not title or title.t ~= "Div" or not title.classes:includes("title") then
+    return nil
+  end
+  local blocks = pandoc.List()
+  for i = 2, #el.content do blocks:insert(el.content[i]) end
+  return box(kind, blocks)
 end
 
 -- Headings + TOC + page metadata ------------------------------------------
@@ -161,6 +181,6 @@ function Pandoc(doc)
 end
 
 return {
-  { Link = Link, CodeBlock = CodeBlock, BlockQuote = BlockQuote, Table = Table },
+  { Link = Link, CodeBlock = CodeBlock, BlockQuote = BlockQuote, Div = Div, Table = Table },
   { Pandoc = Pandoc },
 }

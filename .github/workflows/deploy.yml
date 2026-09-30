@@ -1,31 +1,47 @@
-name: Build wiki and deploy
+name: Build site
+
+# Compiles the wiki markdown and commits the finished site to public/ on main.
+# Cloudflare Pages deploys main and serves public/ (pages_build_output_dir in
+# wrangler.jsonc). public/ is git-ignored, so only this workflow commits it.
 
 on:
   push:
     branches: [main]
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 concurrency:
-  group: deploy
-  cancel-in-progress: true
+  group: site
+  cancel-in-progress: false # queue runs so each push gets built
 
 jobs:
-  deploy:
+  build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0 # full history, for the "last edited on" dates
 
-      - name: Install pandoc
-        run: sudo apt-get update && sudo apt-get install -y pandoc
+      - name: Install pandoc (latest release)
+        uses: pandoc/actions/setup@v1
 
-      - name: Compile wiki markdown to html
-        run: make
+      - name: Build the site into public/
+        run: make public
 
-      - name: Deploy content/ to Cloudflare
-        uses: cloudflare/wrangler-action@v3
-        with:
-          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          command: deploy
+      - name: Commit public/ to main
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A -f public
+          if git diff --cached --quiet; then
+            echo "public/ is up to date"
+            exit 0
+          fi
+          git commit -q -m "Build site from ${GITHUB_SHA::7}"
+          for try in 1 2 3; do
+            git pull -q --rebase origin main && git push origin HEAD:main && exit 0
+            sleep 5
+          done
+          exit 1
