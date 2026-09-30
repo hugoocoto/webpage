@@ -4,7 +4,7 @@ title: Main page
 
 Welcome to **Hugo's wiki**. This is the documentation for the software I
 write: one article per public project, with what it does, how to build it
-and how to use it. The code itself lives on
+and how to use it, plus a few [guides](wiki/guides.md). The code itself lives on
 [GitHub](https://github.com/hugoocoto).
 
 Most of it is C, small, and written because I wanted to know how something
@@ -38,7 +38,14 @@ Copy one file into your project and include it.
 - [bt.h](wiki/projects/bt.h.md), [timeslice.h](wiki/projects/timeslice.h.md),
   [cpu-usage](wiki/projects/cpu-usage.md), [enc](wiki/projects/enc.md).
 
+## Guides
+
+- [Zathura](wiki/guides/zathura.md): set up and customize the PDF reader.
+- [Isolating a CPU](wiki/guides/aislamiento_cpu.md) for more precise
+  measurements (Spanish).
+
 ## Browse
 
 - [All projects](wiki/projects.md), grouped by kind.
+- [All guides](wiki/guides.md).
 - [Home page](/index.html).
