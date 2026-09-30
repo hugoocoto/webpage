@@ -1,0 +1,166 @@
+-- Pandoc filter that turns plain markdown into ArchWiki-shaped HTML.
+--
+--  * heading ids like MediaWiki ("See also" -> "See_also")
+--  * headings wrapped in <div class="mw-heading mw-headingN">
+--  * sidebar table of contents in vector-2022 markup (toc variable)
+--  * code blocks as bare <pre> (no highlighting, like the wiki)
+--  * tables get the "wikitable" class
+--  * "> [!NOTE]", "> [!TIP]", "> [!WARNING]"... -> archwiki-template-box
+--  * relative links to foo.md become foo.html
+--  * title / breadcrumb / view-source link derived from the file path
+
+local stringify = pandoc.utils.stringify
+
+local function mw_id(text)
+  return (text:gsub("%s+", "_"))
+end
+
+local function esc(s)
+  return (s:gsub("&", "&amp;"):gsub("<", "&lt;"):gsub(">", "&gt;"):gsub('"', "&quot;"))
+end
+
+local function file_title(path)
+  local name = pandoc.path.split_extension(pandoc.path.filename(path))
+  return (name:gsub("[_-]", " "))
+end
+
+-- title: from another page's front matter, falling back to its file name
+local function page_title(path)
+  local f = io.open(path, "r")
+  if f then
+    local head = f:read(4096) or ""
+    f:close()
+    local t = head:match("^%-%-%-\n.-\ntitle:%s*([^\n]+)") or head:match("^%-%-%-\ntitle:%s*([^\n]+)")
+    if t then return (t:gsub("^[\"']", ""):gsub("[\"']%s*$", "")) end
+  end
+  return file_title(path)
+end
+
+-- Links -------------------------------------------------------------------
+
+function Link(el)
+  local t = el.target
+  if not t:match("^%a[%w+.-]*:") and not t:match("^#") then
+    el.target = t:gsub("%.md$", ".html"):gsub("%.md#", ".html#")
+  end
+  return el
+end
+
+-- Code blocks --------------------------------------------------------------
+
+function CodeBlock(el)
+  return pandoc.RawBlock("html", "<pre>" .. esc(el.text) .. "</pre>")
+end
+
+-- Tables -----------------------------------------------------------------
+
+function Table(el)
+  el.classes:insert("wikitable")
+  return el
+end
+
+-- Note / Tip / Warning boxes ----------------------------------------------
+
+-- GitHub alert kind -> { archwiki box class, label }
+local boxes = {
+  NOTE = { "note", "Note" }, IMPORTANT = { "note", "Note" },
+  TIP = { "tip", "Tip" },
+  WARNING = { "warning", "Warning" }, CAUTION = { "warning", "Warning" },
+}
+
+function BlockQuote(el)
+  local first = el.content[1]
+  if not first or first.t ~= "Para" then return nil end
+  local kind = stringify(first.content[1] or ""):match("^%[!(%u+)%]$")
+  if not kind or not boxes[kind] then return nil end
+
+  local inlines = pandoc.List(first.content)
+  inlines:remove(1)
+  while inlines[1] and (inlines[1].t == "Space" or inlines[1].t == "SoftBreak") do
+    inlines:remove(1)
+  end
+
+  local blocks = pandoc.List({ pandoc.Plain(inlines) })
+  for i = 2, #el.content do blocks:insert(el.content[i]) end
+  local body = pandoc.write(pandoc.Pandoc(blocks), "html")
+
+  return pandoc.RawBlock("html", string.format(
+    '<div class="archwiki-template-box archwiki-template-box-%s"><strong>%s</strong> %s</div>',
+    boxes[kind][1], boxes[kind][2], body))
+end
+
+-- Headings + TOC + page metadata ------------------------------------------
+
+function Pandoc(doc)
+  local toc, stack, counters = {}, {}, {}
+  local blocks = pandoc.List()
+
+  for _, b in ipairs(doc.blocks) do
+    if b.t == "Header" and b.level >= 2 then
+      local text = stringify(b.content)
+      local id = mw_id(text)
+      local level = b.level - 1 -- h2 is the top level of the wiki TOC
+
+      for i = level + 1, #counters do counters[i] = nil end
+      for i = 1, level - 1 do counters[i] = counters[i] or 1 end
+      counters[level] = (counters[level] or 0) + 1
+      toc[#toc + 1] = { level = level, id = id, text = text,
+                        numb = table.concat(counters, ".") }
+
+      b.identifier = id
+      local inner = pandoc.write(pandoc.Pandoc({ b }), "html")
+      blocks:insert(pandoc.RawBlock("html", string.format(
+        '<div class="mw-heading mw-heading%d">%s</div>', b.level, inner)))
+    else
+      blocks:insert(b)
+    end
+  end
+  doc.blocks = blocks
+
+  -- vector-2022 TOC markup
+  local out = {
+    '<li id="toc-mw-content-text" class="vector-toc-list-item vector-toc-level-1">',
+    '<a href="#" class="vector-toc-link"><div class="vector-toc-text">Beginning</div></a></li>',
+  }
+  local depth = 0
+  for i, e in ipairs(toc) do
+    while depth > e.level - 1 do out[#out + 1] = "</ul></li>"; depth = depth - 1 end
+    out[#out + 1] = string.format(
+      '<li id="toc-%s" class="vector-toc-list-item vector-toc-level-%d vector-toc-list-item-expanded">' ..
+      '<a class="vector-toc-link" href="#%s"><div class="vector-toc-text">' ..
+      '<span class="vector-toc-numb">%s</span><span>%s</span></div></a>' ..
+      '<ul id="toc-%s-sublist" class="vector-toc-list">',
+      e.id, e.level, e.id, e.numb, esc(e.text), e.id)
+    local next = toc[i + 1]
+    if not next or next.level <= e.level then
+      out[#out + 1] = "</ul></li>"
+    else
+      depth = depth + 1
+    end
+  end
+  while depth > 0 do out[#out + 1] = "</ul></li>"; depth = depth - 1 end
+  doc.meta.toc = pandoc.RawInline("html", table.concat(out, "\n"))
+
+  -- title, breadcrumb and source link from the input path
+  local input = PANDOC_STATE.input_files[1] or ""
+  local rel = input:gsub("^%./", ""):gsub("^content/", "")
+  if not doc.meta.title then
+    doc.meta.title = pandoc.MetaString(file_title(rel))
+  end
+  doc.meta.source = pandoc.MetaString("/" .. rel) -- the .md, served as text
+
+  -- wiki/foo/bar.md -> "< Foo" breadcrumb pointing at wiki/foo.html
+  local dir = pandoc.path.directory(rel)
+  if dir ~= "." and dir ~= "" and dir ~= "wiki" then
+    doc.meta.parent = pandoc.MetaString("/" .. dir .. ".html")
+    doc.meta.parenttitle = pandoc.MetaString(page_title(
+      pandoc.path.directory(input) .. ".md"))
+  end
+
+  return doc
+end
+
+return {
+  { Link = Link, CodeBlock = CodeBlock, BlockQuote = BlockQuote, Table = Table },
+  { Pandoc = Pandoc },
+}
