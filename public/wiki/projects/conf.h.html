@@ -4,9 +4,11 @@
 <meta charset="UTF-8">
 <title>conf.h - Hugo's wiki</title>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes, minimum-scale=0.25, maximum-scale=5.0">
+<script>(function(){var c=document.documentElement,p=null;try{p=localStorage.getItem("toc-pinned")}catch(e){}c.className=c.className.replace("client-nojs","client-js");if(p==="0")c.className=c.className.replace("vector-feature-toc-pinned-clientpref-1","vector-feature-toc-pinned-clientpref-0")})();</script>
 <link rel="stylesheet" href="/css/archwiki.css">
 <link rel="icon" href="/favicon.ico">
 <style>
+.vector-icon.mw-ui-icon-wikimedia-listBullet{-webkit-mask-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 20 20'><g><path d='M7 15h12v2H7zm0-6h12v2H7zm0-6h12v2H7z'/><circle cx='3' cy='4' r='2'/><circle cx='3' cy='10' r='2'/><circle cx='3' cy='16' r='2'/></g></svg>");mask-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 20 20'><g><path d='M7 15h12v2H7zm0-6h12v2H7zm0-6h12v2H7z'/><circle cx='3' cy='4' r='2'/><circle cx='3' cy='10' r='2'/><circle cx='3' cy='16' r='2'/></g></svg>")}
 /* my logo instead of the Arch one (archwiki.css is kept verbatim) */
 html > body #archnavbarlogo { width: 40px !important; background: url(/favicon.png) no-repeat !important; background-size: 40px 40px !important; }
 </style>
@@ -36,6 +38,25 @@ html > body #archnavbarlogo { width: 40px !important; background: url(/favicon.p
 </a>
 		</div>
 		<div class="vector-header-end">
+<div id="p-search" role="search" class="vector-search-box-vue vector-search-box-collapses vector-search-box-show-thumbnail vector-search-box-auto-expand-width vector-search-box">
+	<a href="/wiki.html" class="cdx-button cdx-button--fake-button cdx-button--fake-button--enabled cdx-button--weight-quiet cdx-button--icon-only search-toggle" title="Search Hugo's wiki [f]"><span class="vector-icon mw-ui-icon-search mw-ui-icon-wikimedia-search"></span>
+<span>Search</span>
+	</a>
+	<div class="vector-typeahead-search-container">
+		<div class="cdx-typeahead-search cdx-typeahead-search--show-thumbnail cdx-typeahead-search--auto-expand-width">
+			<form action="https://duckduckgo.com/" id="searchform" class="cdx-search-input cdx-search-input--has-end-button">
+				<div id="simpleSearch" class="cdx-search-input__input-wrapper">
+					<div class="cdx-text-input cdx-text-input--has-start-icon">
+						<input class="cdx-text-input__input mw-searchInput" autocomplete="off" type="search" name="q" placeholder="Search Hugo's wiki" aria-label="Search Hugo's wiki" autocapitalize="none" spellcheck="false" title="Search Hugo's wiki [f]" accesskey="f" id="searchInput">
+						<span class="cdx-text-input__icon cdx-text-input__start-icon"></span>
+					</div>
+					<input type="hidden" name="sites" value="hugocoto.com">
+				</div>
+				<button class="cdx-button cdx-search-input__end-button">Search</button>
+			</form>
+		</div>
+	</div>
+</div>
 		</div>
 	</header>
 </div>
@@ -59,21 +80,23 @@ html > body #archnavbarlogo { width: 40px !important; background: url(/favicon.p
 					<div id="vector-toc" class="vector-toc vector-pinnable-element">
 	<div class="vector-pinnable-header vector-toc-pinnable-header vector-pinnable-header-pinned">
 	<h2 class="vector-pinnable-header-label">Contents</h2>
+	<button class="vector-pinnable-header-toggle-button vector-pinnable-header-pin-button">move to sidebar</button>
+	<button class="vector-pinnable-header-toggle-button vector-pinnable-header-unpin-button">hide</button>
 </div>
 	<ul class="vector-toc-contents" id="mw-panel-toc-list">
 <li id="toc-mw-content-text" class="vector-toc-list-item vector-toc-level-1">
 <a href="#" class="vector-toc-link"><div class="vector-toc-text">Beginning</div></a></li>
-<li id="toc-Example" class="vector-toc-list-item vector-toc-level-1 vector-toc-list-item-expanded"><a class="vector-toc-link" href="#Example"><div class="vector-toc-text"><span class="vector-toc-numb">1</span><span>Example</span></div></a><ul id="toc-Example-sublist" class="vector-toc-list">
+<li id="toc-Example" class="vector-toc-list-item vector-toc-level-1"><a class="vector-toc-link" href="#Example"><div class="vector-toc-text"><span class="vector-toc-numb">1</span><span>Example</span></div></a><ul id="toc-Example-sublist" class="vector-toc-list">
 </ul></li>
-<li id="toc-Installation" class="vector-toc-list-item vector-toc-level-1 vector-toc-list-item-expanded"><a class="vector-toc-link" href="#Installation"><div class="vector-toc-text"><span class="vector-toc-numb">2</span><span>Installation</span></div></a><ul id="toc-Installation-sublist" class="vector-toc-list">
+<li id="toc-Installation" class="vector-toc-list-item vector-toc-level-1"><a class="vector-toc-link" href="#Installation"><div class="vector-toc-text"><span class="vector-toc-numb">2</span><span>Installation</span></div></a><ul id="toc-Installation-sublist" class="vector-toc-list">
 </ul></li>
-<li id="toc-Config_styles" class="vector-toc-list-item vector-toc-level-1 vector-toc-list-item-expanded"><a class="vector-toc-link" href="#Config_styles"><div class="vector-toc-text"><span class="vector-toc-numb">3</span><span>Config styles</span></div></a><ul id="toc-Config_styles-sublist" class="vector-toc-list">
+<li id="toc-Config_styles" class="vector-toc-list-item vector-toc-level-1"><a class="vector-toc-link" href="#Config_styles"><div class="vector-toc-text"><span class="vector-toc-numb">3</span><span>Config styles</span></div></a><ul id="toc-Config_styles-sublist" class="vector-toc-list">
 </ul></li>
-<li id="toc-Error_handling" class="vector-toc-list-item vector-toc-level-1 vector-toc-list-item-expanded"><a class="vector-toc-link" href="#Error_handling"><div class="vector-toc-text"><span class="vector-toc-numb">4</span><span>Error handling</span></div></a><ul id="toc-Error_handling-sublist" class="vector-toc-list">
+<li id="toc-Error_handling" class="vector-toc-list-item vector-toc-level-1"><a class="vector-toc-link" href="#Error_handling"><div class="vector-toc-text"><span class="vector-toc-numb">4</span><span>Error handling</span></div></a><ul id="toc-Error_handling-sublist" class="vector-toc-list">
 </ul></li>
-<li id="toc-Used_by" class="vector-toc-list-item vector-toc-level-1 vector-toc-list-item-expanded"><a class="vector-toc-link" href="#Used_by"><div class="vector-toc-text"><span class="vector-toc-numb">5</span><span>Used by</span></div></a><ul id="toc-Used_by-sublist" class="vector-toc-list">
+<li id="toc-Used_by" class="vector-toc-list-item vector-toc-level-1"><a class="vector-toc-link" href="#Used_by"><div class="vector-toc-text"><span class="vector-toc-numb">5</span><span>Used by</span></div></a><ul id="toc-Used_by-sublist" class="vector-toc-list">
 </ul></li>
-<li id="toc-See_also" class="vector-toc-list-item vector-toc-level-1 vector-toc-list-item-expanded"><a class="vector-toc-link" href="#See_also"><div class="vector-toc-text"><span class="vector-toc-numb">6</span><span>See also</span></div></a><ul id="toc-See_also-sublist" class="vector-toc-list">
+<li id="toc-See_also" class="vector-toc-list-item vector-toc-level-1"><a class="vector-toc-link" href="#See_also"><div class="vector-toc-text"><span class="vector-toc-numb">6</span><span>See also</span></div></a><ul id="toc-See_also-sublist" class="vector-toc-list">
 </ul></li>
 	</ul>
 </div>
@@ -84,7 +107,19 @@ html > body #archnavbarlogo { width: 40px !important; background: url(/favicon.p
 		<div class="mw-content-container">
 			<main id="content" class="mw-body">
 				<header class="mw-body-header vector-page-titlebar no-font-mode-scale">
-					<h1 id="firstHeading" class="firstHeading mw-first-heading">conf.h</h1>
+					<nav aria-label="Contents" class="vector-toc-landmark">
+<div id="vector-page-titlebar-toc" class="vector-dropdown vector-page-titlebar-toc vector-button-flush-left" title="Table of Contents">
+	<input type="checkbox" id="vector-page-titlebar-toc-checkbox" role="button" aria-haspopup="true" class="vector-dropdown-checkbox" aria-label="Toggle the table of contents">
+	<label id="vector-page-titlebar-toc-label" for="vector-page-titlebar-toc-checkbox" class="vector-dropdown-label cdx-button cdx-button--fake-button cdx-button--fake-button--enabled cdx-button--weight-quiet cdx-button--icon-only" aria-hidden="true"><span class="vector-icon mw-ui-icon-listBullet mw-ui-icon-wikimedia-listBullet"></span>
+<span class="vector-dropdown-label-text">Toggle the table of contents</span>
+	</label>
+	<div class="vector-dropdown-content">
+		<div id="vector-page-titlebar-toc-unpinned-container" class="vector-unpinned-container">
+		</div>
+	</div>
+</div>
+					</nav>
+					<h1 id="firstHeading" class="firstHeading mw-first-heading"><span class="mw-page-title-main">conf.h</span></h1>
 				</header>
 				<div class="vector-page-toolbar vector-feature-custom-font-size-clientpref--excluded">
 					<div class="vector-page-toolbar-container">
@@ -180,7 +215,8 @@ switch (Conf_get_num(conf, &amp;val, &quot;Config.font.size&quot;)) {
 </ul>
 <div class="mw-heading mw-heading2"><h2 id="See_also">See also</h2></div>
 <ul>
-<li><a href="https://github.com/hugoocoto/conf.h">Source code</a></li>
+<li><a href="https://github.com/hugoocoto/conf.h" class="external text"
+rel="nofollow">Source code</a></li>
 <li><a href="conf.h-paper.html">conf.h-paper</a>: alternatives,
 performance and design details.</li>
 </ul>
@@ -195,17 +231,19 @@ libraries</li></ul></div></div>
 	<ul id="footer-info">
 	<li id="footer-info-lastmod"> This page was last edited on 30 September
 2026, at 15:36.</li>
-	<li id="footer-info-copyright">Content is available under <a class="external" rel="nofollow" href="https://www.gnu.org/copyleft/fdl.html">GNU Free Documentation License 1.3 or later</a> unless otherwise noted.</li>
+	<li id="footer-info-copyright">Content by Hugo Coto Flórez. Projects are distributed under their own licenses.</li>
 </ul>
 	<ul id="footer-places">
 	<li id="footer-places-home"><a href="/index.html">Home</a></li>
 	<li id="footer-places-wiki"><a href="/wiki.html">Wiki main page</a></li>
 	<li id="footer-places-projects"><a href="/wiki/projects.html">Projects</a></li>
-<li id="footer-places-github"><a href="https://github.com/hugoocoto">GitHub</a></li>
+	<li id="footer-places-github"><a href="https://github.com/hugoocoto">GitHub</a></li>
 </ul>
 </footer>
 		</div>
 	</div>
 </div>
+<script src="/js/toc.js"></script>
+<script src="/js/search.js"></script>
 </body>
 </html>
