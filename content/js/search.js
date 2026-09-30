@@ -130,4 +130,23 @@
         document.addEventListener("click", function (e) {
                 if (!form.contains(e.target)) close();
         });
+
+        /* Below 1120px the box collapses into an icon; clicking it opens the
+         * box in the header, as on the ArchWiki. */
+        var header = form.closest(".vector-header");
+        var toggle = header && header.querySelector(".search-toggle");
+        function collapse() { header.classList.remove("vector-header-search-toggled"); }
+        if (toggle) {
+                toggle.addEventListener("click", function (e) {
+                        e.preventDefault();
+                        header.classList.add("vector-header-search-toggled");
+                        input.focus();
+                });
+                document.addEventListener("click", function (e) {
+                        if (!header.contains(e.target)) collapse();
+                });
+                input.addEventListener("keydown", function (e) {
+                        if (e.key === "Escape") { close(); collapse(); input.blur(); }
+                });
+        }
 })();
