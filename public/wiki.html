@@ -11,17 +11,21 @@
 .vector-icon.mw-ui-icon-wikimedia-listBullet{-webkit-mask-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 20 20'><g><path d='M7 15h12v2H7zm0-6h12v2H7zm0-6h12v2H7z'/><circle cx='3' cy='4' r='2'/><circle cx='3' cy='10' r='2'/><circle cx='3' cy='16' r='2'/></g></svg>");mask-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 20 20'><g><path d='M7 15h12v2H7zm0-6h12v2H7zm0-6h12v2H7z'/><circle cx='3' cy='4' r='2'/><circle cx='3' cy='10' r='2'/><circle cx='3' cy='16' r='2'/></g></svg>")}
 /* MediaWiki resizes images on the server; here they are full size, so cap them at the text width */
 .mw-parser-output img { max-width: 100%; height: auto; }
-/* my logo instead of the Arch one (archwiki.css is kept verbatim) */
-html > body #archnavbarlogo { width: 40px !important; background: url(/favicon.png) no-repeat !important; background-size: 40px 40px !important; }
+/* my logo and title in place of the Arch logo (archwiki.css is kept verbatim):
+   same 190px box; like Arch's, only the icon is shown on small screens */
+html > body #archnavbarlogo { background: url(/favicon.png) no-repeat !important; background-size: 40px 40px !important; }
+#archnavbarlogo #archnavbartitle { display: block; text-indent: 0 !important; margin-left: 50px; white-space: nowrap; font: bold 22px/40px sans-serif; color: #fff; }
+#archnavbartitle b { font-weight: inherit; color: #1793d1; }
+@media (max-width: 680px) { #archnavbarlogo #archnavbartitle { display: none; } }
 </style>
 </head>
 <body class="skin--responsive skin-vector skin-vector-search-vue mediawiki ltr sitedir-ltr mw-hide-empty-elt ns-0 ns-subject skin-vector-2022 action-view"><div id="archnavbar" class="noprint mw-no-invert">
     <div id="archnavbarlogo">
-        <p><a id="logo" href="/index.html"></a></p>
+        <p><a id="logo" href="/wiki.html"><span id="archnavbartitle">Hugo's <b>Wiki</b></span></a></p>
     </div>
     <div id="archnavbarmenu">
         <ul id="archnavbarlist">
-            <li id="anb-home"><a href="/index.html">Home</a></li>
+            <li id="anb-site"><a href="/">Home</a></li>
             <li id="anb-wiki" class="anb-selected"><a href="/wiki.html">Wiki</a></li>
             <li id="anb-wikipedia"><a href="/wikipedia.html">Wikipedia</a></li>
             <li id="anb-projects"><a href="https://git.hugocoto.com">Projects</a></li>
@@ -88,13 +92,9 @@ html > body #archnavbarlogo { width: 40px !important; background: url(/favicon.p
 	<ul class="vector-toc-contents" id="mw-panel-toc-list">
 <li id="toc-mw-content-text" class="vector-toc-list-item vector-toc-level-1">
 <a href="#" class="vector-toc-link"><div class="vector-toc-text">Beginning</div></a></li>
-<li id="toc-Featured" class="vector-toc-list-item vector-toc-level-1"><a class="vector-toc-link" href="#Featured"><div class="vector-toc-text"><span class="vector-toc-numb">1</span><span>Featured</span></div></a><ul id="toc-Featured-sublist" class="vector-toc-list">
+<li id="toc-Projects" class="vector-toc-list-item vector-toc-level-1"><a class="vector-toc-link" href="#Projects"><div class="vector-toc-text"><span class="vector-toc-numb">1</span><span>Projects</span></div></a><ul id="toc-Projects-sublist" class="vector-toc-list">
 </ul></li>
-<li id="toc-Single-header_C_libraries" class="vector-toc-list-item vector-toc-level-1"><a class="vector-toc-link" href="#Single-header_C_libraries"><div class="vector-toc-text"><span class="vector-toc-numb">2</span><span>Single-header C libraries</span></div></a><ul id="toc-Single-header_C_libraries-sublist" class="vector-toc-list">
-</ul></li>
-<li id="toc-Guides" class="vector-toc-list-item vector-toc-level-1"><a class="vector-toc-link" href="#Guides"><div class="vector-toc-text"><span class="vector-toc-numb">3</span><span>Guides</span></div></a><ul id="toc-Guides-sublist" class="vector-toc-list">
-</ul></li>
-<li id="toc-Browse" class="vector-toc-list-item vector-toc-level-1"><a class="vector-toc-link" href="#Browse"><div class="vector-toc-text"><span class="vector-toc-numb">4</span><span>Browse</span></div></a><ul id="toc-Browse-sublist" class="vector-toc-list">
+<li id="toc-Guides" class="vector-toc-list-item vector-toc-level-1"><a class="vector-toc-link" href="#Guides"><div class="vector-toc-text"><span class="vector-toc-numb">2</span><span>Guides</span></div></a><ul id="toc-Guides-sublist" class="vector-toc-list">
 </ul></li>
 	</ul>
 </div>
@@ -152,56 +152,21 @@ page</span></h1>
 					</div>
 					<div id="contentSub"><div id="mw-content-subtitle"></div></div>
 					<div id="mw-content-text" class="mw-body-content"><div class="mw-content-ltr mw-parser-output" lang="en" dir="ltr">
-<p>Welcome to <strong>Hugo's wiki</strong>. This is the documentation
-for the software I write: one article per public project, with what it
-does, how to build it and how to use it, plus a few <a
-href="wiki/guides.html">guides</a>. The code itself lives on <a
+<p>Welcome to <strong>Hugo's wiki</strong>: documentation for the
+software I write, and a few guides. The code lives on <a
 href="https://github.com/hugoocoto" class="external text"
 rel="nofollow">GitHub</a>.</p>
-<p>Most of it is C, small, and written because I wanted to know how
-something works underneath. Some of it is useful. The <a
-href="wiki/projects.html">projects</a> page lists everything.</p>
-<div class="archwiki-template-box archwiki-template-box-tip"><strong>Tip</strong> Every article has a <em>View source</em> tab with the markdown it was
-generated from.</div>
-<div class="mw-heading mw-heading2"><h2 id="Featured">Featured</h2></div>
-<ul>
-<li><a href="wiki/projects/pm.html">pm</a> — a package manager
-configured in Lua that builds everything in parallel, with a <a
-href="wiki/projects/pm-user-repository.html">community
-registry</a>.</li>
-<li><a href="wiki/projects/isf.html">isf</a> — keeps a local and a
-remote folder in sync, both ways, over ssh.</li>
-<li><a href="wiki/projects/vicel.html">vicel</a> — a spreadsheet editor
-for the terminal with Vim motions.</li>
-<li><a href="wiki/projects/wl2kodi.html">wl2kodi</a> — low-latency
-screen mirroring from a Wayland desktop to Kodi.</li>
-</ul>
-<div class="mw-heading mw-heading2"><h2 id="Single-header_C_libraries">Single-header C libraries</h2></div>
-<p>Copy one file into your project and include it.</p>
-<ul>
-<li><a href="wiki/projects/flag.h.html">flag.h</a> — command line flag
-parser inspired by Python's argparse.</li>
-<li><a href="wiki/projects/conf.h.html">conf.h</a> — read Lua config
-files from C and C++.</li>
-<li><a href="wiki/projects/cum.h.html">cum.h</a> — cursed yet useful
-macros, recursive ones included.</li>
-<li><a href="wiki/projects/bt.h.html">bt.h</a>, <a
-href="wiki/projects/timeslice.h.html">timeslice.h</a>, <a
-href="wiki/projects/cpu-usage.html">cpu-usage</a>, <a
-href="wiki/projects/enc.html">enc</a>.</li>
-</ul>
+<div class="mw-heading mw-heading2"><h2 id="Projects">Projects</h2></div>
+<p>One article per public project: what it does, how to build it and how
+to use it. See <a href="wiki/projects.html">all projects</a>, grouped by
+kind.</p>
 <div class="mw-heading mw-heading2"><h2 id="Guides">Guides</h2></div>
 <ul>
 <li><a href="wiki/guides/zathura.html">Zathura</a>: set up and customize
 the PDF reader.</li>
-<li><a href="wiki/guides/aislamiento_cpu.html">Isolating a CPU</a> for
-more precise measurements (Spanish).</li>
-</ul>
-<div class="mw-heading mw-heading2"><h2 id="Browse">Browse</h2></div>
-<ul>
-<li><a href="wiki/projects.html">All projects</a>, grouped by kind.</li>
-<li><a href="wiki/guides.html">All guides</a>.</li>
-<li><a href="/index.html">Home page</a>.</li>
+<li><a href="wiki/guides/aislamiento_cpu.html">Control sobre el
+planificador en una CPU</a>: isolating a CPU core for more precise
+measurements (Spanish).</li>
 </ul>
 </div></div>
 				</div>
@@ -211,7 +176,7 @@ more precise measurements (Spanish).</li>
 <footer id="footer" class="mw-footer">
 	<ul id="footer-info">
 	<li id="footer-info-lastmod"> This page was last edited on 30 September
-2026, at 16:00.</li>
+2026, at 16:41.</li>
 	<li id="footer-info-copyright">Content by Hugo Coto Flórez. Projects are distributed under their own licenses.</li>
 </ul>
 	<ul id="footer-places">
