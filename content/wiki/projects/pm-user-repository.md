@@ -57,13 +57,17 @@ Packages = {
 | `helium/helium.lua` | Helium AppImage |
 | `infinipaint/infinipaint.lua` | InfiniPaint painting application |
 | `isf/isf.lua` | [isf](isf.md) two-way folder sync over ssh |
+| `mybar/mybar.lua` | [mybar](mybar.md) Wayland status bar |
 | `nvim-nightly/nvim.lua` | Neovim nightly AppImage |
 | `pdfjoin/pdfjoin.lua` | [pdfjoin](pdfjoin.md) PDF merger |
+| `send2kodi/send2kodi.lua` | [send2kodi](send2kodi.md) links and local media to Kodi |
 | `st/st.lua` | [st](st.md) simple terminal |
 | `tetris/tetris.lua` | [tetris](tetris.md) terminal game |
 | `todo/todo.lua` | [todo](todo.md) task manager |
+| `tui-do/tui-do.lua` | [tui-do](tui-do.md) task list |
 | `vicel/vicel.lua` | [vicel](vicel.md) spreadsheet editor |
 | `wallpaper/wallpaper.lua` | [wallpaper](wallpapers.md) for Wayland |
+| `wl2kodi/wl2kodi.lua` | [wl2kodi](wl2kodi.md) screen mirroring to Kodi |
 | `yaci/yaci.lua` | [yaci](yaci.md) calculator REPL |
 | `zrun/zrun.lua` | [zrun](zrun.md) fuzzy launcher |
 

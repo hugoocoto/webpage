@@ -47,7 +47,8 @@ So passing a one-off file once folds its tasks into the main list for good.
 $ make
 ```
 
-Tested on Linux only.
+Tested on Linux only. It is also available through the
+[pm user repository](pm-user-repository.md).
 
 > [!WARNING]
 > Dates are stored as a 32-bit `int`, so they overflow on 2038-01-19. Loading

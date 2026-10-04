@@ -14,11 +14,13 @@ kind. Forks are not listed.
 | [isf](projects/isf.md) | Two-way folder sync over ssh | C |
 | [vicel](projects/vicel.md) | Terminal spreadsheet editor with Vim motions | C |
 | [wl2kodi](projects/wl2kodi.md) | Screen mirroring from wlroots Wayland to Kodi | Shell |
+| [send2kodi](projects/send2kodi.md) | Send links and local videos, music and pictures to Kodi | Python |
 | [tffpr](projects/tffpr.md) | PDF RSVP speed reader | C |
 | [yaci](projects/yaci.md) | Calculator interpreter with a C FFI | C |
 | [dv](projects/dv.md) | Directory view with regex editing | C |
 | [b](projects/b.md) | Minimal Qt browser | C++ |
 | [zrun](projects/zrun.md) | Fuzzy application launcher | Zig |
+| [mybar](projects/mybar.md) | Wayland status bar configured in Lua, with plugin modules | C |
 | [eqnx](projects/eqnx.md) | Plugin-based application environment (archived) | Rust |
 | [tui-do](projects/tui-do.md) | Task list for the terminal, stored in Lua | C |
 | [todo](projects/todo.md) | The original to-do list for the terminal | C |
@@ -39,6 +41,7 @@ kind. Forks are not listed.
 | [cpu-usage](projects/cpu-usage.md) | CPU usage and RAPL energy readings on Linux |
 | [enc](projects/enc.md) | Base64 and SHA-256 |
 | [passimg](projects/passimg.md) | Passwords taken from an image |
+| [libpngstore](projects/libpngstore.md) | Store data in the pixels or chunks of a PNG |
 | [mmmalloc](projects/mmmalloc.md) | Misoptimised memory allocator |
 | [thread_pool](projects/thread_pool.md) | Apply a function to an array in parallel |
 | [printf](projects/printf.md) | A dumb printf |
