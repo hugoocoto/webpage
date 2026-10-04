@@ -1,5 +1,7 @@
 ---
 title: wl2kodi
+related:
+  - "[send2kodi](send2kodi.md)"
 categories:
   - Tools and applications
 ---
@@ -47,6 +49,8 @@ already plays for IPTV.
 $ git clone https://github.com/hugoocoto/wl2kodi
 $ install -Dm755 wl2kodi/wl2kodi ~/.local/bin/wl2kodi
 ```
+
+It is also available through the [pm user repository](pm-user-repository.md).
 
 ## Usage
 
@@ -112,3 +116,4 @@ more than `--max-mb` (default 8192).
 ## See also
 
 - [Source code](https://github.com/hugoocoto/wl2kodi) (MIT)
+- [send2kodi](send2kodi.md), to send a link or a file instead of the screen

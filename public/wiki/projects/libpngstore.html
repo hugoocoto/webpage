@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html class="client-nojs vector-feature-language-in-header-enabled vector-feature-language-in-main-menu-disabled vector-feature-language-in-main-page-header-disabled vector-feature-page-tools-pinned-disabled vector-feature-toc-pinned-clientpref-1 vector-feature-main-menu-pinned-disabled vector-feature-limited-width-clientpref-1 vector-feature-limited-width-content-enabled vector-feature-custom-font-size-clientpref-0 vector-feature-appearance-pinned-clientpref-1 skin-theme-clientpref-os vector-toc-available skin-theme-clientpref-thumb-standard" lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<title>libpngstore - Hugo's wiki</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes, minimum-scale=0.25, maximum-scale=5.0">
+<script>
+/* Like MediaWiki's startup: client-js, plus the saved TOC and appearance
+   settings (toc.js, appearance.js), applied before the first paint. */
+(function () {
+	var c = document.documentElement, cls = c.className.replace("client-nojs", "client-js"), p = {}, toc = null;
+	try { toc = localStorage.getItem("toc-pinned"); p = JSON.parse(localStorage.getItem("appearance")) || {}; } catch (e) {}
+	if (toc === "0") p["vector-feature-toc-pinned"] = "0";
+	for (var f in p) cls = cls.replace(new RegExp("\\b" + f + "-clientpref-\\w+"), f + "-clientpref-" + p[f]);
+	c.className = cls;
+})();
+</script>
+<link rel="stylesheet" href="/css/archwiki.css">
+<link rel="icon" href="/favicon.ico">
+<style>
+.vector-icon.mw-ui-icon-wikimedia-listBullet{-webkit-mask-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 20 20'><g><path d='M7 15h12v2H7zm0-6h12v2H7zm0-6h12v2H7z'/><circle cx='3' cy='4' r='2'/><circle cx='3' cy='10' r='2'/><circle cx='3' cy='16' r='2'/></g></svg>");mask-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 20 20'><g><path d='M7 15h12v2H7zm0-6h12v2H7zm0-6h12v2H7z'/><circle cx='3' cy='4' r='2'/><circle cx='3' cy='10' r='2'/><circle cx='3' cy='16' r='2'/></g></svg>")}
+/* MediaWiki resizes images on the server; here they are full size, so cap them at the text width */
+.mw-parser-output img { max-width: 100%; height: auto; }
+/* my logo and title in place of the Arch logo (archwiki.css is kept verbatim):
+   same 190px box; like Arch's, only the icon is shown on small screens */
+html > body #archnavbarlogo { background: url(/favicon.png) no-repeat !important; background-size: 40px 40px !important; }
+#archnavbarlogo #archnavbartitle { display: block; text-indent: 0 !important; margin-left: 50px; white-space: nowrap; font: bold 22px/40px sans-serif; color: #fff; }
+#archnavbartitle b { font-weight: inherit; color: #1793d1; }
+@media (max-width: 680px) { #archnavbarlogo #archnavbartitle { display: none; } }
+</style>
+</head>
+<body class="skin--responsive skin-vector skin-vector-search-vue mediawiki ltr sitedir-ltr mw-hide-empty-elt ns-0 ns-subject skin-vector-2022 action-view"><div id="archnavbar" class="noprint mw-no-invert">
+    <div id="archnavbarlogo">
+        <p><a id="logo" href="/wiki.html"><span id="archnavbartitle">Hugo's <b>Wiki</b></span></a></p>
+    </div>
+    <div id="archnavbarmenu">
+        <ul id="archnavbarlist">
+            <li id="anb-site"><a href="/">Home</a></li>
+            <li id="anb-wiki" class="anb-selected"><a href="/wiki.html">Wiki</a></li>
+            <li id="anb-wikipedia"><a href="/wikipedia.html">Wikipedia</a></li>
+            <li id="anb-projects"><a href="https://git.hugocoto.com">Projects</a></li>
+            <li id="anb-merch"><a href="/merch.html">Merch</a></li>
+        </ul>
+    </div>
+</div>
+<a class="mw-jump-link" href="#bodyContent">Jump to content</a>
+<div class="vector-header-container">
+	<header class="vector-header mw-header no-font-mode-scale">
+		<div class="vector-header-start">
+<a href="/wiki.html" class="mw-logo">
+	<span class="mw-logo-container skin-invert">
+		<strong class="mw-logo-wordmark">Hugo's wiki</strong>
+	</span>
+</a>
+		</div>
+		<div class="vector-header-end">
+<div id="p-search" role="search" class="vector-search-box-vue vector-search-box-collapses vector-search-box-show-thumbnail vector-search-box-auto-expand-width vector-search-box">
+	<a href="/wiki.html" class="cdx-button cdx-button--fake-button cdx-button--fake-button--enabled cdx-button--weight-quiet cdx-button--icon-only search-toggle" title="Search Hugo's wiki [f]"><span class="vector-icon mw-ui-icon-search mw-ui-icon-wikimedia-search"></span>
+<span>Search</span>
+	</a>
+	<div class="vector-typeahead-search-container">
+		<div class="cdx-typeahead-search cdx-typeahead-search--show-thumbnail cdx-typeahead-search--auto-expand-width">
+			<form action="https://duckduckgo.com/" id="searchform" class="cdx-search-input cdx-search-input--has-end-button">
+				<div id="simpleSearch" class="cdx-search-input__input-wrapper">
+					<div class="cdx-text-input cdx-text-input--has-start-icon">
+						<input class="cdx-text-input__input mw-searchInput" autocomplete="off" type="search" name="q" placeholder="Search Hugo's wiki" aria-label="Search Hugo's wiki" autocapitalize="none" spellcheck="false" title="Search Hugo's wiki [f]" accesskey="f" id="searchInput">
+						<span class="cdx-text-input__icon cdx-text-input__start-icon"></span>
+					</div>
+					<input type="hidden" name="sites" value="hugocoto.com">
+				</div>
+				<button class="cdx-button cdx-search-input__end-button">Search</button>
+			</form>
+		</div>
+	</div>
+</div>
+			<nav class="vector-user-links vector-user-links-wide" aria-label="Personal tools">
+	<div class="vector-user-links-main">
+	<nav class="vector-appearance-landmark" aria-label="Appearance">
+<div id="vector-appearance-dropdown" class="vector-dropdown" title="Change the appearance of the page's font size, width, and color">
+	<input type="checkbox" id="vector-appearance-dropdown-checkbox" role="button" aria-haspopup="true" class="vector-dropdown-checkbox" aria-label="Appearance">
+	<label id="vector-appearance-dropdown-label" for="vector-appearance-dropdown-checkbox" class="vector-dropdown-label cdx-button cdx-button--fake-button cdx-button--fake-button--enabled cdx-button--weight-quiet cdx-button--icon-only" aria-hidden="true"><span class="vector-icon mw-ui-icon-appearance mw-ui-icon-wikimedia-appearance"></span>
+<span class="vector-dropdown-label-text">Appearance</span>
+	</label>
+	<div class="vector-dropdown-content">
+		<div id="vector-appearance-unpinned-container" class="vector-unpinned-container">
+		</div>
+	</div>
+</div>
+	</nav>
+	</div>
+</nav>
+		</div>
+	</header>
+</div>
+<div class="mw-page-container">
+	<div class="mw-page-container-inner">
+		<div class="vector-sitenotice-container">
+			<div id="siteNotice"></div>
+		</div>
+		<div class="vector-column-start">
+			<div class="vector-main-menu-container">
+		<div id="mw-navigation">
+			<nav id="mw-panel" class="vector-main-menu-landmark" aria-label="Site">
+				<div id="vector-main-menu-pinned-container" class="vector-pinned-container">
+				</div>
+		</nav>
+		</div>
+	</div>
+	<div class="vector-sticky-pinned-container">
+				<nav id="mw-panel-toc" aria-label="Contents" class="mw-table-of-contents-container vector-toc-landmark">
+					<div id="vector-toc-pinned-container" class="vector-pinned-container">
+					<div id="vector-toc" class="vector-toc vector-pinnable-element">
+	<div class="vector-pinnable-header vector-toc-pinnable-header vector-pinnable-header-pinned">
+	<h2 class="vector-pinnable-header-label">Contents</h2>
+	<button class="vector-pinnable-header-toggle-button vector-pinnable-header-pin-button">move to sidebar</button>
+	<button class="vector-pinnable-header-toggle-button vector-pinnable-header-unpin-button">hide</button>
+</div>
+	<ul class="vector-toc-contents" id="mw-panel-toc-list">
+<li id="toc-mw-content-text" class="vector-toc-list-item vector-toc-level-1">
+<a href="#" class="vector-toc-link"><div class="vector-toc-text">Beginning</div></a></li>
+<li id="toc-Where_the_data_goes" class="vector-toc-list-item vector-toc-level-1"><a class="vector-toc-link" href="#Where_the_data_goes"><div class="vector-toc-text"><span class="vector-toc-numb">1</span><span>Where the data goes</span></div></a><ul id="toc-Where_the_data_goes-sublist" class="vector-toc-list">
+</ul></li>
+<li id="toc-Installation" class="vector-toc-list-item vector-toc-level-1"><a class="vector-toc-link" href="#Installation"><div class="vector-toc-text"><span class="vector-toc-numb">2</span><span>Installation</span></div></a><ul id="toc-Installation-sublist" class="vector-toc-list">
+</ul></li>
+<li id="toc-Usage" class="vector-toc-list-item vector-toc-level-1"><a class="vector-toc-link" href="#Usage"><div class="vector-toc-text"><span class="vector-toc-numb">3</span><span>Usage</span></div></a><button aria-controls="toc-Usage-sublist" class="cdx-button cdx-button--weight-quiet cdx-button--icon-only vector-toc-toggle"><span class="vector-icon mw-ui-icon-wikimedia-expand"></span><span>Toggle Usage subsection</span></button><ul id="toc-Usage-sublist" class="vector-toc-list">
+<li id="toc-Options" class="vector-toc-list-item vector-toc-level-2"><a class="vector-toc-link" href="#Options"><div class="vector-toc-text"><span class="vector-toc-numb">3.1</span><span>Options</span></div></a><ul id="toc-Options-sublist" class="vector-toc-list">
+</ul></li>
+</ul></li>
+<li id="toc-Library" class="vector-toc-list-item vector-toc-level-1"><a class="vector-toc-link" href="#Library"><div class="vector-toc-text"><span class="vector-toc-numb">4</span><span>Library</span></div></a><ul id="toc-Library-sublist" class="vector-toc-list">
+</ul></li>
+<li id="toc-See_also" class="vector-toc-list-item vector-toc-level-1"><a class="vector-toc-link" href="#See_also"><div class="vector-toc-text"><span class="vector-toc-numb">5</span><span>See also</span></div></a><ul id="toc-See_also-sublist" class="vector-toc-list">
+</ul></li>
+	</ul>
+</div>
+					</div>
+		</nav>
+			</div>
+		</div>
+		<div class="mw-content-container">
+			<main id="content" class="mw-body">
+				<header class="mw-body-header vector-page-titlebar no-font-mode-scale">
+					<nav aria-label="Contents" class="vector-toc-landmark">
+<div id="vector-page-titlebar-toc" class="vector-dropdown vector-page-titlebar-toc vector-button-flush-left" title="Table of Contents">
+	<input type="checkbox" id="vector-page-titlebar-toc-checkbox" role="button" aria-haspopup="true" class="vector-dropdown-checkbox" aria-label="Toggle the table of contents">
+	<label id="vector-page-titlebar-toc-label" for="vector-page-titlebar-toc-checkbox" class="vector-dropdown-label cdx-button cdx-button--fake-button cdx-button--fake-button--enabled cdx-button--weight-quiet cdx-button--icon-only" aria-hidden="true"><span class="vector-icon mw-ui-icon-listBullet mw-ui-icon-wikimedia-listBullet"></span>
+<span class="vector-dropdown-label-text">Toggle the table of contents</span>
+	</label>
+	<div class="vector-dropdown-content">
+		<div id="vector-page-titlebar-toc-unpinned-container" class="vector-unpinned-container">
+		</div>
+	</div>
+</div>
+					</nav>
+					<h1 id="firstHeading" class="firstHeading mw-first-heading"><span class="mw-page-title-main">libpngstore</span></h1>
+				</header>
+				<div class="vector-page-toolbar vector-feature-custom-font-size-clientpref--excluded">
+					<div class="vector-page-toolbar-container">
+						<div id="left-navigation">
+							<nav aria-label="Namespaces">
+<div id="p-associated-pages" class="vector-menu vector-menu-tabs mw-portlet mw-portlet-associated-pages">
+	<div class="vector-menu-content">
+		<ul class="vector-menu-content-list">
+			<li id="ca-nstab-main" class="selected vector-tab-noicon mw-list-item"><a href="#"><span>Page</span></a></li>
+		</ul>
+	</div>
+</div>
+							</nav>
+						</div>
+						<div id="right-navigation" class="vector-collapsible">
+							<nav aria-label="Views">
+<div id="p-views" class="vector-menu vector-menu-tabs mw-portlet mw-portlet-views">
+	<div class="vector-menu-content">
+		<ul class="vector-menu-content-list">
+			<li id="ca-view" class="selected vector-tab-noicon mw-list-item"><a href="#"><span>Read</span></a></li><li id="ca-viewsource" class="vector-tab-noicon mw-list-item"><a href="/wiki/projects/libpngstore.md"><span>View source</span></a></li>
+		</ul>
+	</div>
+</div>
+							</nav>
+						</div>
+					</div>
+				</div>
+				<div class="vector-column-end no-font-mode-scale">
+					<div class="vector-sticky-pinned-container">
+						<nav class="vector-appearance-landmark" aria-label="Appearance">
+							<div id="vector-appearance-pinned-container" class="vector-pinned-container">
+<div id="vector-appearance" class="vector-appearance vector-pinnable-element">
+<div class="vector-pinnable-header vector-appearance-pinnable-header vector-pinnable-header-pinned">
+<div class="vector-pinnable-header-label">Appearance</div>
+<button class="vector-pinnable-header-toggle-button vector-pinnable-header-pin-button">move to sidebar</button>
+<button class="vector-pinnable-header-toggle-button vector-pinnable-header-unpin-button">hide</button>
+</div>
+<div class="mw-portlet mw-portlet-skin-client-prefs-vector-feature-custom-font-size vector-menu" id="skin-client-prefs-vector-feature-custom-font-size"><div class="vector-menu-heading">Text</div><div class="vector-menu-content"><ul class="vector-menu-content-list"><li class="mw-list-item mw-list-item-js"><div class=""><form><div class="cdx-radio"><input name="skin-client-pref-vector-feature-custom-font-size-group" id="skin-client-pref-vector-feature-custom-font-size-value-0" type="radio" value="0" class="cdx-radio__input"><span class="cdx-radio__icon"></span><label class="cdx-label cdx-radio__label" for="skin-client-pref-vector-feature-custom-font-size-value-0"><span class="cdx-label__label__text">Small</span></label></div><div class="cdx-radio"><input name="skin-client-pref-vector-feature-custom-font-size-group" id="skin-client-pref-vector-feature-custom-font-size-value-1" type="radio" value="1" class="cdx-radio__input"><span class="cdx-radio__icon"></span><label class="cdx-label cdx-radio__label" for="skin-client-pref-vector-feature-custom-font-size-value-1"><span class="cdx-label__label__text">Standard</span></label></div><div class="cdx-radio"><input name="skin-client-pref-vector-feature-custom-font-size-group" id="skin-client-pref-vector-feature-custom-font-size-value-2" type="radio" value="2" class="cdx-radio__input"><span class="cdx-radio__icon"></span><label class="cdx-label cdx-radio__label" for="skin-client-pref-vector-feature-custom-font-size-value-2"><span class="cdx-label__label__text">Large</span></label></div></form></div></li></ul></div></div>
+<div class="mw-portlet mw-portlet-skin-client-prefs-vector-feature-limited-width vector-menu" id="skin-client-prefs-vector-feature-limited-width"><div class="vector-menu-heading">Width</div><div class="vector-menu-content"><ul class="vector-menu-content-list"><li class="mw-list-item mw-list-item-js"><div class=""><form><div class="cdx-radio"><input name="skin-client-pref-vector-feature-limited-width-group" id="skin-client-pref-vector-feature-limited-width-value-1" type="radio" value="1" class="cdx-radio__input"><span class="cdx-radio__icon"></span><label class="cdx-label cdx-radio__label" for="skin-client-pref-vector-feature-limited-width-value-1"><span class="cdx-label__label__text">Standard</span></label></div><div class="cdx-radio"><input name="skin-client-pref-vector-feature-limited-width-group" id="skin-client-pref-vector-feature-limited-width-value-0" type="radio" value="0" class="cdx-radio__input"><span class="cdx-radio__icon"></span><label class="cdx-label cdx-radio__label" for="skin-client-pref-vector-feature-limited-width-value-0"><span class="cdx-label__label__text">Wide</span></label></div></form></div></li></ul></div></div>
+<div class="mw-portlet mw-portlet-skin-client-prefs-skin-theme vector-menu" id="skin-client-prefs-skin-theme"><div class="vector-menu-heading">Color <span><span>(beta)</span></span></div><div class="vector-menu-content"><ul class="vector-menu-content-list"><li class="mw-list-item mw-list-item-js"><div class=""><form><div class="cdx-radio"><input name="skin-client-pref-skin-theme-group" id="skin-client-pref-skin-theme-value-os" type="radio" value="os" class="cdx-radio__input"><span class="cdx-radio__icon"></span><label class="cdx-label cdx-radio__label" for="skin-client-pref-skin-theme-value-os"><span class="cdx-label__label__text">Automatic</span></label></div><div class="cdx-radio"><input name="skin-client-pref-skin-theme-group" id="skin-client-pref-skin-theme-value-day" type="radio" value="day" class="cdx-radio__input"><span class="cdx-radio__icon"></span><label class="cdx-label cdx-radio__label" for="skin-client-pref-skin-theme-value-day"><span class="cdx-label__label__text">Light</span></label></div><div class="cdx-radio"><input name="skin-client-pref-skin-theme-group" id="skin-client-pref-skin-theme-value-night" type="radio" value="night" class="cdx-radio__input"><span class="cdx-radio__icon"></span><label class="cdx-label cdx-radio__label" for="skin-client-pref-skin-theme-value-night"><span class="cdx-label__label__text">Dark</span></label></div></form></div></li></ul></div></div>
+</div>
+							</div>
+						</nav>
+					</div>
+				</div>
+				<div id="bodyContent" class="vector-body" aria-labelledby="firstHeading">
+					<div class="vector-body-before-content">
+						<div id="siteSub" class="noprint">From Hugo's wiki</div>
+					</div>
+					<div id="contentSub"><div id="mw-content-subtitle"><div class="subpages">&lt; <bdi dir="ltr"><a href="/wiki/projects.html">Projects</a></bdi></div></div></div>
+					<div id="mw-content-text" class="mw-body-content"><div class="mw-content-ltr mw-parser-output" lang="en" dir="ltr">
+<div class="archwiki-template-meta-related-articles"><p>Related articles</p><ul>
+<li><a href="flag.h.html">flag.h</a></li>
+<li><a href="cum.h.html">cum.h</a></li>
+<li><a href="passimg.html">passimg</a></li>
+</ul></div>
+<p><strong>libpngstore</strong> reads, edits and writes PNG files, and
+stores arbitrary data inside them: in the pixels, where the image looks
+the same, or in a chunk that viewers ignore. It is a C library and a
+command-line tool, <code>pngstore</code>.</p>
+<div class="mw-heading mw-heading2"><h2 id="Where_the_data_goes">Where the data goes</h2></div>
+<table class="wikitable">
+<thead>
+<tr>
+<th>Where</th>
+<th>How</th>
+<th>Works on</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Pixels</td>
+<td>the 2 low bits of every sample</td>
+<td>8 and 16 bit images, not palette ones</td>
+</tr>
+<tr>
+<td>Section</td>
+<td>a private ancillary chunk before <code>IEND</code></td>
+<td>any image</td>
+</tr>
+</tbody>
+</table>
+<p>A 3000×2000 RGBA picture holds about 6 MB in its pixels: 2 bits from
+each of its 24 million samples. <code>pngstore --capacity</code> tells
+you for a given image.</p>
+<div class="mw-heading mw-heading2"><h2 id="Installation">Installation</h2></div>
+<p>It needs zlib.</p>
+<pre>$ git clone https://github.com/hugoocoto/libpngstore
+$ cd libpngstore
+$ make</pre>
+<p>That builds <code>./pngstore</code>, and the library as
+<code>build/lib/libpngstore.a</code> and
+<code>build/lib/libpngstore.so</code>.</p>
+<div class="mw-heading mw-heading2"><h2 id="Usage">Usage</h2></div>
+<p>With no options, <code>pngstore</code> prints the header of each
+png.</p>
+<pre>$ pngstore image.png                              # header info
+$ pngstore -c --capacity -p 10,10 image.png       # chunks, capacity, a pixel
+$ pngstore -e secret.bin -o out.png image.png     # hide a file in the pixels
+$ pngstore -x secret.bin out.png                  # get it back
+$ pngstore -e notes.txt -s note -o out.png image.png   # in a chunk instead
+$ pngstore -x notes.txt -s note out.png
+$ pngstore --set-pixel 10,10=255,0,0,255 -o out.png image.png
+$ pngstore -r -o out.png image.png                # re-encode the pixels</pre>
+<div class="mw-heading mw-heading3"><h3 id="Options">Options</h3></div>
+<table class="wikitable">
+<thead>
+<tr>
+<th>Option</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>-c</code>, <code>--chunks</code></td>
+<td>List the chunks</td>
+</tr>
+<tr>
+<td><code>--capacity</code></td>
+<td>Print how many bytes <code>--embed</code> can store</td>
+</tr>
+<tr>
+<td><code>-p</code>, <code>--pixel X,Y</code></td>
+<td>Print the samples of a pixel</td>
+</tr>
+<tr>
+<td><code>--set-pixel X,Y=V[,V...]</code></td>
+<td>Set a pixel</td>
+</tr>
+<tr>
+<td><code>-r</code>, <code>--reencode</code></td>
+<td>Decode and compress the pixels again</td>
+</tr>
+<tr>
+<td><code>-e</code>, <code>--embed FILE</code></td>
+<td>Store the contents of a file</td>
+</tr>
+<tr>
+<td><code>-x</code>, <code>--extract FILE</code></td>
+<td>Write the stored data to a file</td>
+</tr>
+<tr>
+<td><code>-s</code>, <code>--section NAME</code></td>
+<td>Use a chunk with this 4-letter name instead of the pixels</td>
+</tr>
+<tr>
+<td><code>-o</code>, <code>--output FILE</code></td>
+<td>The png to write; alone, it rewrites the png</td>
+</tr>
+<tr>
+<td><code>-v</code>, <code>--verbose</code></td>
+<td>Print what is going on</td>
+</tr>
+</tbody>
+</table>
+<div class="archwiki-template-box archwiki-template-box-note"><strong>Note</strong> A section's name is stored with the letter cases that mark a PNG chunk
+as ancillary, private and safe to copy, so that viewers skip it:
+<code>note</code> is written as <code>noTe</code>.</div>
+<div class="mw-heading mw-heading2"><h2 id="Library">Library</h2></div>
+<pre>#include &quot;libpngstore.h&quot;
+
+PNG png = png_read(fopen(&quot;image.png&quot;, &quot;rb&quot;));
+png_add_section(&amp;png, &quot;note&quot;, data, len);
+png_embed(&amp;png, secret, secret_len);
+png_write(png, fopen(&quot;out.png&quot;, &quot;wb&quot;));
+png_free(png);</pre>
+<p>Functions return non-zero on error, and
+<code>png_strerror(png)</code> describes it. <code>png_get_image</code>
+and <code>png_set_image</code> give and take the decoded pixels, which
+<code>image_get</code> and <code>image_set</code> read and write one
+sample at a time.</p>
+<div class="mw-heading mw-heading2"><h2 id="See_also">See also</h2></div>
+<ul>
+<li><a href="https://github.com/hugoocoto/libpngstore"
+class="external text" rel="nofollow">Source code</a></li>
+</ul>
+</div></div>
+					<div id="catlinks" class="catlinks"><div id="mw-normal-catlinks" class="mw-normal-catlinks">Categories: <ul><li>C
+libraries</li></ul></div></div>
+				</div>
+			</main>
+		</div>
+		<div class="mw-footer-container">
+<footer id="footer" class="mw-footer">
+	<ul id="footer-info">
+	<li id="footer-info-lastmod"> This page was last edited on 4 October
+2026, at 22:51.</li>
+	<li id="footer-info-copyright">Content by Hugo Coto Flórez. Projects are distributed under their own licenses.</li>
+</ul>
+	<ul id="footer-places">
+	<li id="footer-places-home"><a href="/index.html">Home</a></li>
+	<li id="footer-places-wiki"><a href="/wiki.html">Wiki main page</a></li>
+	<li id="footer-places-projects"><a href="/wiki/projects.html">Projects</a></li>
+	<li id="footer-places-github"><a href="https://github.com/hugoocoto">GitHub</a></li>
+</ul>
+</footer>
+		</div>
+	</div>
+</div>
+<script src="/js/toc.js"></script>
+<script src="/js/search.js"></script>
+<script src="/js/appearance.js"></script>
+</body>
+</html>
