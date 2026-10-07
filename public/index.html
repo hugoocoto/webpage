@@ -223,7 +223,7 @@
     <a href="wiki.html">Wiki</a>
     <a href="wikipedia.html">Wikipedia</a>
     <a href="https://git.hugocoto.com">Projects</a>
-    <a href="merch.html" data-content="merch-content.html">Merch</a>
+    <a href="index.html#merch" data-content="merch-content.html">Merch</a>
   </header>
 
   <div id="scroll-container">
@@ -340,7 +340,7 @@
   };
 
   if (mainContent) {
-    loadContent("main-content.html");
+    loadContent(location.hash === "#merch" ? "merch-content.html" : "main-content.html");
   }
 
   document.querySelectorAll("header a[data-content]").forEach((link) => {
