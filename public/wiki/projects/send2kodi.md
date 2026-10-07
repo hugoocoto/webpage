@@ -1,7 +1,9 @@
 ---
 title: send2kodi
 related:
+  - "[Kodi](../guides/kodi.md)"
   - "[wl2kodi](wl2kodi.md)"
+  - "[browser2kodi](browser2kodi.md)"
   - "[pm-user-repository](pm-user-repository.md)"
 categories:
   - Tools and applications
@@ -109,5 +111,7 @@ as an environment variable, and command-line flags beat both.
 
 ## See also
 
+- [Kodi](../guides/kodi.md), setting Kodi up for this and its sibling tools
 - [Source code](https://github.com/hugoocoto/send2kodi) (MIT)
 - [wl2kodi](wl2kodi.md), to mirror the whole screen instead
+- [browser2kodi](browser2kodi.md), to send from the browser's right-click menu

@@ -12,6 +12,8 @@ it. See [all projects](wiki/projects.md), grouped by kind.
 
 ## Guides
 
+- [Kodi](wiki/guides/kodi.md): send links, files and the screen to the TV,
+  with my three Kodi tools.
 - [Zathura](wiki/guides/zathura.md): set up and customize the PDF reader.
 - [Control sobre el planificador en una CPU](wiki/guides/aislamiento_cpu.md):
   isolating a CPU core for more precise measurements (Spanish).

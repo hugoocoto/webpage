@@ -1,7 +1,9 @@
 ---
 title: wl2kodi
 related:
+  - "[Kodi](../guides/kodi.md)"
   - "[send2kodi](send2kodi.md)"
+  - "[browser2kodi](browser2kodi.md)"
 categories:
   - Tools and applications
 ---
@@ -115,5 +117,7 @@ more than `--max-mb` (default 8192).
 
 ## See also
 
+- [Kodi](../guides/kodi.md), setting Kodi up for this and its sibling tools
 - [Source code](https://github.com/hugoocoto/wl2kodi) (MIT)
 - [send2kodi](send2kodi.md), to send a link or a file instead of the screen
+- [browser2kodi](browser2kodi.md), to send what you are looking at in the browser
