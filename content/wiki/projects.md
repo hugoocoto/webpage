@@ -15,6 +15,7 @@ kind. Forks are not listed.
 | [vicel](projects/vicel.md) | Terminal spreadsheet editor with Vim motions | C |
 | [wl2kodi](projects/wl2kodi.md) | Screen mirroring from wlroots Wayland to Kodi | Shell |
 | [send2kodi](projects/send2kodi.md) | Send links and local videos, music and pictures to Kodi | Python |
+| [browser2kodi](projects/browser2kodi.md) | Browser extension to play pictures, videos, songs and links on Kodi | JavaScript |
 | [tffpr](projects/tffpr.md) | PDF RSVP speed reader | C |
 | [yaci](projects/yaci.md) | Calculator interpreter with a C FFI | C |
 | [dv](projects/dv.md) | Directory view with regex editing | C |
