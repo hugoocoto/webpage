@@ -1,3 +1,1 @@
-# landing
-
-## [HERE](https://hugocoto.com)
+# [HERE](https://hugocoto.com)
