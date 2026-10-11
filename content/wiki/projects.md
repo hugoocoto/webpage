@@ -97,6 +97,7 @@ kind. Forks are not listed.
 | Project | Description |
 |---|---|
 | [hugocoto.com](projects/hugocoto.com.md) | The previous version of my website |
+| [CaminoVivo](projects/CaminoVivo.md) | Grafana dashboards for the Camino de Santiago, HackUDC 2026 winner |
 | [grafana-template](projects/grafana-template.md) | Docker Grafana stack with MySQL and CSV sources |
 
 ## Other
