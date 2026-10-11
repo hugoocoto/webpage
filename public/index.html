@@ -224,6 +224,7 @@
     <a href="wikipedia.html">Wikipedia</a>
     <a href="https://git.hugocoto.com">Projects</a>
     <a href="index.html#merch" data-content="merch-content.html">Merch</a>
+    <a href="index.html#discussion" data-content="discussion-content.html">Discussion</a>
   </header>
 
   <div id="scroll-container">
@@ -339,8 +340,15 @@
     });
   };
 
+  const hashContent = {
+    "#merch": "merch-content.html",
+    "#discussion": "discussion-content.html",
+  };
+
   if (mainContent) {
-    loadContent(location.hash === "#merch" ? "merch-content.html" : "main-content.html");
+    loadContent(hashContent[location.hash] ?? "main-content.html");
+    // embeds like giscus resize themselves after loading
+    new ResizeObserver(() => setNumlines()).observe(mainContent);
   }
 
   document.querySelectorAll("header a[data-content]").forEach((link) => {
