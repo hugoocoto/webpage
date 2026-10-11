@@ -11,7 +11,7 @@ categories:
 [Kodi](https://kodi.tv) is a free, open source media center: it plays
 videos, music and pictures on a TV, from local files, network shares and
 add-ons. It runs on almost anything; a Raspberry Pi behind the TV is the
-classic setup.
+classic setup, and it is mine: my TV is a Raspberry Pi running Kodi.
 
 Kodi has its own remote apps, but they are built to browse Kodi's library,
 not to send it what is on your computer. I wrote three small tools for that,
