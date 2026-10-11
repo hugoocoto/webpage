@@ -221,7 +221,7 @@
   <header>
     <a href="index.html" data-content="main-content.html">Home</a>
     <a href="wiki.html">Wiki</a>
-    <a href="index.html#discussion" data-content="discussion-content.html">Discussion</a>
+    <a href="/discussion" data-content="discussion-content.html">Discussion</a>
     <a href="https://git.hugocoto.com">Projects</a>
     <a href="wikipedia.html">Wikipedia</a>
   </header>
@@ -340,12 +340,14 @@
     });
   };
 
-  const hashContent = {
+  // /discussion is served by this page too (see _redirects)
+  const routeContent = {
+    "/discussion": "discussion-content.html",
     "#discussion": "discussion-content.html",
   };
 
   if (mainContent) {
-    loadContent(hashContent[location.hash] ?? "main-content.html");
+    loadContent(routeContent[location.pathname] ?? routeContent[location.hash] ?? "main-content.html");
     // embeds like giscus resize themselves after loading
     new ResizeObserver(() => setNumlines()).observe(mainContent);
   }

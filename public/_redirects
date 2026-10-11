@@ -1,2 +1,6 @@
 # the merch page now lives in the home page
 /merch.html /index.html#merch 301
+# short urls for the header sections
+/home        /                          301
+/projects    https://git.hugocoto.com   302
+/discussion  /                          200
