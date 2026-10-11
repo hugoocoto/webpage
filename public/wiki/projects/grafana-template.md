@@ -39,4 +39,6 @@ The data sources are provisioned automatically:
 
 ## See also
 
+- [CaminoVivo](CaminoVivo.md), the HackUDC 2026 project this setup comes
+  from
 - [Source code](https://github.com/hugoocoto/grafana-template) (MIT)
