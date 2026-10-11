@@ -111,7 +111,7 @@
     flex-wrap: nowrap;
     justify-content: center;
     align-items: center;
-    gap: 10px;
+    gap: 2ch;
   }
 
   footer {
@@ -221,10 +221,9 @@
   <header>
     <a href="index.html" data-content="main-content.html">Home</a>
     <a href="wiki.html">Wiki</a>
-    <a href="wikipedia.html">Wikipedia</a>
-    <a href="https://git.hugocoto.com">Projects</a>
-    <a href="index.html#merch" data-content="merch-content.html">Merch</a>
     <a href="index.html#discussion" data-content="discussion-content.html">Discussion</a>
+    <a href="https://git.hugocoto.com">Projects</a>
+    <a href="wikipedia.html">Wikipedia</a>
   </header>
 
   <div id="scroll-container">
@@ -278,7 +277,8 @@
   numbar.innerHTML = "<p>1</p>";
   let lh = numbar.querySelector("p").getBoundingClientRect().height;
   const alignFooter = () => {
-    footer.style.bottom = (window.innerHeight % lh) + "px";
+    // stretch down over the leftover space instead of floating above it
+    footer.style.height = `calc(1lh + ${window.innerHeight % lh}px)`;
   };
   const setNumlines = () => {
     main.style.height = "auto";
@@ -341,7 +341,6 @@
   };
 
   const hashContent = {
-    "#merch": "merch-content.html",
     "#discussion": "discussion-content.html",
   };
 
