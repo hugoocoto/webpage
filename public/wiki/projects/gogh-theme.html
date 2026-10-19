@@ -205,8 +205,8 @@ html > body #archnavbarlogo { background: url(/favicon.png) no-repeat !important
 href="https://github.com/tinted-theming/home" class="external text"
 rel="nofollow">base16</a> scheme repository for <strong>Gogh</strong>, a
 dark theme built from an existing kitty config. It generates themed
-configs for kitty and Neovim from one 16-color palette, and ships as an
-installable Neovim colorscheme.</p>
+configs for kitty, foot, tmux and Neovim from one 16-color palette, and
+ships as an installable Neovim colorscheme.</p>
 <p><img
 src="https://raw.githubusercontent.com/hugoocoto/gogh-theme/main/palette/gogh.png"
 alt="Gogh palette" /></p>
@@ -226,7 +226,8 @@ source of truth</td>
 </tr>
 <tr>
 <td><code>templates/</code></td>
-<td>Mustache templates for kitty and the Neovim colorscheme</td>
+<td>Mustache templates for kitty, foot, tmux and the Neovim
+colorscheme</td>
 </tr>
 <tr>
 <td><code>colors/gogh.lua</code>,
@@ -252,6 +253,12 @@ push and commits the results, so plugin managers that clone
 <code>main</code> get <code>colors/*.lua</code> without building.</p>
 <p>Adding a theme is adding a <code>schemes/&lt;name&gt;.yaml</code> and
 rerunning <code>build.sh</code>.</p>
+<p>To use it from a dotfiles repo without depending on this
+checkout:</p>
+<pre>$ ./install.sh ~/dotfiles gogh</pre>
+<p>It copies <code>.config/foot/theme.ini</code>,
+<code>.config/tmux/theme.conf</code> and the Neovim colorscheme into
+<code>~/dotfiles</code>.</p>
 <div class="mw-heading mw-heading2"><h2 id="See_also">See also</h2></div>
 <ul>
 <li><a href="https://github.com/hugoocoto/gogh-theme"
@@ -269,8 +276,8 @@ and themes</li></ul></div></div>
 		<div class="mw-footer-container">
 <footer id="footer" class="mw-footer">
 	<ul id="footer-info">
-	<li id="footer-info-lastmod"> This page was last edited on 30 September
-2026, at 15:36.</li>
+	<li id="footer-info-lastmod"> This page was last edited on 19 October
+2026, at 13:15.</li>
 	<li id="footer-info-copyright">Content by Hugo Coto Flórez. Projects are distributed under their own licenses.</li>
 </ul>
 	<ul id="footer-places">

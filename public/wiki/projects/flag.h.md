@@ -45,17 +45,20 @@ main(int argc, char **argv)
 ```
 $ ./prog -h
 
-usage: ./prog [-h] [-o O] [-v] INPUT
+usage: ./prog [-h] [--completions C] [-o O] [-v] INPUT
 
 Copy INPUT to OUTPUT
 
 options:
- --help, -h      Show this help
- --output, -o O  where to write (default: out.txt)
- --verbose, -v   print what is going on
+ --help, -h       Show this help
+ --completions C  Print completions for bash, zsh or fish
+ --output, -o O   where to write (default: out.txt)
+ --verbose, -v    print what is going on
 
 $ ./prog -v in.txt -o x.txt
 copying in.txt to x.txt
+
+$ source <(./prog --completions bash)
 ```
 
 ## API
@@ -91,8 +94,13 @@ Optional. Describes the program.
 - `flag_parse(&argc, &argv)` parses the command line. It returns 0 on
   success, or non-zero after printing errors to stderr. Flags and their
   values are removed from `argv`, so `argv[1..argc-1]` are the positionals.
-  `-h`, `-help` and `--help` print the help and exit.
+  `-h`, `-help` and `--help` print the help and exit, and
+  `--completions SHELL` prints a completion script for bash, zsh or fish
+  and exits.
 - `flag_show_help(fd)` prints usage and options to `fd`.
+- `flag_write_bash_completions(fd)`, `flag_write_zsh_completions(fd)` and
+  `flag_write_fish_completions(fd)` print a completion script to `fd`.
+  Values and positionals complete as files. Call them after `flag_parse`.
 - `flag_free()` frees the parsed values. Don't use the flag variables after
   calling it.
 
@@ -106,7 +114,8 @@ Optional. Describes the program.
 
 ## Used by
 
-- [pm](pm.md), [vicel](vicel.md), [yaci](yaci.md) and [tffpr](tffpr.md).
+- [pm](pm.md), [vicel](vicel.md), [yaci](yaci.md), [tffpr](tffpr.md) and
+  [c-tool](c-tool.md).
 
 ## See also
 
