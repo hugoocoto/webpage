@@ -29,6 +29,7 @@ kind. Forks are not listed.
 | [pdfjoin](projects/pdfjoin.md) | Merge PDFs keeping their outlines | Python |
 | [wallpapers](projects/wallpapers.md) | Wallpaper collection and rotation script | Shell |
 | [piano](projects/piano.md) | A piano for the terminal | C |
+| [c-tool](projects/c-tool.md) | Template for command line tools in C | C |
 
 ## C libraries
 
@@ -67,6 +68,12 @@ kind. Forks are not listed.
 | [minesweeper_bot](projects/minesweeper_bot.md) | Bot for minesweeper.org | Python |
 | [maze_generator](projects/maze_generator.md) | Draw a maze into an image and solve it | Python |
 
+## Hardware
+
+| Project | Description |
+|---|---|
+| [chacha2](projects/chacha2.md) | ChaCha20 in hardware, in the Digital simulator |
+
 ## Configuration and themes
 
 | Project | Description |
@@ -84,6 +91,7 @@ kind. Forks are not listed.
 | [wired-ieee](projects/wired-ieee.md) | Multilanguage IEEE paper template |
 | [resume](projects/resume.md) | My resume |
 | [conf.h-paper](projects/conf.h-paper.md) | Paper about conf.h |
+| [xemelgo-etse](projects/xemelgo-etse.md) | TFG template for Computer Engineering at ETSE (USC) |
 
 ## Claude skills
 
