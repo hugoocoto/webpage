@@ -111,7 +111,7 @@
     flex-wrap: nowrap;
     justify-content: center;
     align-items: center;
-    gap: 2ch;
+    gap: 1ch;
   }
 
   footer {
@@ -181,6 +181,22 @@
     padding: 0;
   }
 
+  /* don't let wide children (the ascii boxes) stretch main past the screen */
+  main > * {
+    max-width: 100%;
+  }
+
+  #main-content {
+    width: 100%;
+  }
+
+  pre {
+    font-family: inherit;
+    /* a box is 54 cols of Iosevka (27em): shrink it to fit, never grow it */
+    font-size: min(1em, calc((100vw - 3em) / 27));
+    overflow-x: auto;
+  }
+
   .col {
     display: flex;
     align-items: center;
@@ -190,7 +206,7 @@
     margin-bottom: 1lh;
   }
 
-  @media (min-width: 480px) {
+  @media (min-width: 800px) {
     :root {
       font-size: 24px;
     }
@@ -199,6 +215,14 @@
       display: block;
       left: 4em;
       width: calc(100% - 5em);
+    }
+
+    header {
+      gap: 2ch;
+    }
+
+    pre {
+      font-size: min(1em, calc((min(100vw, 900px) - 6em) / 27));
     }
 
     #numbar {

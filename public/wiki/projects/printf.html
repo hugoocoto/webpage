@@ -27,6 +27,8 @@ html > body #archnavbarlogo { background: url(/favicon.png) no-repeat !important
 #archnavbarlogo #archnavbartitle { display: block; text-indent: 0 !important; margin-left: 50px; white-space: nowrap; font: bold 22px/40px sans-serif; color: #fff; }
 #archnavbartitle b { font-weight: inherit; color: #1793d1; }
 @media (max-width: 680px) { #archnavbarlogo #archnavbartitle { display: none; } }
+/* Arch's links are shorter than mine: squeeze them so "Wikipedia" fits on 320px phones */
+@media (max-width: 360px) { #archnavbar ul li { font-size: 13px !important; padding-left: 3px !important; padding-right: 3px !important; } }
 </style>
 </head>
 <body class="skin--responsive skin-vector skin-vector-search-vue mediawiki ltr sitedir-ltr mw-hide-empty-elt ns-0 ns-subject skin-vector-2022 action-view"><div id="archnavbar" class="noprint mw-no-invert">
