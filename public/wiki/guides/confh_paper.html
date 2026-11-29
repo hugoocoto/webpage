@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html class="client-nojs vector-feature-language-in-header-enabled vector-feature-language-in-main-menu-disabled vector-feature-language-in-main-page-header-disabled vector-feature-page-tools-pinned-disabled vector-feature-toc-pinned-clientpref-1 vector-feature-main-menu-pinned-disabled vector-feature-limited-width-clientpref-1 vector-feature-limited-width-content-enabled vector-feature-custom-font-size-clientpref-0 vector-feature-appearance-pinned-clientpref-1 skin-theme-clientpref-os vector-toc-available skin-theme-clientpref-thumb-standard" lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<title>Conf.h: The JQuery of Lua - Hugo's wiki</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes, minimum-scale=0.25, maximum-scale=5.0">
+<script>
+/* Like MediaWiki's startup: client-js, plus the saved TOC and appearance
+   settings (toc.js, appearance.js), applied before the first paint. */
+(function () {
+	var c = document.documentElement, cls = c.className.replace("client-nojs", "client-js"), p = {}, toc = null;
+	try { toc = localStorage.getItem("toc-pinned"); p = JSON.parse(localStorage.getItem("appearance")) || {}; } catch (e) {}
+	if (toc === "0") p["vector-feature-toc-pinned"] = "0";
+	for (var f in p) cls = cls.replace(new RegExp("\\b" + f + "-clientpref-\\w+"), f + "-clientpref-" + p[f]);
+	c.className = cls;
+})();
+</script>
+<link rel="stylesheet" href="/css/archwiki.css">
+<link rel="icon" href="/favicon.ico">
+<style>
+.vector-icon.mw-ui-icon-wikimedia-listBullet{-webkit-mask-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 20 20'><g><path d='M7 15h12v2H7zm0-6h12v2H7zm0-6h12v2H7z'/><circle cx='3' cy='4' r='2'/><circle cx='3' cy='10' r='2'/><circle cx='3' cy='16' r='2'/></g></svg>");mask-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 20 20'><g><path d='M7 15h12v2H7zm0-6h12v2H7zm0-6h12v2H7z'/><circle cx='3' cy='4' r='2'/><circle cx='3' cy='10' r='2'/><circle cx='3' cy='16' r='2'/></g></svg>")}
+/* MediaWiki resizes images on the server; here they are full size, so cap them at the text width */
+.mw-parser-output img { max-width: 100%; height: auto; }
+/* my logo and title in place of the Arch logo (archwiki.css is kept verbatim):
+   same 190px box; like Arch's, only the icon is shown on small screens */
+html > body #archnavbarlogo { background: url(/favicon.png) no-repeat !important; background-size: 40px 40px !important; }
+#archnavbarlogo #archnavbartitle { display: block; text-indent: 0 !important; margin-left: 50px; white-space: nowrap; font: bold 22px/40px sans-serif; color: #fff; }
+#archnavbartitle b { font-weight: inherit; color: #1793d1; }
+@media (max-width: 680px) { #archnavbarlogo #archnavbartitle { display: none; } }
+/* Arch's links are shorter than mine: squeeze them so "Wikipedia" fits on 320px phones */
+@media (max-width: 360px) { #archnavbar ul li { font-size: 13px !important; padding-left: 3px !important; padding-right: 3px !important; } }
+</style>
+</head>
+<body class="skin--responsive skin-vector skin-vector-search-vue mediawiki ltr sitedir-ltr mw-hide-empty-elt ns-0 ns-subject skin-vector-2022 action-view"><div id="archnavbar" class="noprint mw-no-invert">
+    <div id="archnavbarlogo">
+        <p><a id="logo" href="/wiki.html"><span id="archnavbartitle">Hugo's <b>Wiki</b></span></a></p>
+    </div>
+    <div id="archnavbarmenu">
+        <ul id="archnavbarlist">
+            <li id="anb-site"><a href="/">Home</a></li>
+            <li id="anb-wiki" class="anb-selected"><a href="/wiki.html">Wiki</a></li>
+            <li id="anb-discussion"><a href="/discussion">Discussion</a></li>
+            <li id="anb-projects"><a href="https://git.hugocoto.com">Projects</a></li>
+            <li id="anb-wikipedia"><a href="/wikipedia.html">Wikipedia</a></li>
+        </ul>
+    </div>
+</div>
+<a class="mw-jump-link" href="#bodyContent">Jump to content</a>
+<div class="vector-header-container">
+	<header class="vector-header mw-header no-font-mode-scale">
+		<div class="vector-header-start">
+<a href="/wiki.html" class="mw-logo">
+	<span class="mw-logo-container skin-invert">
+		<strong class="mw-logo-wordmark">Hugo's wiki</strong>
+	</span>
+</a>
+		</div>
+		<div class="vector-header-end">
+<div id="p-search" role="search" class="vector-search-box-vue vector-search-box-collapses vector-search-box-show-thumbnail vector-search-box-auto-expand-width vector-search-box">
+	<a href="/wiki.html" class="cdx-button cdx-button--fake-button cdx-button--fake-button--enabled cdx-button--weight-quiet cdx-button--icon-only search-toggle" title="Search Hugo's wiki [f]"><span class="vector-icon mw-ui-icon-search mw-ui-icon-wikimedia-search"></span>
+<span>Search</span>
+	</a>
+	<div class="vector-typeahead-search-container">
+		<div class="cdx-typeahead-search cdx-typeahead-search--show-thumbnail cdx-typeahead-search--auto-expand-width">
+			<form action="https://duckduckgo.com/" id="searchform" class="cdx-search-input cdx-search-input--has-end-button">
+				<div id="simpleSearch" class="cdx-search-input__input-wrapper">
+					<div class="cdx-text-input cdx-text-input--has-start-icon">
+						<input class="cdx-text-input__input mw-searchInput" autocomplete="off" type="search" name="q" placeholder="Search Hugo's wiki" aria-label="Search Hugo's wiki" autocapitalize="none" spellcheck="false" title="Search Hugo's wiki [f]" accesskey="f" id="searchInput">
+						<span class="cdx-text-input__icon cdx-text-input__start-icon"></span>
+					</div>
+					<input type="hidden" name="sites" value="hugocoto.com">
+				</div>
+				<button class="cdx-button cdx-search-input__end-button">Search</button>
+			</form>
+		</div>
+	</div>
+</div>
+			<nav class="vector-user-links vector-user-links-wide" aria-label="Personal tools">
+	<div class="vector-user-links-main">
+	<nav class="vector-appearance-landmark" aria-label="Appearance">
+<div id="vector-appearance-dropdown" class="vector-dropdown" title="Change the appearance of the page's font size, width, and color">
+	<input type="checkbox" id="vector-appearance-dropdown-checkbox" role="button" aria-haspopup="true" class="vector-dropdown-checkbox" aria-label="Appearance">
+	<label id="vector-appearance-dropdown-label" for="vector-appearance-dropdown-checkbox" class="vector-dropdown-label cdx-button cdx-button--fake-button cdx-button--fake-button--enabled cdx-button--weight-quiet cdx-button--icon-only" aria-hidden="true"><span class="vector-icon mw-ui-icon-appearance mw-ui-icon-wikimedia-appearance"></span>
+<span class="vector-dropdown-label-text">Appearance</span>
+	</label>
+	<div class="vector-dropdown-content">
+		<div id="vector-appearance-unpinned-container" class="vector-unpinned-container">
+		</div>
+	</div>
+</div>
+	</nav>
+	</div>
+</nav>
+		</div>
+	</header>
+</div>
+<div class="mw-page-container">
+	<div class="mw-page-container-inner">
+		<div class="vector-sitenotice-container">
+			<div id="siteNotice"></div>
+		</div>
+		<div class="vector-column-start">
+			<div class="vector-main-menu-container">
+		<div id="mw-navigation">
+			<nav id="mw-panel" class="vector-main-menu-landmark" aria-label="Site">
+				<div id="vector-main-menu-pinned-container" class="vector-pinned-container">
+				</div>
+		</nav>
+		</div>
+	</div>
+	<div class="vector-sticky-pinned-container">
+				<nav id="mw-panel-toc" aria-label="Contents" class="mw-table-of-contents-container vector-toc-landmark">
+					<div id="vector-toc-pinned-container" class="vector-pinned-container">
+					<div id="vector-toc" class="vector-toc vector-pinnable-element">
+	<div class="vector-pinnable-header vector-toc-pinnable-header vector-pinnable-header-pinned">
+	<h2 class="vector-pinnable-header-label">Contents</h2>
+	<button class="vector-pinnable-header-toggle-button vector-pinnable-header-pin-button">move to sidebar</button>
+	<button class="vector-pinnable-header-toggle-button vector-pinnable-header-unpin-button">hide</button>
+</div>
+	<ul class="vector-toc-contents" id="mw-panel-toc-list">
+<li id="toc-mw-content-text" class="vector-toc-list-item vector-toc-level-1">
+<a href="#" class="vector-toc-link"><div class="vector-toc-text">Beginning</div></a></li>
+<li id="toc-Introduction" class="vector-toc-list-item vector-toc-level-1"><a class="vector-toc-link" href="#Introduction"><div class="vector-toc-text"><span class="vector-toc-numb">1</span><span>Introduction</span></div></a><ul id="toc-Introduction-sublist" class="vector-toc-list">
+</ul></li>
+<li id="toc-Related_Work" class="vector-toc-list-item vector-toc-level-1"><a class="vector-toc-link" href="#Related_Work"><div class="vector-toc-text"><span class="vector-toc-numb">2</span><span>Related Work</span></div></a><button aria-controls="toc-Related_Work-sublist" class="cdx-button cdx-button--weight-quiet cdx-button--icon-only vector-toc-toggle"><span class="vector-icon mw-ui-icon-wikimedia-expand"></span><span>Toggle Related Work subsection</span></button><ul id="toc-Related_Work-sublist" class="vector-toc-list">
+<li id="toc-liblua" class="vector-toc-list-item vector-toc-level-2"><a class="vector-toc-link" href="#liblua"><div class="vector-toc-text"><span class="vector-toc-numb">2.1</span><span>liblua</span></div></a><ul id="toc-liblua-sublist" class="vector-toc-list">
+</ul></li>
+<li id="toc-LuaJIT" class="vector-toc-list-item vector-toc-level-2"><a class="vector-toc-link" href="#LuaJIT"><div class="vector-toc-text"><span class="vector-toc-numb">2.2</span><span>LuaJIT</span></div></a><ul id="toc-LuaJIT-sublist" class="vector-toc-list">
+</ul></li>
+<li id="toc-lupa" class="vector-toc-list-item vector-toc-level-2"><a class="vector-toc-link" href="#lupa"><div class="vector-toc-text"><span class="vector-toc-numb">2.3</span><span>lupa</span></div></a><ul id="toc-lupa-sublist" class="vector-toc-list">
+</ul></li>
+<li id="toc-slpp" class="vector-toc-list-item vector-toc-level-2"><a class="vector-toc-link" href="#slpp"><div class="vector-toc-text"><span class="vector-toc-numb">2.4</span><span>slpp</span></div></a><ul id="toc-slpp-sublist" class="vector-toc-list">
+</ul></li>
+<li id="toc-sol2" class="vector-toc-list-item vector-toc-level-2"><a class="vector-toc-link" href="#sol2"><div class="vector-toc-text"><span class="vector-toc-numb">2.5</span><span>sol2</span></div></a><ul id="toc-sol2-sublist" class="vector-toc-list">
+</ul></li>
+<li id="toc-mlua" class="vector-toc-list-item vector-toc-level-2"><a class="vector-toc-link" href="#mlua"><div class="vector-toc-text"><span class="vector-toc-numb">2.6</span><span>mlua</span></div></a><ul id="toc-mlua-sublist" class="vector-toc-list">
+</ul></li>
+<li id="toc-libucl" class="vector-toc-list-item vector-toc-level-2"><a class="vector-toc-link" href="#libucl"><div class="vector-toc-text"><span class="vector-toc-numb">2.7</span><span>libucl</span></div></a><ul id="toc-libucl-sublist" class="vector-toc-list">
+</ul></li>
+<li id="toc-TOML" class="vector-toc-list-item vector-toc-level-2"><a class="vector-toc-link" href="#TOML"><div class="vector-toc-text"><span class="vector-toc-numb">2.8</span><span>TOML</span></div></a><ul id="toc-TOML-sublist" class="vector-toc-list">
+</ul></li>
+<li id="toc-YAML" class="vector-toc-list-item vector-toc-level-2"><a class="vector-toc-link" href="#YAML"><div class="vector-toc-text"><span class="vector-toc-numb">2.9</span><span>YAML</span></div></a><ul id="toc-YAML-sublist" class="vector-toc-list">
+</ul></li>
+<li id="toc-Python/C_API" class="vector-toc-list-item vector-toc-level-2"><a class="vector-toc-link" href="#Python/C_API"><div class="vector-toc-text"><span class="vector-toc-numb">2.10</span><span>Python/C API</span></div></a><ul id="toc-Python/C_API-sublist" class="vector-toc-list">
+</ul></li>
+</ul></li>
+<li id="toc-Design_&_Implementation" class="vector-toc-list-item vector-toc-level-1"><a class="vector-toc-link" href="#Design_&_Implementation"><div class="vector-toc-text"><span class="vector-toc-numb">3</span><span>Design &amp; Implementation</span></div></a><ul id="toc-Design_&_Implementation-sublist" class="vector-toc-list">
+</ul></li>
+<li id="toc-Performance" class="vector-toc-list-item vector-toc-level-1"><a class="vector-toc-link" href="#Performance"><div class="vector-toc-text"><span class="vector-toc-numb">4</span><span>Performance</span></div></a><ul id="toc-Performance-sublist" class="vector-toc-list">
+</ul></li>
+<li id="toc-Conclusion_&_Future_Work" class="vector-toc-list-item vector-toc-level-1"><a class="vector-toc-link" href="#Conclusion_&_Future_Work"><div class="vector-toc-text"><span class="vector-toc-numb">5</span><span>Conclusion &amp; Future Work</span></div></a><ul id="toc-Conclusion_&_Future_Work-sublist" class="vector-toc-list">
+</ul></li>
+<li id="toc-See_also" class="vector-toc-list-item vector-toc-level-1"><a class="vector-toc-link" href="#See_also"><div class="vector-toc-text"><span class="vector-toc-numb">6</span><span>See also</span></div></a><ul id="toc-See_also-sublist" class="vector-toc-list">
+</ul></li>
+	</ul>
+</div>
+					</div>
+		</nav>
+			</div>
+		</div>
+		<div class="mw-content-container">
+			<main id="content" class="mw-body">
+				<header class="mw-body-header vector-page-titlebar no-font-mode-scale">
+					<nav aria-label="Contents" class="vector-toc-landmark">
+<div id="vector-page-titlebar-toc" class="vector-dropdown vector-page-titlebar-toc vector-button-flush-left" title="Table of Contents">
+	<input type="checkbox" id="vector-page-titlebar-toc-checkbox" role="button" aria-haspopup="true" class="vector-dropdown-checkbox" aria-label="Toggle the table of contents">
+	<label id="vector-page-titlebar-toc-label" for="vector-page-titlebar-toc-checkbox" class="vector-dropdown-label cdx-button cdx-button--fake-button cdx-button--fake-button--enabled cdx-button--weight-quiet cdx-button--icon-only" aria-hidden="true"><span class="vector-icon mw-ui-icon-listBullet mw-ui-icon-wikimedia-listBullet"></span>
+<span class="vector-dropdown-label-text">Toggle the table of contents</span>
+	</label>
+	<div class="vector-dropdown-content">
+		<div id="vector-page-titlebar-toc-unpinned-container" class="vector-unpinned-container">
+		</div>
+	</div>
+</div>
+					</nav>
+					<h1 id="firstHeading" class="firstHeading mw-first-heading"><span class="mw-page-title-main">Conf.h:
+The JQuery of Lua</span></h1>
+				</header>
+				<div class="vector-page-toolbar vector-feature-custom-font-size-clientpref--excluded">
+					<div class="vector-page-toolbar-container">
+						<div id="left-navigation">
+							<nav aria-label="Namespaces">
+<div id="p-associated-pages" class="vector-menu vector-menu-tabs mw-portlet mw-portlet-associated-pages">
+	<div class="vector-menu-content">
+		<ul class="vector-menu-content-list">
+			<li id="ca-nstab-main" class="selected vector-tab-noicon mw-list-item"><a href="#"><span>Page</span></a></li>
+		</ul>
+	</div>
+</div>
+							</nav>
+						</div>
+						<div id="right-navigation" class="vector-collapsible">
+							<nav aria-label="Views">
+<div id="p-views" class="vector-menu vector-menu-tabs mw-portlet mw-portlet-views">
+	<div class="vector-menu-content">
+		<ul class="vector-menu-content-list">
+			<li id="ca-view" class="selected vector-tab-noicon mw-list-item"><a href="#"><span>Read</span></a></li><li id="ca-viewsource" class="vector-tab-noicon mw-list-item"><a href="/wiki/guides/confh_paper.md"><span>View source</span></a></li>
+		</ul>
+	</div>
+</div>
+							</nav>
+						</div>
+					</div>
+				</div>
+				<div class="vector-column-end no-font-mode-scale">
+					<div class="vector-sticky-pinned-container">
+						<nav class="vector-appearance-landmark" aria-label="Appearance">
+							<div id="vector-appearance-pinned-container" class="vector-pinned-container">
+<div id="vector-appearance" class="vector-appearance vector-pinnable-element">
+<div class="vector-pinnable-header vector-appearance-pinnable-header vector-pinnable-header-pinned">
+<div class="vector-pinnable-header-label">Appearance</div>
+<button class="vector-pinnable-header-toggle-button vector-pinnable-header-pin-button">move to sidebar</button>
+<button class="vector-pinnable-header-toggle-button vector-pinnable-header-unpin-button">hide</button>
+</div>
+<div class="mw-portlet mw-portlet-skin-client-prefs-vector-feature-custom-font-size vector-menu" id="skin-client-prefs-vector-feature-custom-font-size"><div class="vector-menu-heading">Text</div><div class="vector-menu-content"><ul class="vector-menu-content-list"><li class="mw-list-item mw-list-item-js"><div class=""><form><div class="cdx-radio"><input name="skin-client-pref-vector-feature-custom-font-size-group" id="skin-client-pref-vector-feature-custom-font-size-value-0" type="radio" value="0" class="cdx-radio__input"><span class="cdx-radio__icon"></span><label class="cdx-label cdx-radio__label" for="skin-client-pref-vector-feature-custom-font-size-value-0"><span class="cdx-label__label__text">Small</span></label></div><div class="cdx-radio"><input name="skin-client-pref-vector-feature-custom-font-size-group" id="skin-client-pref-vector-feature-custom-font-size-value-1" type="radio" value="1" class="cdx-radio__input"><span class="cdx-radio__icon"></span><label class="cdx-label cdx-radio__label" for="skin-client-pref-vector-feature-custom-font-size-value-1"><span class="cdx-label__label__text">Standard</span></label></div><div class="cdx-radio"><input name="skin-client-pref-vector-feature-custom-font-size-group" id="skin-client-pref-vector-feature-custom-font-size-value-2" type="radio" value="2" class="cdx-radio__input"><span class="cdx-radio__icon"></span><label class="cdx-label cdx-radio__label" for="skin-client-pref-vector-feature-custom-font-size-value-2"><span class="cdx-label__label__text">Large</span></label></div></form></div></li></ul></div></div>
+<div class="mw-portlet mw-portlet-skin-client-prefs-vector-feature-limited-width vector-menu" id="skin-client-prefs-vector-feature-limited-width"><div class="vector-menu-heading">Width</div><div class="vector-menu-content"><ul class="vector-menu-content-list"><li class="mw-list-item mw-list-item-js"><div class=""><form><div class="cdx-radio"><input name="skin-client-pref-vector-feature-limited-width-group" id="skin-client-pref-vector-feature-limited-width-value-1" type="radio" value="1" class="cdx-radio__input"><span class="cdx-radio__icon"></span><label class="cdx-label cdx-radio__label" for="skin-client-pref-vector-feature-limited-width-value-1"><span class="cdx-label__label__text">Standard</span></label></div><div class="cdx-radio"><input name="skin-client-pref-vector-feature-limited-width-group" id="skin-client-pref-vector-feature-limited-width-value-0" type="radio" value="0" class="cdx-radio__input"><span class="cdx-radio__icon"></span><label class="cdx-label cdx-radio__label" for="skin-client-pref-vector-feature-limited-width-value-0"><span class="cdx-label__label__text">Wide</span></label></div></form></div></li></ul></div></div>
+<div class="mw-portlet mw-portlet-skin-client-prefs-skin-theme vector-menu" id="skin-client-prefs-skin-theme"><div class="vector-menu-heading">Color <span><span>(beta)</span></span></div><div class="vector-menu-content"><ul class="vector-menu-content-list"><li class="mw-list-item mw-list-item-js"><div class=""><form><div class="cdx-radio"><input name="skin-client-pref-skin-theme-group" id="skin-client-pref-skin-theme-value-os" type="radio" value="os" class="cdx-radio__input"><span class="cdx-radio__icon"></span><label class="cdx-label cdx-radio__label" for="skin-client-pref-skin-theme-value-os"><span class="cdx-label__label__text">Automatic</span></label></div><div class="cdx-radio"><input name="skin-client-pref-skin-theme-group" id="skin-client-pref-skin-theme-value-day" type="radio" value="day" class="cdx-radio__input"><span class="cdx-radio__icon"></span><label class="cdx-label cdx-radio__label" for="skin-client-pref-skin-theme-value-day"><span class="cdx-label__label__text">Light</span></label></div><div class="cdx-radio"><input name="skin-client-pref-skin-theme-group" id="skin-client-pref-skin-theme-value-night" type="radio" value="night" class="cdx-radio__input"><span class="cdx-radio__icon"></span><label class="cdx-label cdx-radio__label" for="skin-client-pref-skin-theme-value-night"><span class="cdx-label__label__text">Dark</span></label></div></form></div></li></ul></div></div>
+</div>
+							</div>
+						</nav>
+					</div>
+				</div>
+				<div id="bodyContent" class="vector-body" aria-labelledby="firstHeading">
+					<div class="vector-body-before-content">
+						<div id="siteSub" class="noprint">From Hugo's wiki</div>
+					</div>
+					<div id="contentSub"><div id="mw-content-subtitle"><div class="subpages">&lt; <bdi dir="ltr"><a href="/wiki/guides.html">Guides</a></bdi></div></div></div>
+					<div id="mw-content-text" class="mw-body-content"><div class="mw-content-ltr mw-parser-output" lang="en" dir="ltr">
+<p>In this paper we present a new library to read Lua code from C. The
+goal is to make Lua configuration files easy to use in our projects.
+That's why it ships as a single file with a small public API that does
+what you would expect. The first thing we had in mind when making
+decisions around this library was to help the user (i.e., the developer)
+to have a nice time and not suffer over such a secondary task: reading
+user configurations.</p>
+<p><em>By Hugo Coto.</em> <a
+href="https://github.com/hugoocoto/conf.h-paper/releases/download/paper.pdf/paper.pdf"
+class="external text" rel="nofollow">Download the paper</a> (PDF). The
+library itself is <a href="../projects/conf.h.html">conf.h</a>.</p>
+<div class="mw-heading mw-heading2"><h2 id="Introduction">Introduction</h2></div>
+<p>Reading configuration files in C is a pain. The standard Lua <a
+href="#fn1" class="footnote-ref" id="fnref1"
+role="doc-noteref"><sup>1</sup></a> approach involves manually calling a
+stateful API, managing a stack, writing verbose type-checking code, and
+keeping track of what is pushed and popped. Existing data-serialisation
+formats like JSON, YAML, and TOML are static: they describe data but
+cannot compute it, lacking variables, arithmetic, or control flow.</p>
+<p>Here we present a new library, <code>conf.h</code> <a href="#fn2"
+class="footnote-ref" id="fnref2" role="doc-noteref"><sup>2</sup></a>.
+Its purpose is to abstract the libLua boilerplate needed to read values
+from Lua files, with the aim of using Lua as the configuration language
+for projects of all sizes. This library targets C developers, but can be
+used in C++, Zig and other compiled languages easily. The main feature
+that differentiates this library from other alternatives is that,
+although it is portable C, it is easy to use and ergonomic.</p>
+<p>Why Lua? If you use state-of-the-art Linux software (i.e., Hyprland,
+Neovim, WirePlumber) you will notice they all use Lua for their
+configurations. This is no coincidence. The language is <em>fast</em>,
+readable, and well structured: it merges simple types with tables and
+functions, combining the descriptiveness of data serialization formats
+like TOML, YAML, and INI with the expressiveness and scripting features
+of other languages like Python or Ruby. We want to say that we are not
+sponsored by the Lua project.</p>
+<p>This paper presents the library itself, its design rationale, and
+performance benchmarks comparing conf.h against hand-written code using
+the Lua C API. Section 2 surveys related work. Section 3 details the
+design and implementation. Section 4 presents performance measurements.
+Section 5 concludes.</p>
+<div class="mw-heading mw-heading2"><h2 id="Related_Work">Related Work</h2></div>
+<p>In this section we are going to show a few libraries that parse Lua
+for different programming languages, or can be used to parse other
+formats designed for configuration files. We have to say that we wrote
+our library before checking if someone had done it before. Not
+surprisingly, there are a lot of different alternatives, but none of
+them were written by us. The following libraries are well-known options
+depending on your needs.</p>
+<div class="mw-heading mw-heading3"><h3 id="liblua">liblua</h3></div>
+<p>The official Lua C library <a href="#fn3" class="footnote-ref"
+id="fnref3" role="doc-noteref"><sup>3</sup></a> provides the stack-based
+C API for embedding Lua <a href="#fn4" class="footnote-ref" id="fnref4"
+role="doc-noteref"><sup>4</sup></a>. It is the foundation upon which
+conf.h is built, exposing the full Lua runtime: state creation, table
+access, registry references, and error handling. While powerful and
+complete, its API is verbose: reading a single table field requires
+multiple calls to push the key, fetch the value, and type-check the
+result. This is the alternative that we are going to use to compare
+performance.</p>
+<div class="mw-heading mw-heading3"><h3 id="LuaJIT">LuaJIT</h3></div>
+<p>A Just-In-Time compiler for Lua, offering a drop-in replacement for
+the standard Lua interpreter with significantly higher performance <a
+href="#fn5" class="footnote-ref" id="fnref5"
+role="doc-noteref"><sup>5</sup></a>. Its FFI (Foreign Function
+Interface) allows C bindings to be declared directly from Lua code,
+making it a popular choice for both scripting and high-performance use
+cases. LuaJIT's C API is largely compatible with the standard Lua C API.
+Because conf.h uses the standard Lua C API, it runs on both PUC Lua and
+LuaJIT without modifications.</p>
+<div class="mw-heading mw-heading3"><h3 id="lupa">lupa</h3></div>
+<p>A Python binding for LuaJIT <a href="#fn6" class="footnote-ref"
+id="fnref6" role="doc-noteref"><sup>6</sup></a> that allows executing
+Lua code from Python. It targets Python developers who want to leverage
+Lua's sandboxed execution model or LuaJIT's JIT compiler for
+performance-critical numeric code. It focuses on interoperability
+between Python and Lua objects rather than configuration parsing. Unlike
+conf.h, lupa focuses on runtime interoperation between Python and Lua,
+not on reading configuration files from C.</p>
+<div class="mw-heading mw-heading3"><h3 id="slpp">slpp</h3></div>
+<p>A Lua source-code parser written in pure Python <a href="#fn7"
+class="footnote-ref" id="fnref7" role="doc-noteref"><sup>7</sup></a>. It
+performs syntactic analysis of Lua files without requiring the Lua
+runtime, making it suitable for linting, static analysis, or translation
+tools. Unlike conf.h, slpp performs purely static analysis without
+executing Lua, so it cannot resolve dynamic expressions or function
+calls at runtime.</p>
+<div class="mw-heading mw-heading3"><h3 id="sol2">sol2</h3></div>
+<p>A modern C++ wrapper for the Lua C API that uses template
+metaprogramming to bind complex C++ types to Lua <a href="#fn8"
+class="footnote-ref" id="fnref8" role="doc-noteref"><sup>8</sup></a>. It
+provides automatic type conversion, function overloading, and
+comprehensive error handling. Unlike conf.h, sol2 is designed for
+binding C++ types to expose them to Lua scripts, whereas conf.h focuses
+on reading Lua configuration files into C variables.</p>
+<div class="mw-heading mw-heading3"><h3 id="mlua">mlua</h3></div>
+<p>Safe Rust bindings for the Lua C API <a href="#fn9"
+class="footnote-ref" id="fnref9" role="doc-noteref"><sup>9</sup></a>.
+mlua leverages Rust's ownership model to prevent memory safety
+violations when interacting with Lua's garbage collector, and supports
+both Lua 5.4 and LuaJIT. It is the standard choice for Rust projects
+that need Lua integration. Unlike conf.h, mlua provides safe async
+bindings with serde serialisation support for embedding Lua in Rust,
+whereas conf.h targets reading Lua configuration files into C with
+minimal code.</p>
+<div class="mw-heading mw-heading3"><h3 id="libucl">libucl</h3></div>
+<p>A universal configuration library written in C that parses nginx-like
+configuration files, JSON, and a YAML subset <a href="#fn10"
+class="footnote-ref" id="fnref10" role="doc-noteref"><sup>10</sup></a>.
+Unlike conf.h, which limits configuration files to Lua syntax, libucl is
+format-agnostic and optimised for server configuration. It does not
+support Lua's control flow, variables, or expressions.</p>
+<div class="mw-heading mw-heading3"><h3 id="TOML">TOML</h3></div>
+<p>A minimal configuration file format designed for unambiguous mapping
+to hash tables <a href="#fn11" class="footnote-ref" id="fnref11"
+role="doc-noteref"><sup>11</sup></a>. TOML files are easy for humans to
+read and for machines to parse, but the format lacks Lua's
+expressiveness: no variables, arithmetic expressions, or procedural
+logic.</p>
+<div class="mw-heading mw-heading3"><h3 id="YAML">YAML</h3></div>
+<p>A human-readable data serialisation format widely used for
+configuration <a href="#fn12" class="footnote-ref" id="fnref12"
+role="doc-noteref"><sup>12</sup></a>. YAML supports lists, dictionaries,
+anchors, and multi-document files, with parsers available in virtually
+every language. Like TOML, it is a static data format and does not
+provide the dynamic computation capabilities that Lua-based
+configuration offers.</p>
+<div class="mw-heading mw-heading3"><h3 id="Python/C_API">Python/C API</h3></div>
+<p>The official C API for embedding the Python interpreter in C/C++
+applications <a href="#fn13" class="footnote-ref" id="fnref13"
+role="doc-noteref"><sup>13</sup></a>. Python's rich standard library
+makes it a powerful configuration language, but its embedding footprint
+is orders of magnitude larger than Lua's (a minimal Python interpreter
+is several megabytes) making Lua a more practical choice for lightweight
+and fast configuration needs.</p>
+<div class="mw-heading mw-heading2"><h2 id="Design_&amp;_Implementation">Design &amp; Implementation</h2></div>
+<p>This library is designed around three main concepts: user happiness,
+portability and usability. To make it easy to integrate, we opted to
+distribute it as a single file, following stb's <a href="#fn14"
+class="footnote-ref" id="fnref14" role="doc-noteref"><sup>14</sup></a>
+style; this way users can use it just by including the header as
+described at the top of the source code. It can also be compiled to
+object, shared or dynamic library as well, without any difficulty.</p>
+<p>The public API was designed to be simple and follow a well-known
+structure. We opted for <code>open</code> and <code>close</code>
+functions to initialize and deinitialize the handler, and simple
+getters. We use an opaque handler to avoid adding complexity to the API.
+To use this opaque handler the user just needs to declare it, pass it by
+reference to <code>open</code> and then use (by value) as the first
+value in every other function from our library.</p>
+<p>We decided to use the prefix <code>Conf_</code> to namespace the
+library. We capitalize it following raylib's naming convention, just
+because we love Ramon's work <a href="#fn15" class="footnote-ref"
+id="fnref15" role="doc-noteref"><sup>15</sup></a>.</p>
+<pre>Conf conf;
+Conf_open(&amp;conf, &quot;init.lua&quot;);
+...
+Conf_close(conf);</pre>
+<p>The getters are what make this library unique. As C developers, we
+are accustomed to verbose APIs, something we do not like. We wanted to
+create a set of functions that can be used on their own with minimal
+additional code in the common circumstances. After trying different
+approaches, we chose three parameters, plus optional variadic
+parameters. The first argument is the opaque handler, the second is a
+pointer to the output variable, and the third (and consecutive)
+parameters form the field path.</p>
+<p>As all of ricers know (i.e., people that enjoy to play with
+configuration files), Lua syntax is highly adopted because it allows
+developers to nest values inside tables. Inside these tables you can
+find other tables or literal values. Keep in mind that we read
+already-run Lua files, so functions have already been called and
+variables expanded. We define the path from the root of the main Lua
+file to the value the user wants to read, represented as a string: for a
+global value use <code>value</code>; for a nested one, use
+<code>table.value</code>.</p>
+<p>You might be asking why we want variadic args. That's because Lua
+allows lists. You can read a list by using indexes in your path:
+<code>table.%d.value, i</code>. The format is the same that printf uses.
+You can use numeric indexes, but also <code>%s</code> for field names.
+This is highly ergonomic because you do not have to handle state, outer
+table references, or use any iterators. The only problem is the overhead
+of building the path on each call.</p>
+<p>Lua's type system is very simple and close to C. That's why our
+getters support int (<code>int</code>), num (<code>double</code>), str
+(<code>char*</code>), and bool (<code>int</code>). With the same
+signature we also provide <code>len</code>, which reads the number of
+values in a list. Remember that Lua indexes start at 1.</p>
+<pre>Conf_get_num (Conf, double *     , const char *, ...);
+Conf_get_int (Conf, int *        , const char *, ...);
+Conf_get_str (Conf, const char **, const char *, ...);
+Conf_get_bool(Conf, int *        , const char *, ...);
+Conf_get_len (Conf, int *        , const char *, ...);</pre>
+<p>For example, with this Lua file:</p>
+<pre>Table = { foo = { bar = 1 } }
+List  = { { x = 10 }, { x = 20 } }</pre>
+<pre>Conf_get_int(conf, &amp;val, &quot;Table.foo.bar&quot;);
+Conf_get_int(conf, &amp;val, &quot;List.%d.x&quot;, i);
+Conf_get_str(conf, &amp;str, &quot;List.1.%s&quot;, field);</pre>
+<p>As any Linux API developer may expect, all these functions return an
+int. This is the error code. If the return value is <code>CONF_OK</code>
+(0) / false the call succeeds. Otherwise, it may return other non-zero
+value defined in the <code>Conf_Error</code> enum. You have to refer to
+the specific function documentation to see what the possible values are
+and what is their meaning. To handle errors, you can choose the way you
+prefer, from insert it into an <code>assert(!Conf_ )</code> to a
+<code>if(Conf_ () != CONF_OK)</code> or the outstanding
+<code>switch (Conf_ ()) { case CONF_OK: ... }</code>.</p>
+<p>We want to say that the API is explained in detail in the same source
+code. We recommend users to read all of it before using the API. (I know
+noone is going to do that).</p>
+<div class="mw-heading mw-heading2"><h2 id="Performance">Performance</h2></div>
+<p>We are going to discuss the impact in speed of switching to this
+library. It is not designed with performance in mind, although we try to
+keep it as fast as possible. We chose liblua <a href="#fn16"
+class="footnote-ref" id="fnref16" role="doc-noteref"><sup>16</sup></a>
+as the reference point to measure the speed loss, because it is the
+official API and the backend of our library.</p>
+<p>We are using conf.h version <code>1.0</code> and liblua version
+<code>5.5</code>. We use the same C program to measure the time for each
+test. On one hand, we are going to read a thousand values at a fixed
+nesting depth within the same table. On the other hand, we are going to
+read values at different nesting levels inside the same table. These two
+points are where our library lacks in performance, because it does not
+cache any data. As our library uses the liblua API directly to extract
+the values to C variables, we only test int values as using other types
+does not impact on performance.</p>
+<p>Reads at different nesting levels:</p>
+<pre>Conf_get_int(conf, &amp;val, &quot;Number&quot;);
+Conf_get_int(conf, &amp;val, &quot;Table.number&quot;);
+Conf_get_int(conf, &amp;val, &quot;Table.table.number&quot;);
+Conf_get_int(conf, &amp;val, &quot;Table.table.table.number&quot;);</pre>
+<p>Reads at the same nesting level:</p>
+<pre>for (int i = 0; i &lt; 1000; i++) {
+    Conf_get_int(conf, &amp;val, &quot;Table.table.table.%d.number&quot;, i)
+}</pre>
+<p>The first figure shows the average time to access a single integer
+from a 9-levels-deep table using a path string (conf.h) compared to a
+pre-resolved registry reference (Lua C API). The cached reference is an
+order of magnitude faster, since conf.h must re-parse the full
+dot-separated path and walk the hash table on every call.</p>
+<p><img src="images/confh_loop.png"
+alt="Deep-table access time: re-traverse (conf.h) vs cached ref (Lua C API)." /></p>
+<p>To understand how the cost scales with nesting depth, the next figure
+measures access time at depths 0 (top-level key) through 9. Conf.h's
+cost grows roughly linearly (≈ 0.2 µs per level), reflecting the
+path-parsing and hash-lookup overhead of each <code>table</code> hop.
+Lua, using a single registry reference per depth, stays near constant (≈
+0.1 µs).</p>
+<p><img src="images/confh_nesting.png"
+alt="Access time per nesting depth for conf.h and the Lua C API." /></p>
+<p>The next figure plots the ratio of Lua time to conf.h time per depth.
+A ratio below 1 means Lua is faster. The gap widens with depth,
+confirming that string-path traversal is the dominant cost for
+conf.h.</p>
+<p><img src="images/confh_speedup_nesting.png"
+alt="Nesting speedup ratio of conf.h over the Lua C API." /></p>
+<p>Finally, the last figure shows the per-trial speedup for the
+deep-table loop. Each dot is one of the 1000 trials. The ratio
+fluctuates slightly due to scheduler noise but stays consistently below
+1, confirming that Lua's cached-reference approach dominates across all
+runs.</p>
+<p><img src="images/confh_speedup_loop.png"
+alt="Loop speedup ratio per trial." /></p>
+<div class="mw-heading mw-heading2"><h2 id="Conclusion_&amp;_Future_Work">Conclusion &amp; Future Work</h2></div>
+<p>Looking back at the design, the three pillars held up. The opaque
+handler keeps the API simple by hiding the Lua state. The user just
+declares a <code>Conf</code>, opens it, and reads values. The
+printf-style paths turned out more ergonomic than expected:
+<code>%d</code> and <code>%s</code> make dynamic table access painless,
+and no one has to touch the Lua stack. The main tradeoff is between
+ergonomics and performance, and for a library that runs once at startup,
+we stand by the choice.</p>
+<p>The performance measurements show that conf.h's string-based path API
+is 2 to 17 times slower than equivalent hand-written Lua C code using
+cached registry references. This gap is expected: conf.h prioritises
+developer ergonomics over raw speed, trading parse-once semantics for a
+convenient dot-separated interface.</p>
+<p>To put the numbers in perspective, consider a midsize configuration
+with 200 keys, averaging a depth of 3. From the nesting figure, conf.h
+takes ≈ 0.8 µs per access at that depth, while Lua takes ≈ 0.1 µs. The
+total startup cost is:</p>
+<blockquote>
+<p>conf.h: 200 × 0.8 µs = 160 µs<br> Lua: 200 × 0.1 µs = 20 µs</p>
+</blockquote>
+<p>The absolute difference is 140 µs, less than the time to render a
+single frame at 60 FPS (16.7 ms). For a read-once-at-startup workload
+the overhead is undetectable to the user.</p>
+<p>What conf.h buys in return is conciseness. Reading a single key with
+conf.h is one line of C:</p>
+<pre>Conf_get_int(conf, &amp;val, &quot;server.port&quot;);</pre>
+<p>The equivalent Lua C API code requires a global lookup, a table
+traversal, type checking, and stack management: about 8 to 10 lines per
+value, multiplied by 200 keys yields roughly 1,600 to 2,000 lines of
+boilerplate. Conf.h reduces this to 200 lines, making configuration
+parsing essentially free in both maintenance cost and runtime
+overhead.</p>
+<p>As future work, we plan to add an internal cache that remembers the
+registry reference for each resolved path. No new functions, no changes
+to the API. It just gets faster without anyone noticing.</p>
+<div class="mw-heading mw-heading2"><h2 id="See_also">See also</h2></div>
+<ul>
+<li><a href="../projects/conf.h.html">conf.h</a>, the library</li>
+<li><a href="../projects/conf.h-paper.html">conf.h-paper</a>, the
+paper's repository and benchmark</li>
+<li><a href="https://github.com/hugoocoto/conf.h-paper"
+class="external text" rel="nofollow">Source code</a></li>
+</ul>
+<hr />
+<section id="footnotes" class="footnotes footnotes-end-of-document"
+role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn1"><p>PUC-Rio, <a href="https://www.lua.org/about.html"
+class="external text" rel="nofollow">Lua: About Lua</a>, 2026.<a
+href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn2"><p>Hugo Coto, <a href="https://github.com/hugoocoto/conf.h"
+class="external text" rel="nofollow">conf.h: Lua Configuration from
+C</a>, 2026.<a href="#fnref2" class="footnote-back"
+role="doc-backlink">↩︎</a></p></li>
+<li id="fn3"><p><a href="https://www.lua.org/manual/5.4/manual.html"
+class="external text" rel="nofollow">Lua 5.4 Reference Manual</a>.<a
+href="#fnref3" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn4"><p><a href="https://www.lua.org/download.html"
+class="external text" rel="nofollow">Lua 5.4: download</a>.<a
+href="#fnref4" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn5"><p><a href="https://luajit.org/luajit.html"
+class="external text" rel="nofollow">LuaJIT</a>.<a href="#fnref5"
+class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn6"><p><a href="https://github.com/scoder/lupa"
+class="external text" rel="nofollow">lupa: LuaJIT wrapper for
+Python</a>.<a href="#fnref6" class="footnote-back"
+role="doc-backlink">↩︎</a></p></li>
+<li id="fn7"><p><a href="https://github.com/SirAnthony/slpp"
+class="external text" rel="nofollow">slpp: Lua parser for Python</a>.<a
+href="#fnref7" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn8"><p><a href="https://github.com/ThePhD/sol2"
+class="external text" rel="nofollow">sol2: C++ binding for Lua</a>.<a
+href="#fnref8" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn9"><p><a href="https://github.com/mlua-rs/mlua"
+class="external text" rel="nofollow">mlua: Rust bindings for Lua</a>.<a
+href="#fnref9" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn10"><p><a href="https://github.com/vstakhov/libucl"
+class="external text" rel="nofollow">libucl: Universal Config
+Library</a>.<a href="#fnref10" class="footnote-back"
+role="doc-backlink">↩︎</a></p></li>
+<li id="fn11"><p><a href="https://toml.io/en/" class="external text"
+rel="nofollow">TOML: Tom's Obvious Minimal Language</a>.<a
+href="#fnref11" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn12"><p><a href="https://yaml.org/" class="external text"
+rel="nofollow">YAML Ain't Markup Language (YAML™) Version 1.2</a>.<a
+href="#fnref12" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn13"><p><a href="https://docs.python.org/3/c-api/index.html"
+class="external text" rel="nofollow">Python/C API Reference
+Manual</a>.<a href="#fnref13" class="footnote-back"
+role="doc-backlink">↩︎</a></p></li>
+<li id="fn14"><p><a href="https://github.com/nothings/stb"
+class="external text" rel="nofollow">stb: single-file public domain
+libraries for C/C++</a>.<a href="#fnref14" class="footnote-back"
+role="doc-backlink">↩︎</a></p></li>
+<li id="fn15"><p><a href="https://www.raylib.com/" class="external text"
+rel="nofollow">raylib: A simple and easy-to-use library to enjoy
+videogames programming</a>.<a href="#fnref15" class="footnote-back"
+role="doc-backlink">↩︎</a></p></li>
+<li id="fn16"><p><a href="https://www.lua.org/download.html"
+class="external text" rel="nofollow">Lua 5.4: download</a>.<a
+href="#fnref16" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+</ol>
+</section>
+</div></div>
+					<div id="catlinks" class="catlinks"><div id="mw-normal-catlinks" class="mw-normal-catlinks">Categories: <ul><li>Guides</li><li>C</li></ul></div></div>
+				</div>
+			</main>
+		</div>
+		<div class="mw-footer-container">
+<footer id="footer" class="mw-footer">
+	<ul id="footer-info">
+	<li id="footer-info-lastmod"> This page was last edited on 29 November
+2026, at 14:20.</li>
+	<li id="footer-info-copyright">Content by Hugo Coto Flórez. Projects are distributed under their own licenses.</li>
+</ul>
+	<ul id="footer-places">
+	<li id="footer-places-home"><a href="/index.html">Home</a></li>
+	<li id="footer-places-wiki"><a href="/wiki.html">Wiki main page</a></li>
+	<li id="footer-places-projects"><a href="/wiki/projects.html">Projects</a></li>
+	<li id="footer-places-github"><a href="https://github.com/hugoocoto">GitHub</a></li>
+</ul>
+</footer>
+		</div>
+	</div>
+</div>
+<script src="/js/toc.js"></script>
+<script src="/js/search.js"></script>
+<script src="/js/appearance.js"></script>
+</body>
+</html>
