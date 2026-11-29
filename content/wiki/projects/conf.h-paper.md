@@ -17,5 +17,6 @@ analysis script.
 
 ## See also
 
+- [Read the paper](../guides/confh_paper.md) on this wiki
 - [Download the paper](https://github.com/hugoocoto/conf.h-paper/releases/download/paper.pdf/paper.pdf) (PDF)
 - [Source code](https://github.com/hugoocoto/conf.h-paper)

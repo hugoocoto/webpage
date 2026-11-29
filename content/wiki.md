@@ -17,3 +17,7 @@ it. See [all projects](wiki/projects.md), grouped by kind.
 - [Zathura](wiki/guides/zathura.md): set up and customize the PDF reader.
 - [Control sobre el planificador en una CPU](wiki/guides/aislamiento_cpu.md):
   isolating a CPU core for more precise measurements (Spanish).
+- [Conf.h: The JQuery of Lua](wiki/guides/confh_paper.md): the paper
+  on conf.h.
+- [Rolling Min Tree](wiki/guides/rmint.md): top-K selection with a
+  fixed-size heap, at billion-element scale.
