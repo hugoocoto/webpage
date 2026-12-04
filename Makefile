@@ -10,8 +10,9 @@
 MAKEFLAGS += -j$(shell nproc 2>/dev/null || echo 4)
 
 PANDOC   ?= pandoc
-TEMPLATE := tools/archwiki.html
-FILTER   := tools/archwiki.lua
+TEMPLATE     := tools/archwiki.html
+MAN_TEMPLATE := tools/manpage.html
+FILTER       := tools/archwiki.lua
 
 WIKI_MD   := content/wiki.md $(shell find content/wiki -name '*.md' 2>/dev/null)
 WIKI_TYP  := $(shell find content/wiki -name '*.typ' 2>/dev/null)
@@ -26,6 +27,20 @@ lastmod = $(shell git log -1 --format=%cd --date='format:%-d %B %Y, at %H:%M' --
 
 all: $(WIKI_HTML) $(INDEX)
 
+content/wiki/manuals/%.html: content/wiki/manuals/%.md $(MAN_TEMPLATE) $(FILTER)
+	@echo "  MAN     $@"
+	@$(PANDOC) --from=gfm+yaml_metadata_block --to=html5 \
+		--template=$(MAN_TEMPLATE) --lua-filter=$(FILTER) \
+		--metadata=date:"$(or $(call lastmod,$<),$(shell date '+%-d %B %Y, at %H:%M'))" \
+		--output=$@ $<
+
+content/wiki/manuals/%.html: content/wiki/manuals/%.typ $(MAN_TEMPLATE) $(FILTER)
+	@echo "  MAN     $@"
+	@$(PANDOC) --from=typst --to=html5 \
+		--template=$(MAN_TEMPLATE) --lua-filter=$(FILTER) \
+		--metadata=date:"$(or $(call lastmod,$<),$(shell date '+%-d %B %Y, at %H:%M'))" \
+		--output=$@ $<
+
 content/%.html: content/%.md $(TEMPLATE) $(FILTER)
 	@echo "  PANDOC  $@"
 	@$(PANDOC) --from=gfm+yaml_metadata_block --to=html5 \
@@ -36,7 +51,6 @@ content/%.html: content/%.md $(TEMPLATE) $(FILTER)
 content/%.html: content/%.typ $(TEMPLATE) $(FILTER)
 	@echo "  PANDOC  $@"
 	@$(PANDOC) --from=typst --to=html5 \
-		--shift-heading-level-by=1 \
 		--template=$(TEMPLATE) --lua-filter=$(FILTER) \
 		--metadata=date:"$(or $(call lastmod,$<),$(shell date '+%-d %B %Y, at %H:%M'))" \
 		--output=$@ $<

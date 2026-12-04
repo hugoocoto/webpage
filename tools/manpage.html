@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>$title$ - Hugo's manuals</title>
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/iosevka@5.0.1/index.min.css">
+  <link rel="stylesheet" href="/css/manpage.css">
+</head>
+<body>
+  <nav class="man-nav" aria-label="Navigation">
+    <a href="/index.html">Home</a>
+    <a href="/wiki.html">Wiki</a>
+$if(parent)$
+    <a href="$parent$">$parenttitle$</a>
+$endif$
+    <a href="$source$">View source</a>
+  </nav>
+
+  <main class="manpage">
+    <header class="man-header">
+      <span class="man-title">$title$</span>
+      <span>Hugo's Manuals</span>
+      <span class="man-title">$title$</span>
+    </header>
+
+    <div class="man-body">
+$if(related)$
+      <div class="archwiki-template-meta-related-articles">
+        <p>See also</p>
+        <ul>
+$for(related)$
+          <li>$related$</li>
+$endfor$
+        </ul>
+      </div>
+$endif$
+$body$
+    </div>
+
+    <footer class="man-footer">
+      <span>hugocoto.com</span>
+      <span>$date$</span>
+      <span class="man-title">$title$</span>
+    </footer>
+  </main>
+</body>
+</html>
