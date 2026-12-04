@@ -11,7 +11,8 @@ end
 local pages = {}
 for _, path in ipairs(arg) do
   local f = assert(io.open(path, "r"))
-  local doc = pandoc.read(f:read("a"), "gfm+yaml_metadata_block")
+  local fmt = path:match("%.typ$") and "typst" or "gfm+yaml_metadata_block"
+  local doc = pandoc.read(f:read("a"), fmt)
   f:close()
 
   -- the first paragraph, as the one-line description under the title
@@ -28,7 +29,7 @@ for _, path in ipairs(arg) do
 
   pages[#pages + 1] = {
     title = doc.meta.title and stringify(doc.meta.title) or file_title(path),
-    url = "/" .. path:gsub("^%./", ""):gsub("^content/", ""):gsub("%.md$", ".html"),
+    url = "/" .. path:gsub("^%./", ""):gsub("^content/", ""):gsub("%.md$", ".html"):gsub("%.typ$", ".html"),
     description = description,
   }
 end

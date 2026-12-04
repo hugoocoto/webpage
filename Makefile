@@ -1,4 +1,4 @@
-# Compile the wiki markdown (content/wiki.md + content/wiki/**/*.md) into
+# Compile the wiki sources (content/wiki.md + content/wiki/**/*.{md,typ}) into
 # ArchWiki-looking html pages next to their sources. Runs in parallel.
 #
 #   make          build everything that changed
@@ -14,7 +14,9 @@ TEMPLATE := tools/archwiki.html
 FILTER   := tools/archwiki.lua
 
 WIKI_MD   := content/wiki.md $(shell find content/wiki -name '*.md' 2>/dev/null)
-WIKI_HTML := $(WIKI_MD:.md=.html)
+WIKI_TYP  := $(shell find content/wiki -name '*.typ' 2>/dev/null)
+WIKI_SRC  := $(WIKI_MD) $(WIKI_TYP)
+WIKI_HTML := $(WIKI_MD:.md=.html) $(WIKI_TYP:.typ=.html)
 INDEX     := content/wiki/search.json
 
 # "26 September 2026, at 05:27" from the last commit that touched the page
@@ -31,10 +33,18 @@ content/%.html: content/%.md $(TEMPLATE) $(FILTER)
 		--metadata=date:"$(or $(call lastmod,$<),$(shell date '+%-d %B %Y, at %H:%M'))" \
 		--output=$@ $<
 
+content/%.html: content/%.typ $(TEMPLATE) $(FILTER)
+	@echo "  PANDOC  $@"
+	@$(PANDOC) --from=typst --to=html5 \
+		--shift-heading-level-by=1 \
+		--template=$(TEMPLATE) --lua-filter=$(FILTER) \
+		--metadata=date:"$(or $(call lastmod,$<),$(shell date '+%-d %B %Y, at %H:%M'))" \
+		--output=$@ $<
+
 # titles and descriptions for the search box
-$(INDEX): $(WIKI_MD) tools/index.lua
+$(INDEX): $(WIKI_SRC) tools/index.lua
 	@echo "  INDEX   $@"
-	@$(PANDOC) lua tools/index.lua $(WIKI_MD) > $@
+	@$(PANDOC) lua tools/index.lua $(WIKI_SRC) > $@
 
 public: all
 	rm -rf public

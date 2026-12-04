@@ -1,3 +1,5 @@
 # wiki sources behind the "View source" tab: show them, don't download them
 /*.md
   Content-Type: text/plain; charset=utf-8
+/*.typ
+  Content-Type: text/plain; charset=utf-8

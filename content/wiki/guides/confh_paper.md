@@ -14,7 +14,7 @@ such a secondary task: reading user configurations.
 
 *By Hugo Coto.*
 [Download the paper](https://github.com/hugoocoto/conf.h-paper/releases/download/paper.pdf/paper.pdf)
-(PDF). The library itself is [conf.h](../projects/conf.h.md).
+(PDF). The library itself is [conf.h](https://github.com/hugoocoto/conf.h).
 
 ## Introduction
 
@@ -337,9 +337,8 @@ just gets faster without anyone noticing.
 
 ## See also
 
-- [conf.h](../projects/conf.h.md), the library
-- [conf.h-paper](../projects/conf.h-paper.md), the paper's repository and benchmark
-- [Source code](https://github.com/hugoocoto/conf.h-paper)
+- [conf.h](https://github.com/hugoocoto/conf.h), the library
+- [conf.h-paper](https://github.com/hugoocoto/conf.h-paper), the paper's repository and benchmark
 
 ---
 

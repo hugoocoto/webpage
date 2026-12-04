@@ -6,7 +6,7 @@
 --  * code blocks as bare <pre> (no highlighting, like the wiki)
 --  * tables get the "wikitable" class
 --  * "> [!NOTE]", "> [!TIP]", "> [!WARNING]"... -> archwiki-template-box
---  * relative links to foo.md become foo.html; external links get class "external"
+--  * relative links to foo.md / foo.typ become foo.html; external links get class "external"
 --  * title / breadcrumb / view-source link derived from the file path
 
 local stringify = pandoc.utils.stringify
@@ -24,16 +24,23 @@ local function file_title(path)
   return (name:gsub("[_-]", " "))
 end
 
--- title: from another page's front matter, falling back to its file name
-local function page_title(path)
-  local f = io.open(path, "r")
-  if f then
-    local head = f:read(4096) or ""
-    f:close()
-    local t = head:match("^%-%-%-\n.-\ntitle:%s*([^\n]+)") or head:match("^%-%-%-\ntitle:%s*([^\n]+)")
-    if t then return (t:gsub("^[\"']", ""):gsub("[\"']%s*$", "")) end
+-- title: from another page's front matter (or Typst document title), or nil if missing
+local function page_title(base)
+  for _, ext in ipairs({ ".md", ".typ" }) do
+    local path = base .. ext
+    local f = io.open(path, "r")
+    if f then
+      local head = f:read(4096) or ""
+      f:close()
+      local docargs = head:match("#set%s+document(%b())")
+      local t = head:match("^%-%-%-\n.-\ntitle:%s*([^\n]+)")
+             or head:match("^%-%-%-\ntitle:%s*([^\n]+)")
+             or (docargs and docargs:match('title:%s*"([^"]+)"'))
+      if t then return (t:gsub("^[\"']", ""):gsub("[\"']%s*$", "")) end
+      return file_title(path)
+    end
   end
-  return file_title(path)
+  return nil
 end
 
 -- Links -------------------------------------------------------------------
@@ -42,6 +49,7 @@ function Link(el)
   local t = el.target
   if not t:match("^%a[%w+.-]*:") and not t:match("^#") then
     el.target = t:gsub("%.md$", ".html"):gsub("%.md#", ".html#")
+                 :gsub("%.typ$", ".html"):gsub("%.typ#", ".html#")
   elseif t:match("^https?://") and not t:match("^https?://hugocoto%.com") then
     -- external links get MediaWiki's classes, and with them the arrow icon
     el.classes:insert("external")
@@ -182,12 +190,18 @@ function Pandoc(doc)
   end
   doc.meta.source = pandoc.MetaString("/" .. rel) -- the .md, served as text
 
-  -- wiki/foo/bar.md -> "< Foo" breadcrumb pointing at wiki/foo.html
+  -- wiki/foo/bar.md -> "< Foo" breadcrumb pointing at wiki/foo.html (if it exists),
+  -- otherwise fall back to "< Main page" (/wiki.html) so new folders don't 404.
   local dir = pandoc.path.directory(rel)
   if dir ~= "." and dir ~= "" and dir ~= "wiki" then
-    doc.meta.parent = pandoc.MetaString("/" .. dir .. ".html")
-    doc.meta.parenttitle = pandoc.MetaString(page_title(
-      pandoc.path.directory(input) .. ".md"))
+    local parent_title = page_title(pandoc.path.directory(input))
+    if parent_title then
+      doc.meta.parent = pandoc.MetaString("/" .. dir .. ".html")
+      doc.meta.parenttitle = pandoc.MetaString(parent_title)
+    else
+      doc.meta.parent = pandoc.MetaString("/wiki.html")
+      doc.meta.parenttitle = pandoc.MetaString(page_title("content/wiki") or "Main page")
+    end
   end
 
   return doc
