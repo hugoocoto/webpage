@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>example(1) - Hugo's manuals</title>
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/iosevka@5.0.1/index.min.css">
+  <link rel="stylesheet" href="/css/manpage.css">
+</head>
+<body>
+  <nav class="man-nav" aria-label="Navigation">
+    <a href="/index.html">Home</a>
+    <a href="/wiki.html">Wiki</a>
+    <a href="/wiki/manuals.html">Manuals</a>
+    <a href="/wiki/manuals/example.md">View source</a>
+  </nav>
+
+  <main class="manpage">
+    <header class="man-header">
+      <span class="man-title">example(1)</span>
+      <span>Hugo's Manuals</span>
+      <span class="man-title">example(1)</span>
+    </header>
+
+    <div class="man-body">
+<div class="mw-heading mw-heading2"><h2 id="Name">Name</h2></div>
+<p><strong>example</strong> — example 80-column manual page</p>
+<div class="mw-heading mw-heading2"><h2 id="Synopsis">Synopsis</h2></div>
+<p><strong>example</strong> [<strong>-h</strong>] [<strong>-v</strong>]
+<em>file</em> ...</p>
+<div class="mw-heading mw-heading2"><h2 id="Description">Description</h2></div>
+<p><strong>example</strong> demonstrates how Markdown (or Typst) pages
+inside <code>content/wiki/manuals/</code> render as 80-column,
+Iosevka-styled manual pages.</p>
+<p>Standard man-page sections (<code>NAME</code>, <code>SYNOPSIS</code>,
+<code>DESCRIPTION</code>, <code>OPTIONS</code>, <code>EXAMPLES</code>,
+<code>SEE ALSO</code>) map directly to level-2 headings (<code>##</code>
+in Markdown or <code>=</code> in Typst).</p>
+<div class="mw-heading mw-heading3"><h3 id="Formatting">Formatting</h3></div>
+<ul>
+<li><strong>Bold text</strong> highlights command names, flags, and
+literals.</li>
+<li><em>Italic text</em> renders underlined for placeholders like
+<em>file</em> or <em>N</em>.</li>
+<li>Fenced code blocks align at the standard 7-column body indent.</li>
+</ul>
+<div class="mw-heading mw-heading2"><h2 id="Options">Options</h2></div>
+<table class="wikitable">
+<thead>
+<tr>
+<th>Flag</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>-h</strong>, <strong>--help</strong></td>
+<td>Print usage summary and exit</td>
+</tr>
+<tr>
+<td><strong>-v</strong>, <strong>--version</strong></td>
+<td>Print version information and exit</td>
+</tr>
+<tr>
+<td><strong>-n</strong> <em>count</em></td>
+<td>Limit output to <em>count</em> lines</td>
+</tr>
+</tbody>
+</table>
+<div class="mw-heading mw-heading2"><h2 id="Examples">Examples</h2></div>
+<p>Run <strong>example</strong> on a file:</p>
+<pre>$ example -n 10 input.txt</pre>
+<div class="mw-heading mw-heading2"><h2 id="See_also">See also</h2></div>
+<ul>
+<li><a href="../../wiki.html">Main page</a></li>
+<li><a href="../manuals.html">Manuals</a></li>
+</ul>
+    </div>
+
+    <footer class="man-footer">
+      <span>hugocoto.com</span>
+      <span>4 December 2026, at 18:28</span>
+      <span class="man-title">example(1)</span>
+    </footer>
+  </main>
+</body>
+</html>

@@ -2,5 +2,5 @@
 /merch.html /            301
 # short urls for the header sections
 /home        /                          301
-/projects    https://git.hugocoto.com   302
+/projects    https://github.com/hugoocoto   302
 /discussion  /                          200

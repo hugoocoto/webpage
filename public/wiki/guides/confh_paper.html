@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html class="client-nojs vector-feature-language-in-header-enabled vector-feature-language-in-main-menu-disabled vector-feature-language-in-main-page-header-disabled vector-feature-page-tools-pinned-disabled vector-feature-toc-pinned-clientpref-1 vector-feature-main-menu-pinned-disabled vector-feature-limited-width-clientpref-1 vector-feature-limited-width-content-enabled vector-feature-custom-font-size-clientpref-0 vector-feature-appearance-pinned-clientpref-1 skin-theme-clientpref-os vector-toc-available skin-theme-clientpref-thumb-standard" lang="en" dir="ltr">
+<html class="client-nojs vector-feature-language-in-header-enabled vector-feature-language-in-main-menu-disabled vector-feature-language-in-main-page-header-disabled vector-feature-page-tools-pinned-disabled vector-feature-toc-pinned-clientpref-1 vector-feature-main-menu-pinned-disabled vector-feature-limited-width-clientpref-0 vector-feature-limited-width-content-enabled vector-feature-custom-font-size-clientpref-0 vector-feature-appearance-pinned-clientpref-0 skin-theme-clientpref-os vector-toc-available skin-theme-clientpref-thumb-standard" lang="en" dir="ltr">
 <head>
 <meta charset="UTF-8">
 <title>Conf.h: The JQuery of Lua - Hugo's wiki</title>
@@ -10,7 +10,7 @@
 (function () {
 	var c = document.documentElement, cls = c.className.replace("client-nojs", "client-js"), p = {}, toc = null;
 	try { toc = localStorage.getItem("toc-pinned"); p = JSON.parse(localStorage.getItem("appearance")) || {}; } catch (e) {}
-	if (toc === "0") p["vector-feature-toc-pinned"] = "0";
+	if (toc === "0" || toc === "1") p["vector-feature-toc-pinned"] = toc;
 	for (var f in p) cls = cls.replace(new RegExp("\\b" + f + "-clientpref-\\w+"), f + "-clientpref-" + p[f]);
 	c.className = cls;
 })();
@@ -18,7 +18,6 @@
 <link rel="stylesheet" href="/css/archwiki.css">
 <link rel="icon" href="/favicon.ico">
 <style>
-.vector-icon.mw-ui-icon-wikimedia-listBullet{-webkit-mask-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 20 20'><g><path d='M7 15h12v2H7zm0-6h12v2H7zm0-6h12v2H7z'/><circle cx='3' cy='4' r='2'/><circle cx='3' cy='10' r='2'/><circle cx='3' cy='16' r='2'/></g></svg>");mask-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 20 20'><g><path d='M7 15h12v2H7zm0-6h12v2H7zm0-6h12v2H7z'/><circle cx='3' cy='4' r='2'/><circle cx='3' cy='10' r='2'/><circle cx='3' cy='16' r='2'/></g></svg>")}
 /* MediaWiki resizes images on the server; here they are full size, so cap them at the text width */
 .mw-parser-output img { max-width: 100%; height: auto; }
 /* my logo and title in place of the Arch logo (archwiki.css is kept verbatim):
@@ -26,9 +25,26 @@
 html > body #archnavbarlogo { background: url(/favicon.png) no-repeat !important; background-size: 40px 40px !important; }
 #archnavbarlogo #archnavbartitle { display: block; text-indent: 0 !important; margin-left: 50px; white-space: nowrap; font: bold 22px/40px sans-serif; color: #fff; }
 #archnavbartitle b { font-weight: inherit; color: #1793d1; }
-@media (max-width: 680px) { #archnavbarlogo #archnavbartitle { display: none; } }
+@media (max-width: 680px) { #archnavbarlogo #archnavbartitle { display: none; } #archnavbarlogo a { width: 40px !important; } }
 /* Arch's links are shorter than mine: squeeze them so "Wikipedia" fits on 320px phones */
 @media (max-width: 360px) { #archnavbar ul li { font-size: 13px !important; padding-left: 3px !important; padding-right: 3px !important; } }
+@media screen and (min-width: 1120px) {
+	/* Without a main menu, an unpinned/absent TOC leaves an empty columnStart row above the footer */
+	.vector-feature-toc-pinned-clientpref-0 .vector-column-start,
+	.vector-toc-not-available .vector-column-start { margin-top: 0; border-top: 0; }
+	/* In Standard width without sidebars, keep #content's border wrapped around the 59.25rem column */
+	html.vector-feature-limited-width-clientpref-1.vector-feature-appearance-pinned-clientpref-0.vector-feature-toc-pinned-clientpref-0 .mw-body,
+	html.vector-feature-limited-width-clientpref-1.vector-feature-appearance-pinned-clientpref-0.vector-toc-not-available .mw-body {
+		max-width: 59.25rem; margin-left: auto; margin-right: auto;
+	}
+}
+@media screen and (min-width: 1680px) {
+	/* Don't leave a 15.5rem header gap between the menu button and search box when TOC isn't pinned/available */
+	html.vector-feature-toc-pinned-clientpref-0 .mw-header,
+	html.vector-toc-not-available .mw-header { display: flex; }
+	html.vector-feature-toc-pinned-clientpref-0 .vector-search-box.vector-search-box-auto-expand-width,
+	html.vector-toc-not-available .vector-search-box.vector-search-box-auto-expand-width { margin-left: 0; }
+}
 </style>
 </head>
 <body class="skin--responsive skin-vector skin-vector-search-vue mediawiki ltr sitedir-ltr mw-hide-empty-elt ns-0 ns-subject skin-vector-2022 action-view"><div id="archnavbar" class="noprint mw-no-invert">
@@ -40,7 +56,7 @@ html > body #archnavbarlogo { background: url(/favicon.png) no-repeat !important
             <li id="anb-site"><a href="/">Home</a></li>
             <li id="anb-wiki" class="anb-selected"><a href="/wiki.html">Wiki</a></li>
             <li id="anb-discussion"><a href="/discussion">Discussion</a></li>
-            <li id="anb-projects"><a href="https://git.hugocoto.com">Projects</a></li>
+            <li id="anb-projects"><a href="https://github.com/hugoocoto">Projects</a></li>
             <li id="anb-wikipedia"><a href="/wikipedia.html">Wikipedia</a></li>
         </ul>
     </div>
@@ -49,6 +65,43 @@ html > body #archnavbarlogo { background: url(/favicon.png) no-repeat !important
 <div class="vector-header-container">
 	<header class="vector-header mw-header no-font-mode-scale">
 		<div class="vector-header-start">
+			<nav class="vector-main-menu-landmark" aria-label="Site">
+<div id="vector-main-menu-dropdown" class="vector-dropdown vector-main-menu-dropdown vector-button-flush-left vector-button-flush-right" title="Main menu">
+	<input type="checkbox" id="vector-main-menu-dropdown-checkbox" role="button" aria-haspopup="true" class="vector-dropdown-checkbox" aria-label="Main menu">
+	<label id="vector-main-menu-dropdown-label" for="vector-main-menu-dropdown-checkbox" class="vector-dropdown-label cdx-button cdx-button--fake-button cdx-button--fake-button--enabled cdx-button--weight-quiet cdx-button--icon-only" aria-hidden="true"><span class="vector-icon mw-ui-icon-menu mw-ui-icon-wikimedia-menu"></span>
+<span class="vector-dropdown-label-text">Main menu</span>
+	</label>
+	<div class="vector-dropdown-content">
+		<div id="vector-main-menu-unpinned-container" class="vector-unpinned-container">
+<div id="vector-main-menu" class="vector-main-menu vector-pinnable-element">
+	<div class="vector-pinnable-header vector-main-menu-pinnable-header vector-pinnable-header-unpinned">
+		<div class="vector-pinnable-header-label">Main menu</div>
+	</div>
+	<div id="p-navigation" class="vector-menu mw-portlet mw-portlet-navigation">
+		<div class="vector-menu-heading">Navigation</div>
+		<div class="vector-menu-content">
+			<ul class="vector-menu-content-list">
+				<li id="n-mainpage-description" class="mw-list-item"><a href="/wiki.html"><span>Main page</span></a></li>
+				<li id="n-guides" class="mw-list-item"><a href="/wiki/guides.html"><span>Papers</span></a></li>
+				<li id="n-manuals" class="mw-list-item"><a href="/wiki/manuals.html"><span>Manuals</span></a></li>
+			</ul>
+		</div>
+	</div>
+	<div id="p-site" class="vector-menu mw-portlet">
+		<div class="vector-menu-heading">Site</div>
+		<div class="vector-menu-content">
+			<ul class="vector-menu-content-list">
+				<li id="n-home" class="mw-list-item"><a href="/"><span>Home</span></a></li>
+				<li id="n-discussion" class="mw-list-item"><a href="/discussion"><span>Discussion</span></a></li>
+				<li id="n-github" class="mw-list-item"><a href="https://github.com/hugoocoto"><span>GitHub</span></a></li>
+			</ul>
+		</div>
+	</div>
+</div>
+		</div>
+	</div>
+</div>
+			</nav>
 <a href="/wiki.html" class="mw-logo">
 	<span class="mw-logo-container skin-invert">
 		<strong class="mw-logo-wordmark">Hugo's wiki</strong>
@@ -183,7 +236,7 @@ The JQuery of Lua</span></h1>
 <div id="p-associated-pages" class="vector-menu vector-menu-tabs mw-portlet mw-portlet-associated-pages">
 	<div class="vector-menu-content">
 		<ul class="vector-menu-content-list">
-			<li id="ca-nstab-main" class="selected vector-tab-noicon mw-list-item"><a href="#"><span>Page</span></a></li>
+			<li id="ca-nstab-main" class="selected vector-tab-noicon mw-list-item"><a href="/wiki/guides/confh_paper.html"><span>Page</span></a></li>
 		</ul>
 	</div>
 </div>
@@ -194,7 +247,7 @@ The JQuery of Lua</span></h1>
 <div id="p-views" class="vector-menu vector-menu-tabs mw-portlet mw-portlet-views">
 	<div class="vector-menu-content">
 		<ul class="vector-menu-content-list">
-			<li id="ca-view" class="selected vector-tab-noicon mw-list-item"><a href="#"><span>Read</span></a></li><li id="ca-viewsource" class="vector-tab-noicon mw-list-item"><a href="/wiki/guides/confh_paper.md"><span>View source</span></a></li>
+			<li id="ca-view" class="selected vector-tab-noicon mw-list-item"><a href="/wiki/guides/confh_paper.html"><span>Read</span></a></li><li id="ca-viewsource" class="vector-tab-noicon mw-list-item"><a href="/wiki/guides/confh_paper.md"><span>View source</span></a></li>
 		</ul>
 	</div>
 </div>
@@ -207,7 +260,7 @@ The JQuery of Lua</span></h1>
 						<nav class="vector-appearance-landmark" aria-label="Appearance">
 							<div id="vector-appearance-pinned-container" class="vector-pinned-container">
 <div id="vector-appearance" class="vector-appearance vector-pinnable-element">
-<div class="vector-pinnable-header vector-appearance-pinnable-header vector-pinnable-header-pinned">
+<div class="vector-pinnable-header vector-appearance-pinnable-header vector-pinnable-header-unpinned">
 <div class="vector-pinnable-header-label">Appearance</div>
 <button class="vector-pinnable-header-toggle-button vector-pinnable-header-pin-button">move to sidebar</button>
 <button class="vector-pinnable-header-toggle-button vector-pinnable-header-unpin-button">hide</button>
@@ -236,7 +289,8 @@ user configurations.</p>
 <p><em>By Hugo Coto.</em> <a
 href="https://github.com/hugoocoto/conf.h-paper/releases/download/paper.pdf/paper.pdf"
 class="external text" rel="nofollow">Download the paper</a> (PDF). The
-library itself is <a href="../projects/conf.h.html">conf.h</a>.</p>
+library itself is <a href="https://github.com/hugoocoto/conf.h"
+class="external text" rel="nofollow">conf.h</a>.</p>
 <div class="mw-heading mw-heading2"><h2 id="Introduction">Introduction</h2></div>
 <p>Reading configuration files in C is a pain. The standard Lua <a
 href="#fn1" class="footnote-ref" id="fnref1"
@@ -526,11 +580,11 @@ registry reference for each resolved path. No new functions, no changes
 to the API. It just gets faster without anyone noticing.</p>
 <div class="mw-heading mw-heading2"><h2 id="See_also">See also</h2></div>
 <ul>
-<li><a href="../projects/conf.h.html">conf.h</a>, the library</li>
-<li><a href="../projects/conf.h-paper.html">conf.h-paper</a>, the
-paper's repository and benchmark</li>
+<li><a href="https://github.com/hugoocoto/conf.h" class="external text"
+rel="nofollow">conf.h</a>, the library</li>
 <li><a href="https://github.com/hugoocoto/conf.h-paper"
-class="external text" rel="nofollow">Source code</a></li>
+class="external text" rel="nofollow">conf.h-paper</a>, the paper's
+repository and benchmark</li>
 </ul>
 <hr />
 <section id="footnotes" class="footnotes footnotes-end-of-document"
@@ -601,14 +655,14 @@ href="#fnref16" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
 		<div class="mw-footer-container">
 <footer id="footer" class="mw-footer">
 	<ul id="footer-info">
-	<li id="footer-info-lastmod"> This page was last edited on 29 November
-2026, at 14:20.</li>
+	<li id="footer-info-lastmod"> This page was last edited on 4 December
+2026, at 18:28.</li>
 	<li id="footer-info-copyright">Content by Hugo Coto Flórez. Projects are distributed under their own licenses.</li>
 </ul>
 	<ul id="footer-places">
 	<li id="footer-places-home"><a href="/index.html">Home</a></li>
 	<li id="footer-places-wiki"><a href="/wiki.html">Wiki main page</a></li>
-	<li id="footer-places-projects"><a href="/wiki/projects.html">Projects</a></li>
+	<li id="footer-places-papers"><a href="/wiki/guides.html">Papers</a></li>
 	<li id="footer-places-github"><a href="https://github.com/hugoocoto">GitHub</a></li>
 </ul>
 </footer>
@@ -618,5 +672,11 @@ href="#fnref16" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
 <script src="/js/toc.js"></script>
 <script src="/js/search.js"></script>
 <script src="/js/appearance.js"></script>
+<script>
+document.addEventListener("click", function (e) {
+	var cb = document.getElementById("vector-main-menu-dropdown-checkbox");
+	if (cb && cb.checked && !e.target.closest("#vector-main-menu-dropdown")) cb.checked = false;
+});
+</script>
 </body>
 </html>

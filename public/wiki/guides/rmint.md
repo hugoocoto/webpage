@@ -150,7 +150,7 @@ values with sequential I/O, and can remain performant. This case is unmeasured.
 ## See also
 
 - [Source code](https://github.com/hugoocoto/RMinT) (MIT)
-- [cesga-ft3-skill](../projects/cesga-ft3-skill.md), for running jobs on FinisTerrae III
+- [cesga-ft3-skill](https://github.com/hugoc10/cesga-ft3-skill), for running jobs on FinisTerrae III
 
 ---
 
