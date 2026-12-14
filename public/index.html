@@ -206,9 +206,9 @@
     margin-bottom: 1lh;
   }
 
-  @media (min-width: 800px) {
+  @media (min-width: 480px) {
     :root {
-      font-size: 24px;
+      font-size: clamp(16px, 3vw, 24px);
     }
 
     main {
@@ -232,7 +232,8 @@
 
     .col {
       display: flex;
-      gap: 3em;
+      gap: clamp(1em, 10vw - 8px, 3em);
+      overflow-wrap: anywhere;
       align-items: center;
       justify-content: flex-start;
       flex-direction: row;
